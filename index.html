@@ -149,18 +149,32 @@ tr.hl td{background:var(--teal-soft);font-weight:700}
 .gap-pill.short{background:var(--red-soft);color:var(--red)}
 .gap-pill.surplus{background:var(--green-soft);color:var(--green)}
 .gap-row{display:grid;grid-template-columns:170px 1fr 110px;gap:10px;align-items:start;margin:2px 0 0}
-.gap-track{position:relative;height:30px}
-.gap-bracket{position:absolute;top:0;height:10px;border:2px solid var(--red);border-top:none;border-radius:0 0 6px 6px;transition:left .45s ease,width .45s ease,border-color .3s ease;min-width:3px}
+.gap-track{position:relative;height:38px}
+.gap-bracket{position:absolute;top:2px;height:10px;border:2px solid var(--red);border-top:none;border-radius:0 0 6px 6px;transition:left .45s ease,width .45s ease,border-color .3s ease;min-width:3px}
 .gap-bracket.surplus{border-color:var(--green)}
-.gap-label{position:absolute;top:13px;transform:translateX(-50%);white-space:nowrap;font-size:.8rem;font-weight:800;color:var(--red)}
+.gap-label{position:absolute;top:17px;transform:translateX(-50%);white-space:nowrap;font-size:.8rem;font-weight:800;color:var(--red)}
 .gap-label.surplus{color:var(--green)}
-.axis-row{display:grid;grid-template-columns:170px 1fr 110px;gap:10px;font-size:.75rem;color:var(--muted);margin-top:2px}
-.axis-ticks{position:relative;height:16px}
+.axis-row{display:grid;grid-template-columns:170px 1fr 110px;gap:10px;font-size:.75rem;color:var(--muted);margin-top:6px}
+.axis-ticks{position:relative;height:18px}
 .axis-ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap;font-variant-numeric:tabular-nums}
 .axis-ticks span:first-child{transform:none}
 .axis-ticks span:last-child{transform:translateX(-100%);font-weight:700;color:var(--ink)}
 .components-head{font-size:.85rem;font-weight:700;color:var(--muted);margin:16px 0 2px}
-@media(max-width:560px){.gap-row,.axis-row{grid-template-columns:110px 1fr 88px}.axis-ticks span.mid{display:none}.soc-summary .bcr b{font-size:1.25rem}}
+/* Two-column calculator squeezes the chart track, so quarter ticks collide
+   well before phone widths — keep only 0 / midpoint / max there. */
+@media(max-width:1150px){.axis-ticks span.quarter{display:none}}
+@media(max-width:560px){
+  .soc-summary .bcr b{font-size:1.25rem}
+  /* Stack each chart row: label + value on one line, track full width below.
+     Hero bars, components, gap bracket and axis all share that full width,
+     so the common scale stays honest and tick labels get room to breathe. */
+  #bars .bar-row{grid-template-columns:1fr auto;gap:4px 10px;margin:10px 0}
+  #bars .bar-row>:first-child{grid-column:1;grid-row:1}
+  #bars .bar-row .val{grid-column:2;grid-row:1}
+  #bars .bar-row .bar-track{grid-column:1/-1;grid-row:2}
+  .gap-row,.axis-row{grid-template-columns:1fr;gap:0}
+  .gap-row>span,.axis-row>span{display:none}
+}
 .chart-note{font-size:.86rem;color:var(--muted);margin:4px 0 10px}
 .chart-note strong{color:var(--ink)}
 .split-track{display:flex;height:38px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel2)}
@@ -567,9 +581,9 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
           <div class="gap-row" aria-hidden="true"><span></span><div class="gap-track"><div class="gap-bracket" id="gapBracket"></div><span class="gap-label" id="gapLabel">—</span></div><span></span></div>
           <div class="axis-row" aria-hidden="true"><span></span><div class="axis-ticks">
             <span style="left:0%">S$0</span>
-            <span class="mid" id="axis25" style="left:25%">—</span>
-            <span class="mid" id="axis50" style="left:50%">—</span>
-            <span class="mid" id="axis75" style="left:75%">—</span>
+            <span class="quarter" id="axis25" style="left:25%">—</span>
+            <span id="axis50" style="left:50%">—</span>
+            <span class="quarter" id="axis75" style="left:75%">—</span>
             <span id="axisMax" style="left:100%">—</span>
           </div><span></span></div>
           <p class="components-head">What's inside total benefits — same scale</p>
@@ -936,12 +950,14 @@ function render(){
   setBar("barHosp","barHospVal",r.hospTotal,max);
   $("barMarchRow").hidden=!$("march").checked;
   setBar("barMarch","barMarchVal",r.marchTotal,max);
-  // axis labels for the current scale
-  function axisFmt(v){return v>=1000?"S$"+(v/1000).toFixed(v>=10000?0:1).replace(/\.0$/,"")+"k":fmt(v)}
+  // axis labels for the current scale — abbreviated (S$15.3k, not
+  // S$15,298) so neighbouring ticks cannot collide on a narrow track;
+  // the exact maximum is already the value beside the longer hero bar.
+  function axisFmt(v){return v>=1000?"S$"+(v/1000).toFixed(1).replace(/\.0$/,"")+"k":fmt(v)}
   $("axis25").textContent=axisFmt(max*0.25);
   $("axis50").textContent=axisFmt(max*0.5);
   $("axis75").textContent=axisFmt(max*0.75);
-  $("axisMax").textContent=fmt(max);
+  $("axisMax").textContent=axisFmt(max);
   // net gap / surplus bracket between the two hero-bar endpoints
   var lo=Math.min(r.gross,r.benefits), hi=Math.max(r.gross,r.benefits);
   var surplus=r.netSocietal>=0;
@@ -949,8 +965,13 @@ function render(){
   bracket.style.left=pctOf(lo)+"%";
   bracket.style.width=Math.max(0.6,pctOf(hi)-pctOf(lo))+"%";
   bracket.className="gap-bracket"+(surplus?" surplus":"");
-  // keep the label inside the track even when the bracket hugs an edge
-  gapLabel.style.left=Math.max(14,Math.min(86,(pctOf(lo)+pctOf(hi))/2))+"%";
+  // Keep the label inside the track even when the bracket hugs an edge:
+  // anchor it to the bracket's outer end instead of centring it past the
+  // track (which pushed it over the axis labels on narrow screens).
+  var gapMid=(pctOf(lo)+pctOf(hi))/2;
+  if(gapMid>72){gapLabel.style.left=pctOf(hi)+"%";gapLabel.style.transform="translateX(-100%)"}
+  else if(gapMid<28){gapLabel.style.left=pctOf(lo)+"%";gapLabel.style.transform="translateX(0)"}
+  else{gapLabel.style.left=gapMid+"%";gapLabel.style.transform="translateX(-50%)"}
   gapLabel.className="gap-label"+(surplus?" surplus":"");
   gapLabel.textContent=surplus?("surplus "+fmtSigned(r.netSocietal)):("shortfall −"+fmt(-r.netSocietal));
   $("socBcr").textContent=bcr.toFixed(2)+"×";
