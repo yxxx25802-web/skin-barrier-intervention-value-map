@@ -126,7 +126,7 @@ tr.hl td{background:var(--teal-soft);font-weight:700}
 .bar-row[hidden]{display:none}
 .bar-track{background:var(--panel2);border:1px solid var(--line);border-radius:8px;height:22px;overflow:hidden}
 .bar-fill{height:100%;width:0;background:var(--teal);border-radius:7px 0 0 7px;min-width:2px;transition:width .45s ease}
-.bar-fill.coral{background:var(--coral)} .bar-fill.amber{background:var(--amber)} .bar-fill.green{background:var(--green)}
+.bar-fill.coral{background:var(--coral)} .bar-fill.amber{background:var(--amber)} .bar-fill.green{background:var(--green)} .bar-fill.prod{background:#7a5fb0}
 .bar-row .val{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
 .chart-note{font-size:.86rem;color:var(--muted);margin:4px 0 10px}
 .chart-note strong{color:var(--ink)}
@@ -199,7 +199,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
   <div class="wrap">
     <p class="eyebrow">Skin-barrier intervention · Singapore</p>
     <h1>The eczema cascade is expensive. Who pays to interrupt it?</h1>
-    <p class="lede">A value map of early skin-barrier intervention — and an interactive, fully editable model of what happens if Singapore subsidises dupilumab (Dupixent) for young children: how many injections, what parents might save in money and caregiving time (simulated — see the evidence audit), what the government pays, and what might be a better alternative.</p>
+    <p class="lede">A value map of early skin-barrier intervention — and an interactive, fully editable model of what happens if Singapore subsidises dupilumab (Dupixent) for young children: how many injections, what parents might save in money, caregiving time and paid-work productivity (simulated — see the evidence audit), what the government pays, and what might be a better alternative.</p>
     <div class="hero-stats">
       <div class="hstat"><b>S$19,352</b><span>annual cost per child with severe eczema in Singapore (2017 prices, converted — see evidence audit)</span><span class="src-tag">Validated study · converted</span></div>
       <div class="hstat"><b>46%</b><span>of that cost is informal caregiving — parents' unpaid time</span><span class="src-tag">Validated study</span></div>
@@ -268,12 +268,12 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
   </div>
 
   <div class="audit-summary" aria-label="Claim breakdown by category">
-    <div class="kpi good"><b>7 / 20 · 35%</b><span><strong>Validated</strong> — direct source (study, label, HSA/ACE decision, trial)</span></div>
-    <div class="kpi"><b>3 / 20 · 15%</b><span><strong>Reported / indicative</strong> — press or clinic-listing figures, anecdotes, associations</span></div>
-    <div class="kpi"><b>5 / 20 · 25%</b><span><strong>Assumption</strong> — model inputs chosen by us, adjustable by slider</span></div>
-    <div class="kpi bad"><b>5 / 20 · 25%</b><span><strong>Modelled / simulated</strong> — calculated outputs and speculative claims</span></div>
+    <div class="kpi good"><b>7 / 23 · 30%</b><span><strong>Validated</strong> — direct source (study, label, HSA/ACE decision, trial)</span></div>
+    <div class="kpi"><b>3 / 23 · 13%</b><span><strong>Reported / indicative</strong> — press or clinic-listing figures, anecdotes, associations</span></div>
+    <div class="kpi"><b>7 / 23 · 30%</b><span><strong>Assumption</strong> — model inputs chosen by us, adjustable by slider</span></div>
+    <div class="kpi bad"><b>6 / 23 · 26%</b><span><strong>Modelled / simulated</strong> — calculated outputs and speculative claims</span></div>
   </div>
-  <p class="small">Count of the 20 claim groups in the ledger below, unweighted — a transparency tally, not a confidence score. By importance the split is starker: 100% of the headline ROI outputs (net family/societal position, benefit–cost ratio, break-evens, hours saved) are simulated, because they depend on assumptions no study has measured in Singapore.</p>
+  <p class="small">Count of the 23 claim groups in the ledger below, unweighted — a transparency tally, not a confidence score. By importance the split is starker: 100% of the headline ROI outputs (net family/societal position, benefit–cost ratio, break-evens, hours saved) are simulated, because they depend on assumptions no study has measured in Singapore.</p>
 
   <div class="ledger" role="table" aria-label="Evidence and simulation audit">
     <div class="ledger-row head" role="row"><p>Claim</p><p>Status</p><p>Basis &amp; limits</p></div>
@@ -291,10 +291,13 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
     <div class="ledger-row"><p>70% probability of meaningful response (default)</p><p><span class="tag amber">Assumption</span></p><p class="basis">Above adult RCT rates, based on paediatric real-world series. Slider-adjustable; benefits are weighted by it.</p></div>
     <div class="ledger-row"><p>50% cut in out-of-pocket/healthcare costs and 50% cut in caregiver time if responding</p><p><span class="tag amber">Assumption</span></p><p class="basis">No Singapore study measures these. They are the model's most consequential guesses — try 25% and 75%.</p></div>
     <div class="ledger-row"><p>Caregiver time valued at S$15/hour; 4 disrupted nights/week; 12 school/work days disrupted/year</p><p><span class="tag amber">Assumption</span></p><p class="basis">Defaults for stress proxies. Set time value to S$0 to count cash only.</p></div>
+    <div class="ledger-row"><p>Parent work productivity inputs: 6 workdays lost/year, 4 presenteeism-equivalent days/year, 50% cut if responding, S$200 per workday, 30% of lost days unpaid</p><p><span class="tag amber">Assumption</span></p><p class="basis">Defaults chosen by us, all slider-adjustable. S$200/day is a rough Singapore median-wage proxy (≈S$4,400/month at 22 workdays), not an official statistic and not any family's actual wage. No Singapore eczema study measures these work losses.</p></div>
+    <div class="ledger-row"><p>Hospital/ED visits avoided (1/year at S$800/visit, toggle off by default)</p><p><span class="tag amber">Assumption</span></p><p class="basis">Sensitivity toggle only. The baseline burden already includes a 17% healthcare share, so turning this on may double-count avoided healthcare — that is why it is off by default.</p></div>
     <div class="ledger-row"><p>Scenario settings: S$950/injection, 75% subsidy, 2 years' treatment, full adherence, 50% public share of healthcare costs</p><p><span class="tag amber">Assumption</span></p><p class="basis">Dupilumab has no subsidy today — the subsidy scenarios are hypothetical policy options, not current entitlements.</p></div>
     <div class="ledger-row"><p>ROI outputs: net family position, net societal return, benefit–cost ratio, break-even subsidy/price/response</p><p><span class="tag red">Simulated</span></p><p class="basis">Pure arithmetic on the assumptions above. Not observed savings, not a validated forecast.</p></div>
     <div class="ledger-row"><p>Avoided out-of-pocket, avoided healthcare and caregiver-time dollar values</p><p><span class="tag red">Simulated</span></p><p class="basis">Expected values (probability-weighted), not amounts any family has been shown to save.</p></div>
     <div class="ledger-row"><p>Caregiver hours, disrupted nights and school/work days saved</p><p><span class="tag red">Simulated</span></p><p class="basis">Directional stress proxies from your slider settings — not a validated stress or quality-of-life score.</p></div>
+    <div class="ledger-row"><p>Parent work-productivity benefit, workdays regained, and the break-even price with productivity included (S$588/injection at defaults, up from S$554 without it)</p><p><span class="tag red">Simulated</span></p><p class="basis">Expected-value arithmetic on the assumptions above, net of an overlap deduction (8 hrs per regained workday × caregiver-time value) so the same hours are not counted as both caregiving time and paid work. Wage recovery is split: the unpaid share to the family, paid-leave and presenteeism gains to the employer/society. Tax/CPF recovery is not modelled.</p></div>
     <div class="ledger-row"><p>Avoided atopic-march conditions and their cost saving (toggle)</p><p><span class="tag red">Simulated</span></p><p class="basis">Speculative. Off by default; turning it on assumes a causal prevention effect that trials have not established.</p></div>
     <div class="ledger-row"><p>Barrier-restoration / gene approaches as the cheaper long-term alternative</p><p><span class="tag red">Simulated</span></p><p class="basis">Pipeline hypothesis. No proven product, price or efficacy exists yet to validate the claim.</p></div>
   </div>
@@ -304,7 +307,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
 <section id="calculator">
   <div class="sec-head">
     <h2>2 · ROI calculator: what if dupilumab were subsidised?</h2>
-    <p>Every assumption is a slider, and <strong>every output is simulated</strong> — scenario arithmetic, not observed savings. Defaults: a child under 6 with severe eczema, S$950 per injection, 75% subsidy (the top MAF tier), 2 years of treatment. Change anything and watch who gains, who pays, and where break-even sits.</p>
+    <p>Every assumption is a slider, and <strong>every output is simulated</strong> — scenario arithmetic, not observed savings. Defaults: a child under 6 with severe eczema, S$950 per injection, 75% subsidy (the top MAF tier), 2 years of treatment, and parent work productivity counted net of overlap with caregiver time — which lifts the societal break-even price from S$554 to <strong>S$588 per injection</strong> (still well below S$950). Change anything and watch who gains, who pays, and where break-even sits.</p>
   </div>
 
   <div class="calc">
@@ -389,6 +392,52 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
         <p class="hint">Set to S$0 to count cash only. The study's 46% caregiving share is <em>not</em> also added — time is valued here instead, to avoid double-counting.</p>
       </div>
 
+      <h3>Parent work productivity <span class="tag red">Simulated</span></h3>
+      <p class="hint" style="font-size:.82rem;color:var(--muted)">Paid work regained when eczema is controlled: fewer days off (absenteeism) and fewer impaired days at work (presenteeism). To avoid double-counting, the model deducts the overlap with caregiver time already valued above — 8 hours per regained workday × your S$/hour — so the same hours are counted once, at the higher value. At defaults this adds a net S$896 over 2 years and lifts break-even from S$554 to S$588/injection.</p>
+      <div class="field">
+        <label for="workDays">Parental workdays lost / year at baseline <output id="workDaysOut"></output></label>
+        <input type="range" id="workDays" min="0" max="30" step="1" value="6">
+        <p class="hint">Sick / childcare leave for flares, clinic visits and broken nights. Assumption — set to 0 to exclude absenteeism.</p>
+      </div>
+      <div class="field">
+        <label for="presentDays">Presenteeism — equivalent days lost / year <output id="presentDaysOut"></output></label>
+        <input type="range" id="presentDays" min="0" max="20" step="0.5" value="4">
+        <p class="hint">Days' worth of output lost while at work but exhausted or distracted, expressed as equivalent full days. Optional — set to 0 to exclude.</p>
+      </div>
+      <div class="field">
+        <label for="workCut">Cut in lost / impaired workdays if responding <output id="workCutOut"></output></label>
+        <input type="range" id="workCut" min="0" max="90" step="1" value="50">
+      </div>
+      <div class="field">
+        <label for="dayVal">Value per workday <output id="dayValOut"></output></label>
+        <input type="range" id="dayVal" min="0" max="500" step="10" value="200">
+        <p class="hint">Assumption: S$200/day is a rough Singapore median-wage proxy (≈S$4,400/month at 22 workdays), not an official figure. Edit to the parent's actual daily wage/output.</p>
+      </div>
+      <div class="field">
+        <label for="unpaidShare">Share of lost workdays that are unpaid <output id="unpaidShareOut"></output></label>
+        <input type="range" id="unpaidShare" min="0" max="100" step="5" value="30">
+        <p class="hint">Who captures the gain: unpaid-leave wage recovery goes to the <strong>family</strong>; paid-leave absenteeism and presenteeism gains go to the <strong>employer/society</strong> (family wage was never lost). Both count in societal ROI; only the family share counts in net family position.</p>
+      </div>
+
+      <div class="toggle">
+        <input type="checkbox" id="hospital">
+        <div>
+          <label for="hospital">Add hospital / ED visits avoided (may overlap — off by default)</label>
+          <p class="hint" style="margin:2px 0 0">⚠ The baseline burden already includes a 17% healthcare share, and avoided healthcare is already counted above. Turning this on adds visits on top and <strong>may double-count</strong> — use only as a sensitivity check if you believe hospital/ED savings exceed that 17% share.</p>
+        </div>
+      </div>
+      <div id="hospitalFields" hidden>
+        <div class="field">
+          <label for="hospVisits">Hospital / ED visits avoided / year if responding <output id="hospVisitsOut"></output></label>
+          <input type="range" id="hospVisits" min="0" max="6" step="0.5" value="1">
+        </div>
+        <div class="field">
+          <label for="hospCost">Cost per visit <output id="hospCostOut"></output></label>
+          <input type="range" id="hospCost" min="0" max="3000" step="50" value="800">
+          <p class="hint">Assumption, in S$. Counted in societal benefits only, not as family cash (visits are usually partly subsidised/insured).</p>
+        </div>
+      </div>
+
       <div class="toggle">
         <input type="checkbox" id="march">
         <div>
@@ -423,8 +472,9 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
           <input type="range" id="nights" min="0" max="7" step="0.5" value="4">
         </div>
         <div class="field">
-          <label for="missed">School / work days disrupted per year <output id="missedOut"></output></label>
+          <label for="missed">Child school days disrupted per year <output id="missedOut"></output></label>
           <input type="range" id="missed" min="0" max="60" step="1" value="12">
+          <p class="hint">Child's schooling only — parent workdays are modelled separately above, so they are not counted twice.</p>
         </div>
       </details>
     </div>
@@ -439,7 +489,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
           <div class="kpi"><b id="kGross">—</b><span>gross drug cost</span></div>
           <div class="kpi"><b id="kGov">—</b><span>government subsidy cost</span></div>
           <div class="kpi"><b id="kParent">—</b><span>parents pay for drug</span></div>
-          <div class="kpi" id="kFamBox"><b id="kFam">—</b><span>net family position, simulated (cash + time value)</span></div>
+          <div class="kpi" id="kFamBox"><b id="kFam">—</b><span>net family position, simulated (cash + time + wage recovery)</span></div>
           <div class="kpi" id="kSocBox"><b id="kSoc">—</b><span>net societal return, simulated (benefits − gross cost)</span></div>
         </div>
 
@@ -459,12 +509,14 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
         <div class="net-scale" aria-hidden="true"><span></span><span class="ticks"><span>− behind</span><span>0</span><span>ahead +</span></span><span></span></div>
 
         <h3 style="font-size:1.05rem;margin-top:22px">Societal benefits vs gross cost — simulated (whole treatment period)</h3>
-        <p class="chart-note"><strong>Societal benefits don't change with subsidy — subsidy only changes who pays.</strong> These bars stay put when you move the subsidy slider, by design; they move when you change price, severity, response, caregiver time or duration.</p>
+        <p class="chart-note"><strong>Societal benefits don't change with subsidy — subsidy only changes who pays.</strong> These bars stay put when you move the subsidy slider, by design; they move when you change price, severity, response, caregiver time, work productivity or duration.</p>
         <div class="bars" id="bars">
           <div class="bar-row"><span>Gross drug cost</span><div class="bar-track"><div class="bar-fill coral" id="barGross"></div></div><span class="val" id="barGrossVal">—</span></div>
           <div class="bar-row"><span>Avoided out-of-pocket</span><div class="bar-track"><div class="bar-fill" id="barOOP"></div></div><span class="val" id="barOOPVal">—</span></div>
           <div class="bar-row"><span>Avoided healthcare</span><div class="bar-track"><div class="bar-fill" id="barHealth"></div></div><span class="val" id="barHealthVal">—</span></div>
           <div class="bar-row"><span>Caregiver time value</span><div class="bar-track"><div class="bar-fill green" id="barTime"></div></div><span class="val" id="barTimeVal">—</span></div>
+          <div class="bar-row" id="barProdRow"><span>Parent work productivity (net of overlap)</span><div class="bar-track"><div class="bar-fill prod" id="barProd"></div></div><span class="val" id="barProdVal">—</span></div>
+          <div class="bar-row" id="barHospRow" hidden><span>Hospital/ED avoided ⚠ may overlap</span><div class="bar-track"><div class="bar-fill amber" id="barHosp"></div></div><span class="val" id="barHospVal">—</span></div>
           <div class="bar-row" id="barMarchRow" hidden><span>Avoided atopic march ⚠ uncertain</span><div class="bar-track"><div class="bar-fill amber" id="barMarch"></div></div><span class="val" id="barMarchVal">—</span></div>
           <div class="bar-row"><span>Total benefits</span><div class="bar-track"><div class="bar-fill green" id="barBenefits"></div></div><span class="val" id="barBenefitsVal">—</span></div>
         </div>
@@ -496,7 +548,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
     </div>
   </div>
 
-  <div class="disclaimer"><strong>Simulated outputs are scenario arithmetic, not observed savings or a validated forecast.</strong> Illustrative model, not medical or funding advice. It simplifies: no discounting, no clinic/administration or monitoring costs, no adverse-event costs, benefits stop when treatment stops, and response is a single probability. Real HTA (like ACE's) uses quality-adjusted life years and negotiated confidential prices. Use this to see <em>which assumptions drive the answer</em> — mainly severity, price, and whether caregiver time counts.</div>
+  <div class="disclaimer"><strong>Simulated outputs are scenario arithmetic, not observed savings or a validated forecast.</strong> Illustrative model, not medical or funding advice. It simplifies: no discounting, no clinic/administration or monitoring costs, no adverse-event costs, benefits stop when treatment stops, response is a single probability, work-productivity defaults (6 days lost, 4 presenteeism-equivalent days, S$200/day) are assumptions, and tax/CPF recovery from regained work is not counted. Real HTA (like ACE's) uses quality-adjusted life years and negotiated confidential prices. Use this to see <em>which assumptions drive the answer</em> — mainly severity, price, and whether caregiver time counts.</div>
 </section>
 
 <!-- ============ STRESS ============ -->
@@ -510,7 +562,8 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
       <div class="kpi good"><b id="pHours">—</b><span>caregiver hours saved over treatment — simulated (expected value)</span></div>
       <div class="kpi good"><b id="pHoursWk">—</b><span>hours back per week — simulated</span></div>
       <div class="kpi good"><b id="pNights">—</b><span>fewer disrupted nights per week — simulated</span></div>
-      <div class="kpi good"><b id="pDays">—</b><span>school / work days recovered over treatment — simulated</span></div>
+      <div class="kpi good"><b id="pDays">—</b><span>child school days recovered over treatment — simulated</span></div>
+      <div class="kpi good"><b id="pWork">—</b><span>parent workdays regained over treatment (incl. presenteeism-equivalent) — simulated</span></div>
     </div>
     <div class="grid2" style="margin-top:18px">
       <div>
@@ -544,7 +597,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
       <h3>Dupilumab (Dupixent)</h3>
       <p class="small">Anti–IL-4Rα; blocks IL-4 + IL-13. 13 injections/yr under 6 or &lt;30 kg; 26/yr above. Only biologic in the early window.</p>
       <dl><dt>Cost</dt><dd>&gt;S$900–1,000/injection → ~S$12k/yr (q4w) to ~S$25k/yr (q2w)</dd>
-      <dt>Verdict</dt><dd>Best early-window option clinically, and a 60–75% subsidy puts severe-case families ahead once caregiver time counts — but at list price society still loses (simulated default model: −S$10,298 over 2 years, BCR 0.58×). Blanket subsidy at list price is hard to justify — targeted subsidy tied to a negotiated price is the case to make.</dd></dl>
+      <dt>Verdict</dt><dd>Best early-window option clinically, and a 60–75% subsidy puts severe-case families ahead once caregiver time counts — but at list price society still loses (simulated default model, incl. parent work productivity: −S$9,402 over 2 years, BCR 0.62×). Blanket subsidy at list price is hard to justify — targeted subsidy tied to a negotiated price is the case to make.</dd></dl>
     </div>
     <div class="card alt">
       <span class="tag">≥12 years · MAF-subsidised</span>
@@ -582,7 +635,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
   <div class="rec">
     <span class="tag">Recommendation</span> <span class="tag red">Based on simulated defaults</span>
     <h3 style="margin-top:10px">Targeted subsidy with teeth — not a blanket listing, not nothing</h3>
-    <p>Run the calculator at its defaults — severe baseline, S$950/injection, 70% response, caregiver time valued at S$15/hr — and dupilumab does <strong>not</strong> break even for society: S$14,402 of simulated expected benefits against S$24,700 gross cost over two years (net −S$10,298, BCR 0.58×), and no achievable response rate fixes that at list price. Break-even needs a price near <strong>S$554 per injection</strong> under these assumptions, or benefits this model doesn't count (quality of life, schooling, avoided atopic march). Yet at 75% subsidy the <em>family</em> is a simulated S$5,463 ahead — the gap between family gain and societal loss is exactly the policy tension. That argues against blanket subsidy at list price — and against the current position, where the only early-window biologic is fully on parents while a subsidised alternative exists only from age 12.</p>
+    <p>Run the calculator at its defaults — severe baseline, S$950/injection, 70% response, caregiver time valued at S$15/hr, and parent work productivity now counted (6 workdays lost + 4 presenteeism-equivalent days a year at S$200/day, net of overlap with caregiver time) — and dupilumab still does <strong>not</strong> break even for society: S$15,298 of simulated expected benefits against S$24,700 gross cost over two years (net −S$9,402, BCR 0.62×), and no achievable response rate fixes that at list price. Counting productivity lifts the break-even price from S$554 to <strong>S$588 per injection</strong> under these assumptions — helpful, not decisive; the rest would need benefits this model doesn't count (quality of life, schooling, mental health, avoided atopic march, tax recovery) or a lower price. Yet at 75% subsidy the <em>family</em> is a simulated S$5,564 ahead — the gap between family gain and societal loss is exactly the policy tension. That argues against blanket subsidy at list price — and against the current position, where the only early-window biologic is fully on parents while a subsidised alternative exists only from age 12.</p>
     <ul>
       <li><strong>Restrict to severe early-childhood disease</strong> (e.g. PGA 3–4 / EASI ≥16, failed optimised topicals ± systemic) — where baseline burden is ~S$23,222/yr in today's Singapore dollars (S$19,352 in 2017 prices, converted, plus the +20% uplift assumption) and q4w dosing keeps injection count at 13/yr.</li>
       <li><strong>Negotiate price first:</strong> outcomes-based / price-volume agreement. Every S$100 off the injection price is worth more than 10 points of subsidy percentage, because it improves societal ROI, not just its distribution. Check the break-even price in the calculator.</li>
@@ -606,7 +659,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
       <li>Lebrikizumab Singapore registration (HSA, 2 May 2025): <a href="https://isomer-user-content.by.gov.sg/409/75edb153-6aa1-4c34-8986-0dd093386d9c/ebglyss_summary-report_02may2025.pdf">Ebglyss summary report</a> — ≥12 years, ≥40 kg; monthly maintenance after response.</li>
       <li>JECS GWAS, <a href="https://www.nature.com/articles/s41586-026-11450-2">Nature 2026</a>: eczema–egg allergy genetic correlation r<sub>g</sub> = 0.83 via skin-barrier genes (<em>FLG</em>, <em>SERPINB7</em>).</li>
     </ul>
-    <p class="small"><strong>Currency:</strong> all amounts are Singapore dollars (S$). Study costs originally in US dollars are converted at S$1.35/US$ (approx. 2017); the +20% uplift to today's prices is a separate, adjustable assumption. <strong>Method (simulated):</strong> avoided out-of-pocket = 37% of converted baseline × cost-cut × response probability; avoided healthcare = 17% × cost-cut × response; caregiver time valued separately at your S$/hour (the study's 46% imputed caregiving share is not double-counted). Net family = avoided out-of-pocket + time value (+ speculative march saving if enabled) − parent drug payment. Net societal = all avoided costs − gross drug cost. No discounting; benefits only during treatment.</p>
+    <p class="small"><strong>Currency:</strong> all amounts are Singapore dollars (S$). Study costs originally in US dollars are converted at S$1.35/US$ (approx. 2017); the +20% uplift to today's prices is a separate, adjustable assumption. <strong>Method (simulated):</strong> avoided out-of-pocket = 37% of converted baseline × cost-cut × response probability; avoided healthcare = 17% × cost-cut × response; caregiver time valued separately at your S$/hour (the study's 46% imputed caregiving share is not double-counted). Parent work productivity (simulated) = (workdays lost + presenteeism-equivalent days) × cut if responding × response probability × S$/workday, minus an overlap deduction (regained workdays × 8 hrs × caregiver-time S$/hr, capped at the absenteeism value and at caregiver time counted) so hours are not counted as both caregiving and paid work. The unpaid share of net absenteeism gain is credited to the family as wage recovery; paid-leave and presenteeism gains are credited to employer/society; tax/CPF recovery is not modelled. Hospital/ED visits avoided are an off-by-default sensitivity toggle that may double-count the 17% healthcare share. Net family = avoided out-of-pocket + time value + family wage recovery (+ speculative march saving if enabled) − parent drug payment. Net societal = all avoided costs incl. net productivity − gross drug cost. No discounting; benefits only during treatment.</p>
   </div>
 </section>
 
@@ -646,19 +699,43 @@ function compute(subsidyOverride){
   var healthYr=0.17*baseline*cashCut*resp;
   var hoursSavedYr=val("careHrs")*52*careCut*resp;
   var timeYr=hoursSavedYr*val("timeVal");
+  // Parent work productivity (simulated). Gross = absenteeism + presenteeism
+  // days regained (expected value). Overlap deduction removes hours already
+  // valued as caregiver time (8 hrs per regained workday) so the same hours
+  // are counted once. Presenteeism has no overlap (parent is at work).
+  var workCut=val("workCut")/100, dayVal=val("dayVal");
+  var daysRegainedYr=val("workDays")*workCut*resp;
+  var presentRegainedYr=val("presentDays")*workCut*resp;
+  var absentYr=daysRegainedYr*dayVal;
+  var presentYr=presentRegainedYr*dayVal;
+  var overlapYr=Math.min(absentYr,daysRegainedYr*8*val("timeVal"),timeYr);
+  var prodNetYr=absentYr+presentYr-overlapYr;
+  var unpaidShare=val("unpaidShare")/100;
+  // Wage recovery split: unpaid share of net absenteeism gain -> family;
+  // paid-leave absenteeism + presenteeism -> employer/society.
+  var famProdYr=unpaidShare*(absentYr-overlapYr);
+  var famWageYr=unpaidShare*absentYr; // gross cash wage recovered (cash-only line)
+  var employerProdYr=prodNetYr-famProdYr;
+  var prodNetTotal=prodNetYr*years, famProdTotal=famProdYr*years;
+  // Hospital/ED sensitivity toggle (off by default; may overlap 17% healthcare share)
+  var hospYr=$("hospital").checked?val("hospVisits")*val("hospCost")*resp:0;
+  var hospTotal=hospYr*years;
   var marchTotal=0;
   if($("march").checked){
     marchTotal=(val("marchProb")/100)*val("marchCost")*val("marchYears")*resp;
   }
   var avoidedOOP=oopYr*years, avoidedHealth=healthYr*years, timeValTotal=timeYr*years;
-  var benefits=avoidedOOP+avoidedHealth+timeValTotal+marchTotal;
-  var netFamily=avoidedOOP+timeValTotal+marchTotal-parent;
-  var netFamilyCash=avoidedOOP+marchTotal-parent;
+  var benefits=avoidedOOP+avoidedHealth+timeValTotal+prodNetTotal+hospTotal+marchTotal;
+  var netFamily=avoidedOOP+timeValTotal+famProdTotal+marchTotal-parent;
+  var netFamilyCash=avoidedOOP+famWageYr*years+marchTotal-parent;
   var netSocietal=benefits-gross;
   var govNet=gov-avoidedHealth*(val("pubShare")/100);
   return {band:band,years:years,price:price,subsidy:subsidy,injections:injections,gross:gross,gov:gov,parent:parent,
     baseline:baseline,resp:resp,oopYr:oopYr,healthYr:healthYr,hoursSavedYr:hoursSavedYr,timeYr:timeYr,
     avoidedOOP:avoidedOOP,avoidedHealth:avoidedHealth,timeValTotal:timeValTotal,marchTotal:marchTotal,
+    daysRegainedYr:daysRegainedYr,presentRegainedYr:presentRegainedYr,absentYr:absentYr,presentYr:presentYr,
+    overlapYr:overlapYr,prodNetYr:prodNetYr,prodNetTotal:prodNetTotal,famProdYr:famProdYr,famProdTotal:famProdTotal,
+    famWageYr:famWageYr,employerProdYr:employerProdYr,hospYr:hospYr,hospTotal:hospTotal,
     benefits:benefits,netFamily:netFamily,netFamilyCash:netFamilyCash,netSocietal:netSocietal,govNet:govNet};
 }
 
@@ -688,6 +765,13 @@ function render(){
   $("careHrsOut").textContent=val("careHrs").toFixed(1)+" hrs/wk";
   $("careCutOut").textContent=val("careCut")+"%";
   $("timeValOut").textContent=fmt(val("timeVal"))+"/hr";
+  $("workDaysOut").textContent=val("workDays")+" days/yr";
+  $("presentDaysOut").textContent=val("presentDays")+" days/yr";
+  $("workCutOut").textContent=val("workCut")+"%";
+  $("dayValOut").textContent=fmt(val("dayVal"))+"/day";
+  $("unpaidShareOut").textContent=val("unpaidShare")+"% unpaid";
+  $("hospVisitsOut").textContent=val("hospVisits")+" /yr";
+  $("hospCostOut").textContent=fmt(val("hospCost"))+"/visit";
   $("marchProbOut").textContent=val("marchProb")+"%";
   $("marchCostOut").textContent=fmt(val("marchCost"))+"/yr";
   $("marchYearsOut").textContent=val("marchYears")+" yrs";
@@ -697,6 +781,7 @@ function render(){
   $("bandHint").textContent=r.band.desc;
   $("baselineSGD").textContent=fmt(r.baseline);
   $("marchFields").hidden=!$("march").checked;
+  $("hospitalFields").hidden=!$("hospital").checked;
   var segBtns=$("subsidySeg").querySelectorAll("button");
   for(var i=0;i<segBtns.length;i++){segBtns[i].setAttribute("aria-pressed",parseFloat(segBtns[i].dataset.v)===val("subsidy")?"true":"false")}
 
@@ -718,7 +803,7 @@ function render(){
     verdict.innerHTML="<strong>Win–win at these settings.</strong> Expected benefits ("+fmt(r.benefits)+") exceed the gross drug cost ("+fmt(r.gross)+") — benefit–cost ratio "+bcr.toFixed(2)+"× — and the family comes out ahead too. The question becomes targeting and price, not whether.";
   }else if(r.netFamily>=0){
     verdict.className="verdict neg";
-    verdict.innerHTML="<strong>Family gains, society pays.</strong> At "+Math.round(r.subsidy*100)+"% subsidy the family is ahead by "+fmt(r.netFamily)+", but total benefits ("+fmt(r.benefits)+") don't cover the gross cost ("+fmt(r.gross)+", BCR "+bcr.toFixed(2)+"×). Justifiable only if you value the uncounted gains — sleep, schooling, equity — or negotiate the price down toward "+fmt(r.benefits/Math.max(1,r.injections))+"/injection.";
+    verdict.innerHTML="<strong>Family gains, society pays.</strong> At "+Math.round(r.subsidy*100)+"% subsidy the family is ahead by "+fmt(r.netFamily)+", but total benefits ("+fmt(r.benefits)+") don't cover the gross cost ("+fmt(r.gross)+", BCR "+bcr.toFixed(2)+"×). Justifiable only if you value the uncounted gains — sleep, schooling, mental health, equity, tax recovery — or negotiate the price down toward "+fmt(r.benefits/Math.max(1,r.injections))+"/injection.";
   }else{
     verdict.className="verdict neg";
     verdict.innerHTML="<strong>Doesn't pay at these settings.</strong> The family is behind by "+fmt(-r.netFamily)+" and society by "+fmt(-r.netSocietal)+" (BCR "+bcr.toFixed(2)+"×). Levers that flip it: more severe baseline, higher response, valuing caregiver time, or a lower negotiated price (break-even ≈ "+fmt(r.benefits/Math.max(1,r.injections))+"/injection).";
@@ -750,6 +835,10 @@ function render(){
   setBar("barOOP","barOOPVal",r.avoidedOOP,max);
   setBar("barHealth","barHealthVal",r.avoidedHealth,max);
   setBar("barTime","barTimeVal",r.timeValTotal,max);
+  $("barProdRow").hidden=!(r.prodNetTotal>0);
+  setBar("barProd","barProdVal",r.prodNetTotal,max);
+  $("barHospRow").hidden=!(r.hospTotal>0);
+  setBar("barHosp","barHospVal",r.hospTotal,max);
   $("barMarchRow").hidden=!(r.marchTotal>0);
   setBar("barMarch","barMarchVal",r.marchTotal,max);
   setBar("barBenefits","barBenefitsVal",r.benefits,max);
@@ -763,9 +852,15 @@ function render(){
   d+=row("Avoided family out-of-pocket (expected)",fmtSigned(r.oopYr),fmtSigned(r.avoidedOOP));
   d+=row("Avoided healthcare use (expected)",fmtSigned(r.healthYr),fmtSigned(r.avoidedHealth));
   d+=row("Caregiver time saved — "+Math.round(r.hoursSavedYr)+" hrs/yr valued at "+fmt(val("timeVal"))+"/hr",fmtSigned(r.timeYr),fmtSigned(r.timeValTotal));
+  d+=row("Parent work productivity — "+r.daysRegainedYr.toFixed(1)+" workdays + "+r.presentRegainedYr.toFixed(1)+" presenteeism-equiv. days regained/yr at "+fmt(val("dayVal"))+"/day (gross, expected)",fmtSigned(r.absentYr+r.presentYr),fmtSigned((r.absentYr+r.presentYr)*r.years));
+  if(r.overlapYr>0)d+=row("&nbsp;&nbsp;Less overlap with caregiver time already valued (8 hrs/workday)","−"+fmt(r.overlapYr),"−"+fmt(r.overlapYr*r.years));
+  d+=row("&nbsp;&nbsp;Net additional productivity counted (societal)",fmtSigned(r.prodNetYr),fmtSigned(r.prodNetTotal));
+  d+=row("&nbsp;&nbsp;&nbsp;&nbsp;of which family wage recovery ("+val("unpaidShare")+"% unpaid share)",fmtSigned(r.famProdYr),fmtSigned(r.famProdTotal));
+  d+=row("&nbsp;&nbsp;&nbsp;&nbsp;of which employer / society (paid leave + presenteeism)",fmtSigned(r.employerProdYr),fmtSigned(r.employerProdYr*r.years));
+  if(r.hospTotal>0)d+=row("Hospital/ED visits avoided ⚠ may overlap avoided healthcare above",fmtSigned(r.hospYr),fmtSigned(r.hospTotal));
   if(r.marchTotal>0)d+=row("Avoided atopic-march cost ⚠ speculative","—",fmtSigned(r.marchTotal));
-  d+=row("Net family position (cash only)",fmtSigned(r.netFamilyCash/r.years),fmtSigned(r.netFamilyCash));
-  d+=row("Net family position (cash + time value)",fmtSigned(r.netFamily/r.years),fmtSigned(r.netFamily),true);
+  d+=row("Net family position (cash only, incl. wage recovery)",fmtSigned(r.netFamilyCash/r.years),fmtSigned(r.netFamilyCash));
+  d+=row("Net family position (cash + time + family productivity)",fmtSigned(r.netFamily/r.years),fmtSigned(r.netFamily),true);
   d+=row("Net societal return (benefits − gross cost)",fmtSigned(r.netSocietal/r.years),fmtSigned(r.netSocietal),true);
   d+=row("Government net fiscal cost (subsidy − avoided public healthcare)",fmt(r.govNet/r.years),fmt(r.govNet));
   d+=row("Societal ROI","—",(r.gross>0?((r.netSocietal/r.gross*100).toFixed(0)+"%"):"—")+" · BCR "+bcr.toFixed(2)+"×");
@@ -781,7 +876,7 @@ function render(){
   $("scenarioBody").innerHTML=s;
 
   // break-evens
-  var famBenefits=r.avoidedOOP+r.timeValTotal+r.marchTotal;
+  var famBenefits=r.avoidedOOP+r.timeValTotal+r.famProdTotal+r.marchTotal;
   var beSub=r.gross>0?(1-famBenefits/r.gross)*100:0;
   $("beSubsidy").textContent=beSub<=0?"0% (already ahead)":(beSub>100?">100% (never)":beSub.toFixed(0)+"%");
   var benefitsAtFullResp=r.resp>0?r.benefits/r.resp:0;
@@ -795,9 +890,10 @@ function render(){
   $("pHoursWk").textContent=(r.hoursSavedYr/52).toFixed(1)+" hrs";
   $("pNights").textContent=(val("nights")*(val("careCut")/100)*r.resp).toFixed(1);
   $("pDays").textContent=Math.round(val("missed")*(val("cashCut")/100)*r.resp*r.years);
+  $("pWork").textContent=((r.daysRegainedYr+r.presentRegainedYr)*r.years).toFixed(1)+" days";
 }
 
-var ids=["band","price","years","subsidy","severity","infl","response","cashCut","careHrs","careCut","timeVal","march","marchProb","marchCost","marchYears","pubShare","nights","missed"];
+var ids=["band","price","years","subsidy","severity","infl","response","cashCut","careHrs","careCut","timeVal","workDays","presentDays","workCut","dayVal","unpaidShare","hospital","hospVisits","hospCost","march","marchProb","marchCost","marchYears","pubShare","nights","missed"];
 ids.forEach(function(id){$(id).addEventListener("input",render);$(id).addEventListener("change",render)});
 $("subsidySeg").addEventListener("click",function(e){
   var b=e.target.closest("button");if(!b)return;
