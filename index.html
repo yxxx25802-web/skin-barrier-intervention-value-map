@@ -123,10 +123,32 @@ td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-n
 tr.hl td{background:var(--teal-soft);font-weight:700}
 .bars{margin:14px 0}
 .bar-row{display:grid;grid-template-columns:170px 1fr 110px;gap:10px;align-items:center;margin:8px 0;font-size:.88rem}
+.bar-row[hidden]{display:none}
 .bar-track{background:var(--panel2);border:1px solid var(--line);border-radius:8px;height:22px;overflow:hidden}
-.bar-fill{height:100%;background:var(--teal);border-radius:7px 0 0 7px;min-width:2px;transition:width .35s ease}
+.bar-fill{height:100%;width:0;background:var(--teal);border-radius:7px 0 0 7px;min-width:2px;transition:width .45s ease}
 .bar-fill.coral{background:var(--coral)} .bar-fill.amber{background:var(--amber)} .bar-fill.green{background:var(--green)}
 .bar-row .val{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.chart-note{font-size:.86rem;color:var(--muted);margin:4px 0 10px}
+.chart-note strong{color:var(--ink)}
+.split-track{display:flex;height:38px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel2)}
+.split-seg{height:100%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:.9rem;white-space:nowrap;overflow:hidden;transition:width .45s ease;min-width:0}
+.split-seg.gov{background:var(--teal)}
+.split-seg.parent{background:var(--coral)}
+.split-legend{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 4px;font-size:.9rem}
+.split-legend .who{display:flex;align-items:center;gap:8px;font-weight:700}
+.split-legend .amt{font-size:1.12rem;font-weight:800;font-variant-numeric:tabular-nums}
+.split-legend .sub{color:var(--muted);font-size:.82rem}
+.dot{width:12px;height:12px;border-radius:3px;flex:0 0 auto}
+.dot.gov{background:var(--teal)} .dot.parent{background:var(--coral)}
+.net-row{display:grid;grid-template-columns:170px 1fr 110px;gap:10px;align-items:center;margin:10px 0;font-size:.88rem}
+.net-track{position:relative;background:var(--panel2);border:1px solid var(--line);border-radius:8px;height:24px;overflow:hidden}
+.net-track::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--muted);opacity:.65}
+.net-fill{position:absolute;top:0;bottom:0;left:50%;width:0;transition:left .45s ease,width .45s ease,background-color .3s ease}
+.net-fill.pos{background:var(--green)} .net-fill.neg{background:var(--red)}
+.net-row .val{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.net-scale{display:grid;grid-template-columns:170px 1fr 110px;gap:10px;font-size:.75rem;color:var(--muted)}
+.net-scale .ticks{display:flex;justify-content:space-between}
+@media(max-width:560px){.net-row,.net-scale{grid-template-columns:110px 1fr 88px;font-size:.8rem}.split-legend{grid-template-columns:1fr 1fr;gap:8px}.split-legend .amt{font-size:1rem}}
 @media(max-width:560px){.bar-row{grid-template-columns:110px 1fr 88px;font-size:.8rem}
 table{font-size:.8rem}th,td{padding:8px 4px}td.num,th.num{white-space:normal}
 .card{padding:16px}.wrap{padding-left:12px;padding-right:12px}}
@@ -168,7 +190,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
   section{margin-top:26px} .hero{padding:24px 0}
   a{color:inherit;text-decoration:none}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar-fill{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar-fill,.split-seg,.net-fill{transition:none}}
 </style>
 </head>
 <body>
@@ -421,8 +443,31 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
           <div class="kpi" id="kSocBox"><b id="kSoc">—</b><span>net societal return, simulated (benefits − gross cost)</span></div>
         </div>
 
-        <h3 style="font-size:1.05rem;margin-top:22px">Benefits vs drug cost — simulated (whole treatment period)</h3>
-        <div class="bars" id="bars"></div>
+        <h3 style="font-size:1.05rem;margin-top:22px">Who pays the drug bill? — this moves with the subsidy</h3>
+        <p class="chart-note" id="splitNote">Drag the subsidy slider or tap a preset: the split below, the amounts under it and the net family bar all move.</p>
+        <div class="split-track" id="splitTrack" role="img" aria-label="Split of gross drug cost between government subsidy and parents">
+          <div class="split-seg gov" id="splitGov" style="width:75%"></div>
+          <div class="split-seg parent" id="splitParent" style="width:25%"></div>
+        </div>
+        <div class="split-legend">
+          <div><div class="who"><span class="dot gov"></span>Government subsidy</div><div class="amt" id="splitGovAmt">—</div><div class="sub" id="splitGovSub">—</div></div>
+          <div><div class="who"><span class="dot parent"></span>Parents pay</div><div class="amt" id="splitParentAmt">—</div><div class="sub" id="splitParentSub">—</div></div>
+        </div>
+
+        <div class="net-row"><span><strong>Net family position</strong><br><span class="small">moves with subsidy</span></span><div class="net-track"><div class="net-fill pos" id="netFamFill"></div></div><span class="val" id="netFamVal">—</span></div>
+        <div class="net-row"><span>Net societal return<br><span class="small">doesn't move with subsidy</span></span><div class="net-track"><div class="net-fill neg" id="netSocFill"></div></div><span class="val" id="netSocVal">—</span></div>
+        <div class="net-scale" aria-hidden="true"><span></span><span class="ticks"><span>− behind</span><span>0</span><span>ahead +</span></span><span></span></div>
+
+        <h3 style="font-size:1.05rem;margin-top:22px">Societal benefits vs gross cost — simulated (whole treatment period)</h3>
+        <p class="chart-note"><strong>Societal benefits don't change with subsidy — subsidy only changes who pays.</strong> These bars stay put when you move the subsidy slider, by design; they move when you change price, severity, response, caregiver time or duration.</p>
+        <div class="bars" id="bars">
+          <div class="bar-row"><span>Gross drug cost</span><div class="bar-track"><div class="bar-fill coral" id="barGross"></div></div><span class="val" id="barGrossVal">—</span></div>
+          <div class="bar-row"><span>Avoided out-of-pocket</span><div class="bar-track"><div class="bar-fill" id="barOOP"></div></div><span class="val" id="barOOPVal">—</span></div>
+          <div class="bar-row"><span>Avoided healthcare</span><div class="bar-track"><div class="bar-fill" id="barHealth"></div></div><span class="val" id="barHealthVal">—</span></div>
+          <div class="bar-row"><span>Caregiver time value</span><div class="bar-track"><div class="bar-fill green" id="barTime"></div></div><span class="val" id="barTimeVal">—</span></div>
+          <div class="bar-row" id="barMarchRow" hidden><span>Avoided atopic march ⚠ uncertain</span><div class="bar-track"><div class="bar-fill amber" id="barMarch"></div></div><span class="val" id="barMarchVal">—</span></div>
+          <div class="bar-row"><span>Total benefits</span><div class="bar-track"><div class="bar-fill green" id="barBenefits"></div></div><span class="val" id="barBenefitsVal">—</span></div>
+        </div>
         <p class="small">Societal view: subsidy is a transfer between government and parents, so it does not change the societal total — only the price, response rate and burden avoided do. Subsidy decides <em>who</em> bears the cost; price negotiation decides whether it is worth bearing.</p>
 
         <div style="overflow-x:auto">
@@ -617,9 +662,18 @@ function compute(subsidyOverride){
     benefits:benefits,netFamily:netFamily,netFamilyCash:netFamilyCash,netSocietal:netSocietal,govNet:govNet};
 }
 
-function bar(label,value,max,cls){
+function setBar(fillId,valId,value,max){
   var pct=max>0?Math.max(0,Math.min(100,value/max*100)):0;
-  return '<div class="bar-row"><span>'+label+'</span><div class="bar-track"><div class="bar-fill '+cls+'" style="width:'+pct+'%"></div></div><span class="val">'+fmt(value)+'</span></div>';
+  $(fillId).style.width=pct+"%";
+  $(valId).textContent=fmt(value);
+}
+function setNet(fillId,valId,value,scale){
+  var half=scale>0?Math.min(50,Math.abs(value)/scale*50):0;
+  var fill=$(fillId);
+  fill.style.width=half+"%";
+  fill.style.left=(value>=0?50:50-half)+"%";
+  fill.className="net-fill "+(value>=0?"pos":"neg");
+  $(valId).textContent=fmtSigned(value);
 }
 
 function render(){
@@ -670,15 +724,35 @@ function render(){
     verdict.innerHTML="<strong>Doesn't pay at these settings.</strong> The family is behind by "+fmt(-r.netFamily)+" and society by "+fmt(-r.netSocietal)+" (BCR "+bcr.toFixed(2)+"×). Levers that flip it: more severe baseline, higher response, valuing caregiver time, or a lower negotiated price (break-even ≈ "+fmt(r.benefits/Math.max(1,r.injections))+"/injection).";
   }
 
-  // bars
+  // who-pays split: the part that moves with the subsidy.
+  // Persistent DOM nodes (not innerHTML) so width transitions actually animate.
+  var govPct=Math.round(r.subsidy*100), parentPct=100-govPct;
+  $("splitGov").style.width=govPct+"%";
+  $("splitParent").style.width=parentPct+"%";
+  $("splitGov").textContent=govPct>=14?govPct+"%":"";
+  $("splitParent").textContent=parentPct>=14?parentPct+"%":"";
+  $("splitGovAmt").textContent=fmt(r.gov);
+  $("splitGovSub").textContent=govPct+"% of "+fmt(r.gross)+" gross cost";
+  $("splitParentAmt").textContent=fmt(r.parent);
+  $("splitParentSub").textContent=parentPct+"% of "+fmt(r.gross)+" · "+fmt(r.parent/r.years)+"/year";
+  $("splitNote").innerHTML="At <strong>"+govPct+"% subsidy</strong>, government pays <strong>"+fmt(r.gov)+"</strong> and parents pay <strong>"+fmt(r.parent)+"</strong> of the "+fmt(r.gross)+" gross drug cost. Drag the subsidy slider or tap a preset and this split — and the net family bar below — moves.";
+  $("splitTrack").setAttribute("aria-label","Gross drug cost "+fmt(r.gross)+": government subsidy "+govPct+" percent, "+fmt(r.gov)+"; parents pay "+parentPct+" percent, "+fmt(r.parent));
+
+  // diverging net bars, scaled to the larger of gross cost / total benefits
+  var netScale=Math.max(r.gross,r.benefits,Math.abs(r.netFamily),Math.abs(r.netSocietal),1);
+  setNet("netFamFill","netFamVal",r.netFamily,netScale);
+  setNet("netSocFill","netSocVal",r.netSocietal,netScale);
+
+  // societal benefit bars: unchanged by subsidy (a transfer), moved by
+  // price / severity / response / caregiver-time / duration inputs.
   var max=Math.max(r.gross,r.benefits,1);
-  var html=bar("Gross drug cost",r.gross,max,"coral")
-    +bar("Avoided out-of-pocket",r.avoidedOOP,max,"")
-    +bar("Avoided healthcare",r.avoidedHealth,max,"")
-    +bar("Caregiver time value",r.timeValTotal,max,"green");
-  if(r.marchTotal>0)html+=bar("Avoided atopic march ⚠ uncertain",r.marchTotal,max,"amber");
-  html+=bar("Total benefits",r.benefits,max,"green");
-  $("bars").innerHTML=html;
+  setBar("barGross","barGrossVal",r.gross,max);
+  setBar("barOOP","barOOPVal",r.avoidedOOP,max);
+  setBar("barHealth","barHealthVal",r.avoidedHealth,max);
+  setBar("barTime","barTimeVal",r.timeValTotal,max);
+  $("barMarchRow").hidden=!(r.marchTotal>0);
+  setBar("barMarch","barMarchVal",r.marchTotal,max);
+  setBar("barBenefits","barBenefitsVal",r.benefits,max);
 
   // detail table
   function row(label,yr,total,hl){return '<tr'+(hl?' class="hl"':'')+'><td>'+label+'</td><td class="num">'+yr+'</td><td class="num">'+total+'</td></tr>'}
