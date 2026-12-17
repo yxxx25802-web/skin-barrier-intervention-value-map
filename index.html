@@ -246,7 +246,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
   <div class="wrap">
     <p class="eyebrow">Skin-barrier intervention · Singapore</p>
     <h1>The eczema cascade is expensive. Who pays to interrupt it?</h1>
-    <p class="lede">A value map of early skin-barrier intervention — and an interactive, fully editable model of what happens if Singapore subsidises dupilumab (Dupixent) for young children: how many injections, what parents might save in money, caregiving time and paid-work productivity (simulated — see the evidence audit), what the government pays, and what might be a better alternative.</p>
+    <p class="lede">A value map of early skin-barrier intervention — and an interactive, fully editable model of what happens if Singapore subsidises dupilumab (Dupixent) for young children: how many injections, what parents might save in money, caregiving time and paid-work productivity (simulated — see the evidence audit), what the government pays, whether the health gain is worth the net cost (QALYs, ICER and a fair-innings equity lens), and what might be a better alternative.</p>
     <div class="hero-stats">
       <div class="hstat"><b>S$19,352</b><span>annual cost per child with severe eczema in Singapore (2017 prices, converted — see evidence audit)</span><span class="src-tag">Validated study · converted</span></div>
       <div class="hstat"><b>46%</b><span>of that cost is informal caregiving — parents' unpaid time</span><span class="src-tag">Validated study</span></div>
@@ -262,6 +262,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
     <a href="#cascade">Value map</a>
     <a href="#evidence">Evidence audit</a>
     <a href="#calculator">Subsidy ROI calculator</a>
+    <a href="#qaly">QALY / ICER / fair innings</a>
     <a href="#stress">Parents: stress &amp; time</a>
     <a href="#alternatives">Alternatives</a>
     <a href="#recommendation">Recommendation</a>
@@ -315,12 +316,12 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
   </div>
 
   <div class="audit-summary" aria-label="Claim breakdown by category">
-    <div class="kpi good"><b>7 / 23 · 30%</b><span><strong>Validated</strong> — direct source (study, label, HSA/ACE decision, trial)</span></div>
-    <div class="kpi"><b>3 / 23 · 13%</b><span><strong>Reported / indicative</strong> — press or clinic-listing figures, anecdotes, associations</span></div>
-    <div class="kpi"><b>7 / 23 · 30%</b><span><strong>Assumption</strong> — model inputs chosen by us, adjustable by slider</span></div>
-    <div class="kpi bad"><b>6 / 23 · 26%</b><span><strong>Modelled / simulated</strong> — calculated outputs and speculative claims</span></div>
+    <div class="kpi good"><b>8 / 27 · 30%</b><span><strong>Validated</strong> — direct source (study, label, HSA/ACE decision, trial)</span></div>
+    <div class="kpi"><b>4 / 27 · 15%</b><span><strong>Reported / indicative</strong> — press or clinic-listing figures, anecdotes, associations</span></div>
+    <div class="kpi"><b>8 / 27 · 30%</b><span><strong>Assumption</strong> — model inputs chosen by us, adjustable by slider</span></div>
+    <div class="kpi bad"><b>7 / 27 · 26%</b><span><strong>Modelled / simulated</strong> — calculated outputs and speculative claims</span></div>
   </div>
-  <p class="small">Count of the 23 claim groups in the ledger below, unweighted (percentages rounded, so they sum to 99%) — a transparency tally, not a confidence score. By importance the split is starker: 100% of the headline ROI outputs (net family/societal position, benefit–cost ratio, break-evens, hours saved) are simulated, because they depend on assumptions no study has measured in Singapore.</p>
+  <p class="small">Count of the 27 claim groups in the ledger below, unweighted (percentages rounded) — a transparency tally, not a confidence score. By importance the split is starker: 100% of the headline ROI and cost-effectiveness outputs (net family/societal position, benefit–cost ratio, break-evens, hours saved, QALYs, ICER, net monetary benefit) are simulated, because they depend on assumptions no study has measured in Singapore.</p>
 
   <div class="ledger" role="table" aria-label="Evidence and simulation audit">
     <div class="ledger-row head" role="row"><p>Claim</p><p>Status</p><p>Basis &amp; limits</p></div>
@@ -346,6 +347,10 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
     <div class="ledger-row"><p>Caregiver hours, disrupted nights, child school days and parent workdays saved</p><p><span class="tag red">Simulated</span></p><p class="basis">Directional stress proxies from your slider settings — not a validated stress or quality-of-life score.</p></div>
     <div class="ledger-row"><p>Parent work-productivity benefit, workdays regained, and the break-even price with productivity included (S$588/injection at defaults, up from S$554 without it)</p><p><span class="tag red">Simulated</span></p><p class="basis">Expected-value arithmetic on the assumptions above, net of an overlap deduction (8 hrs per regained workday × caregiver-time value) so the same hours are not counted as both caregiving time and paid work. Wage recovery is split: the unpaid share to the family, paid-leave and presenteeism gains to the employer/society. Tax/CPF recovery is not modelled.</p></div>
     <div class="ledger-row"><p>Avoided atopic-march conditions and their cost saving (toggle)</p><p><span class="tag red">Simulated</span></p><p class="basis">Speculative. Off by default; turning it on assumes a causal prevention effect that trials have not established.</p></div>
+    <div class="ledger-row"><p>Singapore has no explicit willingness-to-pay threshold; ACE reports ICERs in ranges (&lt;S$15k, S$15–45k, S$45–75k, S$75–105k, &gt;S$105k per QALY), ICERs up to S$75,000/QALY have commonly been acceptable, and ACE guidance discounts costs and QALYs at 3%</p><p><span class="tag green">Validated</span></p><p class="basis">Analysis of ACE appraisals to Apr 2020 (Value Health Reg Issues) and ACE methods guidance as cited in Singapore cost-effectiveness studies. "Commonly acceptable" is an observed pattern, not an official decision rule — other factors (uncertainty, budget impact, equity) also decide.</p></div>
+    <div class="ledger-row"><p>Overseas paediatric dupilumab ICERs of roughly €17,800–27,300 per QALY (France infants €17,845, or €25,665 without caregiver utility; Portugal ages 6–17 €27,303, or €21,363 with caregiver impact; Italy children €21,189, adolescents €26,569); French infant analysis reported a responder vs non-responder utility difference of 0.180</p><p><span class="tag">Reported</span></p><p class="basis">Published/conference cost-utility models vs best supportive care, mostly industry-funded, with overseas prices, longer horizons (6 years to lifetime) and healthcare-payer perspectives. Anchors for plausibility only — not Singapore estimates, and not converted to S$ here because prices and perspectives differ.</p></div>
+    <div class="ledger-row"><p>QALY module defaults: child utility gain 0.12/year and caregiver spillover 0.04/year if responding (combined 0.16, deliberately below the French 0.180 anchor), benefit duration = treatment duration, 3% discounting, S$75,000/QALY willingness-to-pay, fair-innings equity weight 1.0</p><p><span class="tag amber">Assumption</span></p><p class="basis">No Singapore utility study exists for these children or caregivers. The threshold and equity weight are normative policy choices, not measurements — a weight above 1.0 says early-life health gains <em>should</em> count for more; it is not evidence that they do.</p></div>
+    <div class="ledger-row"><p>QALY outputs: expected discounted child/caregiver/total/equity-weighted QALYs, societal ICER (≈S$43,900/QALY at defaults), equity-weighted ICER, net monetary benefit, QALYs needed to justify at the threshold, cost-saving vs cost-effective verdict</p><p><span class="tag red">Simulated</span></p><p class="basis">Arithmetic on the assumptions above, using the societal incremental cost (gross drug cost minus all simulated monetary benefits, incl. caregiver time and productivity). This is a societal-perspective ICER, not an ACE-style payer ICER — counting only avoided healthcare as the offset gives ≈S$136,500/QALY at defaults, which is closer to why ACE could say no while this lens says cost-effective.</p></div>
     <div class="ledger-row"><p>Barrier-restoration / gene approaches as the cheaper long-term alternative</p><p><span class="tag red">Simulated</span></p><p class="basis">Pipeline hypothesis. No proven product, price or efficacy exists yet to validate the claim.</p></div>
   </div>
 </section>
@@ -513,7 +518,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
 
       <details>
         <summary>Advanced assumptions — government split &amp; stress proxies (not in societal ROI)</summary>
-        <p class="hint" style="font-size:.82rem">None of these three sliders changes societal ROI, by design — that is not a wiring fault. Public share only splits who bears the healthcare saving (government vs others); disrupted nights and school days are unmonetised stress proxies shown in section 3, with no dollar value assigned. The readout under them shows exactly what each one does move.</p>
+        <p class="hint" style="font-size:.82rem">None of these three sliders changes societal ROI, by design — that is not a wiring fault. Public share only splits who bears the healthcare saving (government vs others); disrupted nights and school days are unmonetised stress proxies shown in section 4, with no dollar value assigned. The readout under them shows exactly what each one does move.</p>
         <div class="field">
           <label for="pubShare">Public share of healthcare costs <output id="pubShareOut"></output></label>
           <input type="range" id="pubShare" min="0" max="100" step="5" value="50">
@@ -522,12 +527,12 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
         <div class="field">
           <label for="nights">Nights of disrupted sleep / week at baseline <output id="nightsOut"></output></label>
           <input type="range" id="nights" min="0" max="7" step="0.5" value="4">
-          <p class="hint">Stress proxy only (section 3): no dollar value is assigned, so this does not change societal ROI.</p>
+          <p class="hint">Stress proxy only (section 4): no dollar value is assigned, so this does not change societal ROI.</p>
         </div>
         <div class="field">
           <label for="missed">Child school days disrupted per year <output id="missedOut"></output></label>
           <input type="range" id="missed" min="0" max="60" step="1" value="12">
-          <p class="hint">Child's schooling only — parent workdays are modelled separately above, so they are not counted twice. Stress/education proxy only (section 3): no dollar value is assigned, so this does not change societal ROI.</p>
+          <p class="hint">Child's schooling only — parent workdays are modelled separately above, so they are not counted twice. Stress/education proxy only (section 4): no dollar value is assigned, so this does not change societal ROI.</p>
         </div>
         <div class="effect-readout" id="advEffect" role="status"></div>
       </details>
@@ -623,13 +628,121 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
     </div>
   </div>
 
-  <div class="disclaimer"><strong>Simulated outputs are scenario arithmetic, not observed savings or a validated forecast.</strong> Illustrative model, not medical or funding advice. It simplifies: no discounting, no clinic/administration or monitoring costs, no adverse-event costs, benefits stop when treatment stops, response is a single probability, work-productivity defaults (6 days lost, 4 presenteeism-equivalent days, S$200/day) are assumptions, and tax/CPF recovery from regained work is not counted, no MAF monthly subsidy cap is applied, the same price per injection is assumed at every dose strength, and the government's net fiscal line excludes any hospital/march savings. If the atopic-march toggle is on, its full (undiscounted, future-years) saving is credited to both family and society, which flatters the family line. Real HTA (like ACE's) uses quality-adjusted life years and negotiated confidential prices. Use this to see <em>which assumptions drive the answer</em> — mainly severity, price, and whether caregiver time counts.</div>
+  <div class="disclaimer"><strong>Simulated outputs are scenario arithmetic, not observed savings or a validated forecast.</strong> Illustrative model, not medical or funding advice. It simplifies: monetary ROI figures are undiscounted (only QALYs in section 3 are discounted, at your chosen rate), no clinic/administration or monitoring costs, no adverse-event costs, benefits stop when treatment stops, response is a single probability, work-productivity defaults (6 days lost, 4 presenteeism-equivalent days, S$200/day) are assumptions, and tax/CPF recovery from regained work is not counted, no MAF monthly subsidy cap is applied, the same price per injection is assumed at every dose strength, and the government's net fiscal line excludes any hospital/march savings. If the atopic-march toggle is on, its full (undiscounted, future-years) saving is credited to both family and society, which flatters the family line. Section 3 adds a simplified QALY/ICER lens, but real HTA (like ACE's) models health states over a lifetime horizon, usually from a healthcare-payer perspective, with negotiated confidential prices — so its ICER will differ from the societal ICER here. Use this to see <em>which assumptions drive the answer</em> — mainly severity, price, and whether caregiver time counts.</div>
+</section>
+
+
+<!-- ============ QALY / ICER / FAIR INNINGS ============ -->
+<section id="qaly">
+  <div class="sec-head">
+    <h2>3 · QALYs, ICER and fair innings: not cost-saving — but worth it?</h2>
+    <p>Section 2 asks whether dupilumab <em>pays for itself</em> in money and time. This module asks the HTA question instead: for the net cost that remains, how much health is bought, and is that a fair price? A <strong>QALY</strong> (quality-adjusted life year) is one year lived in full health; a utility gain of 0.12 for a year is 0.12 QALYs. The <strong>ICER</strong> is incremental cost ÷ QALYs gained, compared with a willingness-to-pay threshold. <strong>Fair innings</strong> adds an equity lens: severe eczema strikes before a child has had a fair innings of healthy life, so society may choose to weight early-life QALYs more heavily.</p>
+    <p><strong>Two lenses, never added together.</strong> Monetising QALYs (threshold × QALYs) and adding it to the societal ROI benefits would double-count — better sleep and functioning are already partly captured as caregiver time and work productivity in section 2. So the lenses sit side by side below: ROI says whether it pays; ICER says whether the health gain is worth the net cost. All outputs are <strong>simulated</strong>, in Singapore dollars, and inherit every calculator setting above (price, severity, response, productivity, toggles). Subsidy does not move the societal ICER — like societal ROI, it only changes who pays.</p>
+  </div>
+
+  <div class="calc">
+    <div class="card controls" aria-label="QALY model inputs">
+      <h3>Health gain if responding <span class="tag red">Simulated</span></h3>
+      <div class="field">
+        <label for="childUtil">Child utility gain / year if responding <output id="childUtilOut"></output></label>
+        <input type="range" id="childUtil" min="0" max="0.30" step="0.01" value="0.12">
+        <p class="hint">Assumption. Anchor: a French infant analysis reported a responder vs non-responder utility difference of 0.180 (main-caregiver approach), and overseas paediatric models found ICERs of roughly €17,800–27,300/QALY. Default child + caregiver gain here is 0.16/year — deliberately below that 0.180 anchor. Expected QALYs are weighted by your response probability above; non-responders gain nothing in this model.</p>
+      </div>
+      <div class="toggle">
+        <input type="checkbox" id="careSpill" checked>
+        <div>
+          <label for="careSpill">Include caregiver spillover QALYs</label>
+          <p class="hint" style="margin:2px 0 0">Parents' sleep, anxiety and quality of life improve when the child's eczema is controlled. Overseas models show this matters: excluding caregiver utility raised the French infant ICER from €17,845 to €25,665/QALY. Untick to see the child-only ICER.</p>
+        </div>
+      </div>
+      <div class="field">
+        <label for="careUtil">Caregiver utility gain / year if responding <output id="careUtilOut"></output></label>
+        <input type="range" id="careUtil" min="0" max="0.15" step="0.01" value="0.04">
+        <p class="hint">Assumption, for one main caregiver. While the tick-box above is off, this slider is excluded from total QALYs and the ICER — the readout below shows what it would add.</p>
+      </div>
+      <div class="effect-readout" id="careEffect" role="status"></div>
+
+      <h3>Duration &amp; discounting</h3>
+      <div class="field">
+        <label for="benefitYears">Benefit duration <output id="benefitYearsOut"></output></label>
+        <input type="range" id="benefitYears" min="0.5" max="10" step="0.5" value="2">
+        <p class="hint">Defaults to your treatment duration and follows it until you move this slider. Set it longer to model a legacy benefit — sustained remission or better trajectory after stopping — with no extra drug cost. That is optimistic: post-treatment remission is not guaranteed, and monetary benefits in section 2 still stop when treatment stops, so legacy QALYs arrive with no matching money savings.</p>
+      </div>
+      <div class="btnrow" style="margin-top:0"><button type="button" class="btn secondary" id="benefitReset">Reset benefit duration to treatment duration</button></div>
+      <div class="effect-readout" id="benefitEffect" role="status"></div>
+      <div class="field">
+        <label for="discount">Discount rate for QALYs <output id="discountOut"></output></label>
+        <input type="range" id="discount" min="0" max="6" step="0.5" value="3">
+        <p class="hint">ACE guidance discounts costs and QALYs at 3%. Here only QALYs are discounted (end-of-year convention); the monetary ROI in section 2 stays undiscounted, so treat the ICER as approximate, not ACE-grade.</p>
+      </div>
+
+      <h3>Willingness to pay</h3>
+      <div class="seg" id="wtpSeg" role="group" aria-label="Willingness-to-pay threshold presets">
+        <button type="button" data-v="15000">S$15k</button>
+        <button type="button" data-v="45000">S$45k</button>
+        <button type="button" data-v="75000">S$75k</button>
+        <button type="button" data-v="105000">S$105k</button>
+      </div>
+      <div class="field">
+        <label for="wtp">Threshold per QALY <output id="wtpOut"></output></label>
+        <input type="range" id="wtp" min="5000" max="150000" step="5000" value="75000">
+        <p class="hint">Singapore has <strong>no explicit threshold</strong>. ACE reports ICERs in ranges bounded by S$15k / 45k / 75k / 105k per QALY, and analysis of its appraisals found ICERs up to S$75,000/QALY commonly acceptable — hence the default. It is a benchmark, not a decision rule.</p>
+      </div>
+
+      <h3>Fair innings (equity weight)</h3>
+      <div class="seg" id="equitySeg" role="group" aria-label="Fair-innings equity weight presets">
+        <button type="button" data-v="1">1.0×<br><span class="small">no weighting</span></button>
+        <button type="button" data-v="1.5">1.5×</button>
+        <button type="button" data-v="2">2.0×</button>
+      </div>
+      <div class="field">
+        <label for="equityW">Equity weight on child QALYs <output id="equityWOut"></output></label>
+        <input type="range" id="equityW" min="1" max="3" step="0.1" value="1">
+        <p class="hint">A <strong>normative</strong> choice, not an empirical finding: 1.5× says a QALY gained by a young child with severe disease — who has had no fair innings of healthy life, and whose family currently faces the full unsubsidised price while a subsidised alternative exists only from age 12 — should count half as much again as an average QALY. The weight applies to child QALYs only, not caregiver spillover. Default 1.0× keeps the headline ICER unweighted; raise it to see how much equity preference the case needs.</p>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <h3 style="font-size:1.2rem">Cost-effectiveness at your settings <span class="tag red">Simulated</span></h3>
+        <div class="verdict pos" id="qVerdict" role="status"></div>
+        <div class="kpis">
+          <div class="kpi"><b id="qChild">—</b><span>expected discounted child QALYs gained</span></div>
+          <div class="kpi"><b id="qCare">—</b><span>caregiver spillover QALYs (one main caregiver)</span></div>
+          <div class="kpi"><b id="qTotal">—</b><span>total QALYs gained</span></div>
+          <div class="kpi"><b id="qWeighted">—</b><span>equity-weighted QALYs (fair-innings weight on child QALYs)</span></div>
+          <div class="kpi" id="qIncBox"><b id="qIncCost">—</b><span>incremental societal cost (gross cost − monetary benefits; negative = cost-saving)</span></div>
+          <div class="kpi" id="qIcerBox"><b id="qIcer">—</b><span>ICER, unweighted (societal perspective)</span></div>
+          <div class="kpi"><b id="qIcerW">—</b><span>ICER, equity-weighted</span></div>
+          <div class="kpi" id="qNmbBox"><b id="qNmb">—</b><span id="qNmbSub">net monetary benefit at threshold (threshold × QALYs − incremental cost)</span></div>
+        </div>
+        <div style="overflow-x:auto;margin-top:16px">
+        <table aria-label="QALY and ICER detail">
+          <thead><tr><th>Line item</th><th class="num">Value</th></tr></thead>
+          <tbody id="qDetailBody"></tbody>
+        </table>
+        </div>
+        <p class="small" style="margin-top:12px"><strong>Perspective matters.</strong> This ICER nets off <em>all</em> simulated monetary benefits — avoided out-of-pocket costs, caregiver time, work productivity — against the drug cost. ACE-style appraisal usually takes a healthcare-payer perspective and excludes much of that family burden, so its ICER for the same child would be far higher (see the contrast row in the table). Neither is "wrong"; they answer different questions, and the gap between them is precisely the 83% of burden that sits outside hospitals.</p>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <h3 style="font-size:1.2rem">The two lenses, side by side <span class="tag red">Simulated</span></h3>
+        <p class="small">Do not add these together — monetised QALYs would double-count sleep, functioning and time already valued in the ROI lens.</p>
+        <div style="overflow-x:auto">
+        <table aria-label="Societal ROI lens versus cost-effectiveness lens">
+          <thead><tr><th>Lens</th><th>Question</th><th class="num">Answer at your settings</th></tr></thead>
+          <tbody id="lensBody"></tbody>
+        </table>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- ============ STRESS ============ -->
 <section id="stress">
   <div class="sec-head">
-    <h2>3 · What it does to parents: time and stress</h2>
+    <h2>4 · What it does to parents: time and stress</h2>
     <p>Money understates it. The Singapore study's largest cost was parents' time — creams, baths, special meals, emotional care, broken nights. These are <strong>simulated</strong> directional proxies from your calculator settings, not measured outcomes and not a validated stress score.</p>
   </div>
   <div class="card">
@@ -656,7 +769,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
 <!-- ============ ALTERNATIVES ============ -->
 <section id="alternatives">
   <div class="sec-head">
-    <h2>4 · Would something else be better?</h2>
+    <h2>5 · Would something else be better?</h2>
     <p>Dupilumab is not the only lever. The honest comparison is by age window, subsidy status today, and where each option sits on the cascade. (Upadacitinib, another oral JAK inhibitor for ≥12 years, is also unsubsidised and is not carded separately; nemolizumab was likewise not recommended for subsidy.)</p>
   </div>
   <div class="grid3">
@@ -724,6 +837,11 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
         </tbody></table></div>
       <p class="small">All rows hold every other default fixed (severe baseline, 70% response, 2 years, productivity counted net of overlap; total benefits S$15,298). Change severity, response or caregiver-time value and break-even moves — the calculator recomputes it live.</p>
     </div>
+    <div class="card" style="margin:16px 0">
+      <h3 style="font-size:1.1rem">Not cost-saving ≠ not worth it: the QALY lens <span class="tag red">Simulated, defaults</span></h3>
+      <p class="small">At S$950/injection the societal ROI verdict stands — society does not get its money back (−S$9,402, BCR 0.62×). But the remaining net cost buys health: at the section 3 defaults (child utility gain 0.12/yr + caregiver 0.04/yr if responding, 70% response, 2 benefit years, 3% discounting) the expected gain is <strong>≈0.214 discounted QALYs</strong> (0.161 child + 0.054 caregiver), giving a societal ICER of <strong>≈S$43,900/QALY</strong> — below the S$75,000/QALY level ACE appraisals have commonly found acceptable, with net monetary benefit ≈+S$6,671 at that threshold. It stays cost-effective on child QALYs alone (≈S$58,500/QALY), and needs only ≈0.125 QALYs to justify the net cost at S$75,000/QALY. A fair-innings weight of 1.5× on child QALYs would lower the weighted ICER to ≈S$31,900/QALY — but that is an equity judgement, not evidence, and the case does not need it at these defaults.</p>
+      <p class="small">Why, then, did ACE not recommend subsidy? Perspective and price. This ICER nets off caregiver time, productivity and family out-of-pocket savings that a healthcare-payer appraisal largely excludes — counting only avoided healthcare as the offset, the same defaults give ≈S$136,500/QALY, well above S$75,000. Add a confidential negotiated price, a lifetime horizon and comparator choice (lebrikizumab/abrocitinib in older patients), and ACE's answer and this lens can both be coherent. The policy implication is not "ACE was wrong" but that <strong>the family-burden offset is the contested ground</strong> — measuring caregiver time, sleep, schooling and utilities in a Singapore registry is what would let a future appraisal count it. Overseas paediatric models (France, Portugal, Italy) finding €17,800–27,300/QALY suggest the health gain is real; they do not settle Singapore's price or perspective.</p>
+    </div>
     <ul>
       <li><strong>Restrict to severe early-childhood disease</strong> (e.g. PGA 3–4 / EASI ≥16, failed optimised topicals ± systemic) — where baseline burden is ~S$23,222/yr in today's Singapore dollars (S$19,352 in 2017 prices, converted, plus the +20% uplift assumption) and q4w dosing keeps injection count at 13/yr.</li>
       <li><strong>Negotiate price first:</strong> outcomes-based / price-volume agreement. At the defaults, every S$100 off the injection price saves society S$2,600 over 2 years (26 injections) — more than the S$2,470 that 10 extra subsidy points merely transfer from parents to government — because a price cut improves societal ROI, not just its distribution. Check the break-even price in the calculator.</li>
@@ -749,8 +867,12 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
       <li>National Drug Formulary, <a href="https://www.ndf.gov.sg/about-drugs/active-ingredient/m01692/">abrocitinib</a>: MAF listing from 1 Mar 2024; MAF does not apply to baricitinib, upadacitinib or dupilumab for atopic dermatitis.</li>
       <li>Simpson E.L. et al., <a href="https://doj.dermsquared.com/index.php/doj/article/view/1653">Modification of atopic march progression in dupilumab-treated paediatric atopic dermatitis patients</a> (US claims, industry-funded): 33–52% lower risk of new allergic conditions vs systemic corticosteroids — association, not proof of prevention.</li>
       <li>JECS GWAS, <a href="https://www.nature.com/articles/s41586-026-11450-2">Nature 2026</a>: eczema–egg allergy genetic correlation r<sub>g</sub> = 0.83 via skin-barrier genes (<em>FLG</em>, <em>SERPINB7</em>).</li>
+      <li>Sutou Y. et al., <a href="https://www.valueinhealthjournal.com/article/S1098-3015(23)03637-9/fulltext">How to consider caregiver health-related quality of life in a cost-effectiveness analysis? An illustration with dupilumab for severe atopic dermatitis in infants in France</a>, Value Health 2023 (ISPOR Europe): 6-year horizon, base-case ICER €17,845/QALY vs best supportive care (€25,665 without caregiver utility); responder vs non-responder utility difference 0.180 in the main-caregiver approach.</li>
+      <li><a href="https://www.ispor.org/conferences-education/conferences/past-conferences/ispor-europe-2022/program/program/session/euro2022-3564/118560">Cost-utility analysis of dupilumab for severe atopic dermatitis in children and adolescents in Portugal</a> (ISPOR Europe 2022): ages 6–17, horizon to age 18, +1.28 QALYs, ICER €27,303/QALY (€21,363 including caregiver quality-of-life impact) vs best supportive care.</li>
+      <li>Pedone M.P. et al., <a href="https://journals.seedstm.com/index.php/FE/article/view/1527/1901">Cost-utility analysis of dupilumab for severe atopic dermatitis in children and adolescents in Italy</a>, Farmeconomia 2022;23:43–56: lifetime horizon, ICER €21,189/QALY (children 6–11) and €26,569/QALY (adolescents 12–17) vs supportive care.</li>
+      <li>Taylor C. et al., <a href="https://www.valuehealthregionalissues.com/article/S2212-1099(20)30427-1/fulltext">Is there an implicit willingness-to-pay threshold in Singapore?</a>, Value Health Reg Issues 2020: no explicit threshold; ACE ICERs reported in ranges (&lt;S$15k, S$15–45k, S$45–75k, &gt;S$105k per QALY); an ICER up to S$75,000/QALY appears acceptable, with other factors also influencing decisions. ACE guidance discounts costs and QALYs at 3%.</li>
     </ul>
-    <p class="small"><strong>Currency:</strong> all amounts are Singapore dollars (S$). Study costs originally in US dollars are converted at S$1.35/US$ (approx. 2017); the +20% uplift to today's prices is a separate, adjustable assumption. <strong>Method (simulated):</strong> avoided out-of-pocket = 37% of converted baseline × cost-cut × response probability; avoided healthcare = 17% × cost-cut × response; caregiver time valued separately at your S$/hour (the study's 46% imputed caregiving share is not double-counted). Parent work productivity (simulated) = (workdays lost + presenteeism-equivalent days) × cut if responding × response probability × S$/workday, minus an overlap deduction (regained workdays × 8 hrs × caregiver-time S$/hr, capped at the absenteeism value and at caregiver time counted) so hours are not counted as both caregiving and paid work. The unpaid share of net absenteeism gain is credited to the family as wage recovery; paid-leave and presenteeism gains are credited to employer/society; tax/CPF recovery is not modelled. Avoided atopic-march saving (toggle, speculative) = chance avoided × annual condition cost × years avoided × response probability, undiscounted and credited in full to family and society. Hospital/ED visits avoided are an off-by-default sensitivity toggle that may double-count the 17% healthcare share. Net family = avoided out-of-pocket + time value + family wage recovery (+ speculative march saving if enabled) − parent drug payment. Net societal = all avoided costs incl. net productivity − gross drug cost. No discounting; benefits only during treatment.</p>
+    <p class="small"><strong>Currency:</strong> all amounts are Singapore dollars (S$). Study costs originally in US dollars are converted at S$1.35/US$ (approx. 2017); the +20% uplift to today's prices is a separate, adjustable assumption. <strong>Method (simulated):</strong> avoided out-of-pocket = 37% of converted baseline × cost-cut × response probability; avoided healthcare = 17% × cost-cut × response; caregiver time valued separately at your S$/hour (the study's 46% imputed caregiving share is not double-counted). Parent work productivity (simulated) = (workdays lost + presenteeism-equivalent days) × cut if responding × response probability × S$/workday, minus an overlap deduction (regained workdays × 8 hrs × caregiver-time S$/hr, capped at the absenteeism value and at caregiver time counted) so hours are not counted as both caregiving and paid work. The unpaid share of net absenteeism gain is credited to the family as wage recovery; paid-leave and presenteeism gains are credited to employer/society; tax/CPF recovery is not modelled. Avoided atopic-march saving (toggle, speculative) = chance avoided × annual condition cost × years avoided × response probability, undiscounted and credited in full to family and society. Hospital/ED visits avoided are an off-by-default sensitivity toggle that may double-count the 17% healthcare share. Net family = avoided out-of-pocket + time value + family wage recovery (+ speculative march saving if enabled) − parent drug payment. Net societal = all avoided costs incl. net productivity − gross drug cost. Monetary benefits only during treatment and undiscounted. <strong>QALY method (simulated):</strong> expected discounted QALYs = utility gain if responding × response probability × discounted benefit-years, where discounted benefit-years = (1 − (1 + discount rate)<sup>−benefit years</sup>) ÷ discount rate (end-of-year convention; = benefit years at 0%). Incremental societal cost = gross drug cost − total monetary benefits from the ROI lens (negative means dominant/cost-saving). ICER = incremental cost ÷ total QALYs; equity-weighted ICER applies the fair-innings weight to child QALYs only. Net monetary benefit = threshold × total QALYs − incremental cost. QALYs needed = incremental cost ÷ threshold. Monetised QALYs are never added into societal ROI benefits, to avoid double-counting time/productivity. This is a societal-perspective, short-horizon approximation — not an ACE reference-case model.</p>
   </div>
 </section>
 
@@ -822,7 +944,32 @@ function compute(subsidyOverride){
   var netFamilyCash=avoidedOOP+famWageYr*years+marchTotal-parent;
   var netSocietal=benefits-gross;
   var govNet=gov-avoidedHealth*(val("pubShare")/100);
-  return {band:band,years:years,price:price,subsidy:subsidy,injections:injections,gross:gross,gov:gov,parent:parent,
+  // QALY / ICER / fair-innings module (simulated). Alternative lens only:
+  // monetised QALYs are never added into benefits above (double-counting).
+  var childUtil=val("childUtil"), careUtil=$("careSpill").checked?val("careUtil"):0;
+  var benefitYears=val("benefitYears"), discRate=val("discount")/100;
+  var discYears=discRate>0?(1-Math.pow(1+discRate,-benefitYears))/discRate:benefitYears;
+  var childQaly=childUtil*resp*discYears;
+  var careQaly=careUtil*resp*discYears;
+  var totalQaly=childQaly+careQaly;
+  var equityW=val("equityW");
+  var weightedQaly=childQaly*equityW+careQaly; // fair-innings weight on child QALYs only
+  var incCost=gross-benefits; // = -netSocietal; negative = dominant / cost-saving
+  var wtp=val("wtp");
+  var icer=totalQaly>0?incCost/totalQaly:null;
+  var icerW=weightedQaly>0?incCost/weightedQaly:null;
+  var icerChildOnly=childQaly>0?incCost/childQaly:null;
+  var nmb=wtp*totalQaly-incCost;
+  var nmbW=wtp*weightedQaly-incCost;
+  var qalyNeeded=incCost>0&&wtp>0?incCost/wtp:0;
+  // Contrast: payer-ish lens, only avoided healthcare offsets the drug cost,
+  // child QALYs only. Closer to an ACE-style perspective.
+  var payerIncCost=gross-avoidedHealth-hospTotal;
+  var payerIcer=childQaly>0?payerIncCost/childQaly:null;
+  return {childUtil:childUtil,careUtil:careUtil,benefitYears:benefitYears,discRate:discRate,discYears:discYears,
+    childQaly:childQaly,careQaly:careQaly,totalQaly:totalQaly,equityW:equityW,weightedQaly:weightedQaly,
+    incCost:incCost,wtp:wtp,icer:icer,icerW:icerW,icerChildOnly:icerChildOnly,nmb:nmb,nmbW:nmbW,
+    qalyNeeded:qalyNeeded,payerIncCost:payerIncCost,payerIcer:payerIcer,band:band,years:years,price:price,subsidy:subsidy,injections:injections,gross:gross,gov:gov,parent:parent,
     baseline:baseline,resp:resp,oopYr:oopYr,healthYr:healthYr,hoursSavedYr:hoursSavedYr,timeYr:timeYr,
     avoidedOOP:avoidedOOP,avoidedHealth:avoidedHealth,timeValTotal:timeValTotal,marchTotal:marchTotal,
     daysRegainedYr:daysRegainedYr,presentRegainedYr:presentRegainedYr,absentYr:absentYr,presentYr:presentYr,
@@ -870,6 +1017,16 @@ function render(){
   $("pubShareOut").textContent=val("pubShare")+"%";
   $("nightsOut").textContent=val("nights")+" /wk";
   $("missedOut").textContent=val("missed")+" /yr";
+  $("childUtilOut").textContent="+"+val("childUtil").toFixed(2)+"/yr";
+  $("careUtilOut").textContent="+"+val("careUtil").toFixed(2)+"/yr";
+  $("benefitYearsOut").textContent=val("benefitYears")+(val("benefitYears")==1?" year":" years");
+  $("discountOut").textContent=val("discount")+"%";
+  $("wtpOut").textContent=fmt(val("wtp"))+"/QALY";
+  $("equityWOut").textContent=val("equityW").toFixed(1)+"×";
+  var wtpBtns=$("wtpSeg").querySelectorAll("button");
+  for(var wi=0;wi<wtpBtns.length;wi++){wtpBtns[wi].setAttribute("aria-pressed",parseFloat(wtpBtns[wi].dataset.v)===val("wtp")?"true":"false")}
+  var eqBtns=$("equitySeg").querySelectorAll("button");
+  for(var ei=0;ei<eqBtns.length;ei++){eqBtns[ei].setAttribute("aria-pressed",parseFloat(eqBtns[ei].dataset.v)===val("equityW")?"true":"false")}
   $("bandHint").textContent=r.band.desc;
   $("baselineSGD").textContent=fmt(r.baseline);
   $("marchFields").hidden=!$("march").checked;
@@ -1003,7 +1160,7 @@ function render(){
     hospEl.className="effect-readout";
     hospEl.innerHTML="<span class='state'>Excluded from societal ROI</span><br>Tick the box above to include it. At the current slider settings ("+val("hospVisits")+" visits/yr × "+fmt(val("hospCost"))+" × "+Math.round(r.resp*100)+"% response × "+r.years+(r.years==1?" year":" years")+") it would add <b>"+fmtSigned(hospPotential)+"</b>, taking net societal return from <b>"+fmtSigned(r.netSocietal)+"</b> to <b>"+fmtSigned(r.netSocietal+hospPotential)+"</b> (BCR "+bcrTxt(r.benefits)+" → "+bcrTxt(r.benefits+hospPotential)+").";
   }
-  $("advEffect").innerHTML="<span class='state'>What these three move — societal ROI unchanged by design</span><br>Public share "+val("pubShare")+"% → government net fiscal cost <b>"+fmt(r.govNet)+"</b> over the period (subsidy "+fmt(r.gov)+" − "+fmt(r.avoidedHealth*(val("pubShare")/100))+" publicly-borne healthcare saving); net societal return stays <b>"+fmtSigned(r.netSocietal)+"</b> at any public share.<br>Disrupted nights "+val("nights")+"/wk → <b>"+(val("nights")*(val("careCut")/100)*r.resp).toFixed(1)+" fewer disrupted nights/week</b> (section 3 proxy, unmonetised).<br>School days "+val("missed")+"/yr → <b>"+Math.round(val("missed")*(val("careCut")/100)*r.resp*r.years)+" school days recovered</b> over treatment (section 3 proxy, unmonetised).";
+  $("advEffect").innerHTML="<span class='state'>What these three move — societal ROI unchanged by design</span><br>Public share "+val("pubShare")+"% → government net fiscal cost <b>"+fmt(r.govNet)+"</b> over the period (subsidy "+fmt(r.gov)+" − "+fmt(r.avoidedHealth*(val("pubShare")/100))+" publicly-borne healthcare saving); net societal return stays <b>"+fmtSigned(r.netSocietal)+"</b> at any public share.<br>Disrupted nights "+val("nights")+"/wk → <b>"+(val("nights")*(val("careCut")/100)*r.resp).toFixed(1)+" fewer disrupted nights/week</b> (section 4 proxy, unmonetised).<br>School days "+val("missed")+"/yr → <b>"+Math.round(val("missed")*(val("careCut")/100)*r.resp*r.years)+" school days recovered</b> over treatment (section 4 proxy, unmonetised).";
 
   // detail table
   function row(label,yr,total,hl){return '<tr'+(hl?' class="hl"':'')+'><td>'+label+'</td><td class="num">'+yr+'</td><td class="num">'+total+'</td></tr>'}
@@ -1046,6 +1203,67 @@ function render(){
   $("beResponse").textContent=beResp>100?">100% (unreachable)":beResp.toFixed(0)+"%";
   $("bePrice").textContent=fmt(r.benefits/Math.max(1,r.injections));
 
+  // ---- QALY / ICER / fair-innings outputs (simulated) ----
+  function q3(x){return x.toFixed(3)}
+  function icerTxt(x){return x===null?"—":(r.incCost<=0?"Dominant":fmt(x)+"/QALY")}
+  $("qChild").textContent=q3(r.childQaly);
+  $("qCare").textContent=$("careSpill").checked?q3(r.careQaly):"0.000 (excluded)";
+  $("qTotal").textContent=q3(r.totalQaly);
+  $("qWeighted").textContent=q3(r.weightedQaly)+(r.equityW>1?" ("+r.equityW.toFixed(1)+"× child)":" (weight 1.0×)");
+  $("qIncCost").textContent=fmtSigned(r.incCost);
+  $("qIncBox").className="kpi "+(r.incCost<=0?"good":"bad");
+  $("qIcer").textContent=icerTxt(r.icer);
+  $("qIcerBox").className="kpi "+((r.incCost<=0||(r.icer!==null&&r.icer<=r.wtp))?"good":"bad");
+  $("qIcerW").textContent=icerTxt(r.icerW);
+  $("qNmb").textContent=fmtSigned(r.nmb);
+  $("qNmbBox").className="kpi "+(r.nmb>=0?"good":"bad");
+  $("qNmbSub").textContent="net monetary benefit at "+fmt(r.wtp)+"/QALY (threshold × QALYs − incremental cost)";
+  var qv=$("qVerdict");
+  if(r.totalQaly<=0){
+    qv.className="verdict neg";
+    qv.innerHTML="<strong>No QALY gain at these settings.</strong> With utility gains at zero there is nothing to divide by — the ICER is undefined and the case rests entirely on the money/time lens in section 2 (net societal "+fmtSigned(r.netSocietal)+"). Raise the child or caregiver utility gain to model the health benefit.";
+  }else if(r.incCost<=0){
+    qv.className="verdict pos";
+    qv.innerHTML="<strong>Dominant: cost-saving and QALY-gaining.</strong> Monetary benefits already exceed the gross drug cost by "+fmt(-r.incCost)+", and the expected health gain is "+q3(r.totalQaly)+" discounted QALYs on top. No threshold judgement is needed — at these settings it pays <em>and</em> it helps.";
+  }else if(r.icer<=r.wtp){
+    qv.className="verdict pos";
+    qv.innerHTML="<strong>Not cost-saving, but cost-effective at "+fmt(r.wtp)+"/QALY.</strong> The net societal cost of "+fmt(r.incCost)+" buys an expected "+q3(r.totalQaly)+" discounted QALYs — an ICER of <strong>"+fmt(r.icer)+"/QALY</strong>, inside the threshold (net monetary benefit "+fmtSigned(r.nmb)+"). Society does not get its money back; it gets health at a price Singapore appraisals have commonly accepted. "+(r.equityW>1?"With the "+r.equityW.toFixed(1)+"× fair-innings weight on child QALYs, the weighted ICER is "+fmt(r.icerW)+"/QALY.":"No equity weighting is needed to reach that verdict at these settings — try the fair-innings weight to see the equity lens, not to rescue the case.");
+  }else{
+    qv.className="verdict neg";
+    qv.innerHTML="<strong>Not cost-effective at "+fmt(r.wtp)+"/QALY.</strong> The net societal cost of "+fmt(r.incCost)+" buys an expected "+q3(r.totalQaly)+" discounted QALYs — an ICER of <strong>"+fmt(r.icer)+"/QALY</strong>, above the threshold (net monetary benefit "+fmtSigned(r.nmb)+"). It would need "+q3(r.qalyNeeded)+" QALYs to justify at this threshold. Levers: lower price, higher utility gain or response, longer benefit duration"+(r.icerW!==null&&r.icerW<=r.wtp?", or the "+r.equityW.toFixed(1)+"× fair-innings weight (weighted ICER "+fmt(r.icerW)+"/QALY) — an equity judgement, not new evidence":", or an explicit fair-innings equity weight")+".";
+  }
+  function qrow(label,value){return '<tr><td>'+label+'</td><td class="num">'+value+'</td></tr>'}
+  var qd="";
+  qd+=qrow("Combined utility gain if responding (child "+r.childUtil.toFixed(2)+($("careSpill").checked?" + caregiver "+r.careUtil.toFixed(2):" + caregiver excluded")+")",(r.childUtil+r.careUtil).toFixed(2)+"/yr");
+  qd+=qrow("Expected utility gain per benefit year (× "+Math.round(r.resp*100)+"% response)",( (r.childUtil+r.careUtil)*r.resp).toFixed(3)+"/yr");
+  qd+=qrow("Benefit duration / discounted benefit-years at "+val("discount")+"%",r.benefitYears+(r.benefitYears==1?" yr":" yrs")+" / "+r.discYears.toFixed(2)+" yrs");
+  qd+=qrow("Undiscounted QALYs (child + caregiver)",q3((r.childUtil+r.careUtil)*r.resp*r.benefitYears));
+  qd+=qrow("Discounted QALYs — child / caregiver / total",q3(r.childQaly)+" / "+q3(r.careQaly)+" / "+q3(r.totalQaly));
+  qd+=qrow("Equity-weighted QALYs (child × "+r.equityW.toFixed(1)+" + caregiver)",q3(r.weightedQaly));
+  qd+=qrow("Incremental societal cost (gross "+fmt(r.gross)+" − benefits "+fmt(r.benefits)+")",fmtSigned(r.incCost));
+  qd+=qrow("ICER unweighted / equity-weighted / child-QALYs-only",icerTxt(r.icer)+" / "+icerTxt(r.icerW)+" / "+icerTxt(r.icerChildOnly));
+  qd+=qrow("Net monetary benefit at "+fmt(r.wtp)+"/QALY (unweighted / equity-weighted)",fmtSigned(r.nmb)+" / "+fmtSigned(r.nmbW));
+  qd+=qrow("QALYs needed to justify net cost at "+fmt(r.wtp)+"/QALY",r.incCost<=0?"0 — already cost-saving":q3(r.qalyNeeded)+" (expected "+q3(r.totalQaly)+")");
+  qd+=qrow("Contrast: payer-ish ICER — only avoided healthcare offsets cost, child QALYs only (closer to ACE perspective)",r.payerIcer===null?"—":(r.payerIncCost<=0?"Dominant":fmt(r.payerIcer)+"/QALY"));
+  $("qDetailBody").innerHTML=qd;
+  var lens="";
+  lens+="<tr><td><strong>A · Societal ROI</strong> (section 2)</td><td>Does it pay for itself in money + time?</td><td class='num'>Net "+fmtSigned(r.netSocietal)+" · BCR "+bcr.toFixed(2)+"×<br>"+(r.netSocietal>=0?"Yes — cost-saving":"No — net cost remains")+"</td></tr>";
+  lens+="<tr><td><strong>B · Cost-effectiveness</strong> (this section)</td><td>Is the health gain worth the net cost at "+fmt(r.wtp)+"/QALY?</td><td class='num'>"+(r.totalQaly<=0?"No QALY gain modelled":(r.incCost<=0?"Dominant — cost-saving + "+q3(r.totalQaly)+" QALYs":"ICER "+fmt(r.icer)+"/QALY · NMB "+fmtSigned(r.nmb)+"<br>"+(r.icer<=r.wtp?"Yes — cost-effective":"No — above threshold")))+"</td></tr>";
+  lens+="<tr><td><strong>C · Fair innings</strong> (equity)</td><td>Should early-life QALYs count for more?</td><td class='num'>Weight "+r.equityW.toFixed(1)+"× → weighted ICER "+icerTxt(r.icerW)+"<br>Normative choice, not evidence</td></tr>";
+  $("lensBody").innerHTML=lens;
+  // live readouts at the toggles/sliders themselves
+  var carePotential=val("careUtil")*r.resp*r.discYears;
+  var careEl=$("careEffect");
+  if($("careSpill").checked){
+    careEl.className="effect-readout on";
+    careEl.innerHTML="<span class='state'>Included in total QALYs</span><br>Caregiver spillover adds <b>"+q3(r.careQaly)+" QALYs</b>; total <b>"+q3(r.totalQaly)+" QALYs</b>, ICER <b>"+icerTxt(r.icer)+"</b> (child-only would be "+icerTxt(r.icerChildOnly)+").";
+  }else{
+    careEl.className="effect-readout";
+    careEl.innerHTML="<span class='state'>Excluded from total QALYs</span><br>Tick the box above to include it. At +"+val("careUtil").toFixed(2)+"/yr it would add <b>"+q3(carePotential)+" QALYs</b>, taking the total from <b>"+q3(r.totalQaly)+"</b> to <b>"+q3(r.totalQaly+carePotential)+"</b>"+(r.incCost>0&&r.totalQaly>0?" and the ICER from <b>"+fmt(r.icer)+"/QALY</b> to <b>"+fmt(r.incCost/(r.totalQaly+carePotential))+"/QALY</b>":"")+".";
+  }
+  var legacy=r.benefitYears-r.years;
+  $("benefitEffect").innerHTML="<span class='state'>"+(Math.abs(legacy)<0.01?"Benefit duration = treatment duration":(legacy>0?"Legacy benefit modelled":"Benefit ends before treatment ends"))+"</span><br>Benefit "+r.benefitYears+(r.benefitYears==1?" year":" years")+" vs treatment "+r.years+(r.years==1?" year":" years")+(legacy>0?": <b>"+legacy.toFixed(1)+" legacy year(s)</b> of QALYs with no extra drug cost and no extra monetary savings — optimistic unless remission persists.":(legacy<0?": QALY gain stops "+Math.abs(legacy).toFixed(1)+" year(s) before treatment does (waning/non-persistence).":". Move the slider to model legacy benefit after stopping, or waning before treatment ends."))+" Discounted benefit-years at "+val("discount")+"%: <b>"+r.discYears.toFixed(2)+"</b>.";
+
   // stress proxies
   var hoursTotal=r.hoursSavedYr*r.years;
   $("pHours").textContent=Math.round(hoursTotal).toLocaleString("en-SG")+" hrs";
@@ -1055,11 +1273,28 @@ function render(){
   $("pWork").textContent=((r.daysRegainedYr+r.presentRegainedYr)*r.years).toFixed(1)+" days";
 }
 
-var ids=["band","price","years","subsidy","severity","infl","response","cashCut","careHrs","careCut","timeVal","workDays","presentDays","workCut","dayVal","unpaidShare","hospital","hospVisits","hospCost","march","marchProb","marchCost","marchYears","pubShare","nights","missed"];
+var ids=["band","price","years","subsidy","severity","infl","response","cashCut","careHrs","careCut","timeVal","workDays","presentDays","workCut","dayVal","unpaidShare","hospital","hospVisits","hospCost","march","marchProb","marchCost","marchYears","pubShare","nights","missed","childUtil","careSpill","careUtil","benefitYears","discount","wtp","equityW"];
 ids.forEach(function(id){$(id).addEventListener("input",render);$(id).addEventListener("change",render)});
 $("subsidySeg").addEventListener("click",function(e){
   var b=e.target.closest("button");if(!b)return;
   $("subsidy").value=b.dataset.v;render();
+});
+$("wtpSeg").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  $("wtp").value=b.dataset.v;render();
+});
+$("equitySeg").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  $("equityW").value=b.dataset.v;render();
+});
+// Benefit duration follows treatment duration until the user moves it.
+var benefitTouched=false;
+$("benefitYears").addEventListener("input",function(){benefitTouched=true});
+$("years").addEventListener("input",function(){
+  if(!benefitTouched){$("benefitYears").value=$("years").value;render()}
+});
+$("benefitReset").addEventListener("click",function(){
+  benefitTouched=false;$("benefitYears").value=$("years").value;render();
 });
 
 render();
