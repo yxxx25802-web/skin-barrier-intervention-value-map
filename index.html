@@ -118,6 +118,26 @@ summary{cursor:pointer;font-weight:700;padding:8px 0;min-height:40px}
 .kpi b{display:block;font-size:1.35rem;line-height:1.15}
 .kpi span{font-size:.82rem;color:var(--muted)}
 .kpi.good b{color:var(--green)} .kpi.bad b{color:var(--red)}
+.moves{display:block;margin-top:7px;padding-top:6px;border-top:1px dashed var(--line);
+ font-size:.72rem;line-height:1.45;color:var(--muted);overflow-wrap:anywhere}
+.kpi .moves{font-size:.72rem}
+.moves strong{color:var(--ink);font-weight:700}
+.moves-note{font-size:.8rem;color:var(--muted);margin:0 0 10px}
+.bar-label .moves,.split-legend .moves{border-top:none;padding-top:0;margin-top:3px;font-weight:400}
+.net-row .moves{border-top:none;padding-top:0;margin-top:2px}
+.gap-wrap{display:flex;flex-direction:column;gap:6px;max-width:340px}
+.gap-wrap .moves{border-top:none;padding-top:0;margin-top:0}
+.soc-summary .bcr .moves{font-size:.72rem}
+@media(max-width:560px){.gap-wrap{max-width:100%}
+ /* Net bars: give the dependency label the full width, bar + value below it,
+    instead of squeezing the label into the 110px label column. */
+ #calculator .net-row{grid-template-columns:1fr auto;gap:4px 10px}
+ #calculator .net-row>:first-child{grid-column:1/-1;grid-row:1}
+ #calculator .net-row .net-track{grid-column:1;grid-row:2}
+ #calculator .net-row .val{grid-column:2;grid-row:2}
+ #calculator .net-scale{grid-template-columns:1fr auto;gap:4px 10px}
+ #calculator .net-scale .ticks{grid-column:1}
+}
 .verdict{border-radius:14px;padding:16px 18px;margin:16px 0;font-size:.98rem}
 .verdict.pos{background:var(--green-soft)} .verdict.neg{background:var(--amber-soft)}
 table{width:100%;border-collapse:collapse;font-size:.92rem}
@@ -543,13 +563,14 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
       <div class="card">
         <h3 style="font-size:1.2rem">What the model says <span class="tag red">Simulated</span></h3>
         <div class="verdict pos" id="verdict" role="status"></div>
+        <p class="moves-note">The small label under each number shows which sliders move it — and which don’t. If a number looks fixed, check its “Doesn’t move with” list first.</p>
         <div class="kpis">
-          <div class="kpi"><b id="kInj">—</b><span id="kInjSub">injections total</span></div>
-          <div class="kpi"><b id="kGross">—</b><span>gross drug cost</span></div>
-          <div class="kpi"><b id="kGov">—</b><span>government subsidy cost</span></div>
-          <div class="kpi"><b id="kParent">—</b><span>parents pay for drug</span></div>
-          <div class="kpi" id="kFamBox"><b id="kFam">—</b><span>net family position, simulated (cash + time + wage recovery)</span></div>
-          <div class="kpi" id="kSocBox"><b id="kSoc">—</b><span>net societal return, simulated (benefits − gross cost)</span></div>
+          <div class="kpi"><b id="kInj">—</b><span id="kInjSub">injections total</span><span class="moves"><strong>Moves with:</strong> dosing band · treatment duration · <strong>Doesn’t move with:</strong> price · subsidy · response/severity · caregiver/productivity · QALY inputs</span></div>
+          <div class="kpi"><b id="kGross">—</b><span>gross drug cost</span><span class="moves"><strong>Moves with:</strong> price · dosing band · treatment duration · <strong>Doesn’t move with:</strong> subsidy · response · severity/uplift · cost &amp; caregiver cuts · caregiver hrs/value · productivity · hospital/march toggles (if on) · utility · discount · benefit duration · threshold · equity weight</span></div>
+          <div class="kpi"><b id="kGov">—</b><span>government subsidy cost</span><span class="moves"><strong>Moves with:</strong> subsidy % · price · dosing band · treatment duration · <strong>Doesn’t move with:</strong> response · severity/uplift · cost &amp; caregiver cuts · caregiver hrs/value · productivity · hospital/march toggles (if on) · utility · discount · benefit duration · threshold · equity weight</span></div>
+          <div class="kpi"><b id="kParent">—</b><span>parents pay for drug</span><span class="moves"><strong>Moves with:</strong> subsidy % · price · dosing band · treatment duration · <strong>Doesn’t move with:</strong> response · severity/uplift · cost &amp; caregiver cuts · caregiver hrs/value · productivity · hospital/march toggles (if on) · utility · discount · benefit duration · threshold · equity weight</span></div>
+          <div class="kpi" id="kFamBox"><b id="kFam">—</b><span>net family position, simulated (cash + time + wage recovery)</span><span class="moves"><strong>Moves with:</strong> subsidy % · price · dosing band · treatment duration · response · severity/uplift · cost &amp; caregiver cuts · caregiver hrs/value · absenteeism/unpaid share · march toggle (if on) · <strong>Doesn’t move with:</strong> hospital/ED toggle (societal only) · presenteeism · public share · utility · discount · benefit duration · threshold · equity weight</span></div>
+          <div class="kpi" id="kSocBox"><b id="kSoc">—</b><span>net societal return, simulated (benefits − gross cost)</span><span class="moves"><strong>Moves with:</strong> price · dosing band · treatment duration · response · severity/uplift · cost &amp; caregiver cuts · caregiver hrs/value · productivity · hospital/march toggles (if on) · <strong>Doesn’t move with:</strong> subsidy % (transfer only) · public share · utility · discount · benefit duration · threshold · equity weight</span></div>
         </div>
 
         <h3 style="font-size:1.05rem;margin-top:22px">Who pays the drug bill? — this moves with the subsidy</h3>
@@ -559,23 +580,23 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
           <div class="split-seg parent" id="splitParent" style="width:25%"></div>
         </div>
         <div class="split-legend">
-          <div><div class="who"><span class="dot gov"></span>Government subsidy</div><div class="amt" id="splitGovAmt">—</div><div class="sub" id="splitGovSub">—</div></div>
-          <div><div class="who"><span class="dot parent"></span>Parents pay</div><div class="amt" id="splitParentAmt">—</div><div class="sub" id="splitParentSub">—</div></div>
+          <div><div class="who"><span class="dot gov"></span>Government subsidy</div><div class="amt" id="splitGovAmt">—</div><div class="sub" id="splitGovSub">—</div><span class="moves"><strong>Moves with:</strong> subsidy % · price · dosing band · treatment duration · <strong>Doesn’t move with:</strong> response/severity · caregiver/productivity · QALY inputs</span></div>
+          <div><div class="who"><span class="dot parent"></span>Parents pay</div><div class="amt" id="splitParentAmt">—</div><div class="sub" id="splitParentSub">—</div><span class="moves"><strong>Moves with:</strong> subsidy % · price · dosing band · treatment duration · <strong>Doesn’t move with:</strong> response/severity · caregiver/productivity · QALY inputs</span></div>
         </div>
 
-        <div class="net-row"><span><strong>Net family position</strong><br><span class="small">moves with subsidy</span></span><div class="net-track"><div class="net-fill pos" id="netFamFill"></div></div><span class="val" id="netFamVal">—</span></div>
-        <div class="net-row"><span>Net societal return<br><span class="small">doesn't move with subsidy</span></span><div class="net-track"><div class="net-fill neg" id="netSocFill"></div></div><span class="val" id="netSocVal">—</span></div>
+        <div class="net-row"><span><strong>Net family position</strong><span class="moves"><strong>Moves with:</strong> subsidy % · price · dosing band · treatment duration · response/severity · caregiver · family wage recovery · march (if on) · <strong>Doesn’t move with:</strong> hospital/ED toggle · public share · QALY inputs</span></span><div class="net-track"><div class="net-fill pos" id="netFamFill"></div></div><span class="val" id="netFamVal">—</span></div>
+        <div class="net-row"><span><strong>Net societal return</strong><span class="moves"><strong>Moves with:</strong> price · dosing band · treatment duration · response · severity/uplift · cost &amp; caregiver cuts · caregiver hrs/value · productivity · hospital/march toggles (if on) · <strong>Doesn’t move with:</strong> subsidy % · public share · utility · discount · benefit duration · threshold · equity weight</span></span><div class="net-track"><div class="net-fill neg" id="netSocFill"></div></div><span class="val" id="netSocVal">—</span></div>
         <div class="net-scale" aria-hidden="true"><span></span><span class="ticks"><span>− behind</span><span>0</span><span>ahead +</span></span><span></span></div>
 
         <h3 style="font-size:1.05rem;margin-top:22px">Societal benefits vs gross cost — simulated (whole treatment period)</h3>
         <p class="chart-note"><strong>Societal benefits don't change with subsidy — subsidy only changes who pays.</strong> This chart stays put when you move the subsidy slider, by design. It moves when you change <strong>price</strong> (gross-cost bar), or severity, response, caregiver time, work productivity or duration (benefit bars) — and, only while their tick-boxes are on, the hospital/ED and atopic-march assumptions (their component bars then appear below, even at S$0). Both hero bars share one scale, rescaled on every change to whichever is larger — watch the axis maximum and the gap bracket.</p>
         <div class="soc-summary">
-          <div class="bcr"><b id="socBcr">—</b><span>benefit–cost ratio (benefits ÷ gross cost)</span></div>
-          <div class="gap-pill short" id="socGapPill" role="status">—</div>
+          <div class="bcr"><b id="socBcr">—</b><span>benefit–cost ratio (benefits ÷ gross cost)</span><span class="moves"><strong>Moves with:</strong> price · dosing band · treatment duration · response · severity/uplift · cost &amp; caregiver cuts · caregiver hrs/value · productivity · hospital/march toggles (if on) · <strong>Doesn’t move with:</strong> subsidy % · public share · utility · discount · benefit duration · threshold · equity weight</span></div>
+          <div class="gap-wrap"><div class="gap-pill short" id="socGapPill" role="status">—</div><span class="moves"><strong>Moves with:</strong> price · dosing band · treatment duration · response · severity/uplift · cost &amp; caregiver cuts · caregiver hrs/value · productivity · hospital/march toggles (if on) · <strong>Doesn’t move with:</strong> subsidy % · public share · utility · discount · benefit duration · threshold · equity weight</span></div>
         </div>
         <div class="bars" id="bars">
-          <div class="bar-row soc-hero"><span class="bar-label">Gross drug cost</span><div class="bar-track"><div class="bar-fill coral" id="barGross"></div></div><span class="val" id="barGrossVal">—</span></div>
-          <div class="bar-row soc-hero"><span class="bar-label">Total benefits</span><div class="bar-track"><div class="stack" id="barBenefits" role="img" aria-label="Total benefits, stacked by component">
+          <div class="bar-row soc-hero"><span class="bar-label">Gross drug cost<span class="moves"><strong>Moves with:</strong> price · dosing band · treatment duration · <strong>Doesn’t move with:</strong> subsidy % · response/severity · caregiver/productivity</span></span><div class="bar-track"><div class="bar-fill coral" id="barGross"></div></div><span class="val" id="barGrossVal">—</span></div>
+          <div class="bar-row soc-hero"><span class="bar-label">Total benefits<span class="moves"><strong>Moves with:</strong> treatment duration · response · severity/uplift · cost &amp; caregiver cuts · caregiver hrs/value · productivity · hospital/march toggles (if on) · <strong>Doesn’t move with:</strong> subsidy % · price · dosing band · public share · utility · discount · benefit duration · threshold · equity weight</span></span><div class="bar-track"><div class="stack" id="barBenefits" role="img" aria-label="Total benefits, stacked by component">
             <div class="seg-part oop" id="segOOP" title="Avoided out-of-pocket"></div>
             <div class="seg-part health" id="segHealth" title="Avoided healthcare"></div>
             <div class="seg-part time" id="segTime" title="Caregiver time value"></div>
@@ -620,9 +641,9 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
         </table>
         </div>
         <div class="grid3" style="margin-top:16px">
-          <div class="kpi"><b id="beSubsidy">—</b><span>break-even subsidy for the family — simulated (cash + time + family wage recovery)</span></div>
-          <div class="kpi"><b id="beResponse">—</b><span>response probability needed for societal break-even — simulated</span></div>
-          <div class="kpi"><b id="bePrice">—</b><span>break-even price per injection — simulated (societal)</span></div>
+          <div class="kpi"><b id="beSubsidy">—</b><span>break-even subsidy for the family — simulated (cash + time + family wage recovery)</span><span class="moves"><strong>Moves with:</strong> price · dosing band · treatment duration · response · severity/uplift · cost &amp; caregiver cuts · caregiver hrs/value · absenteeism/unpaid share · march toggle (if on) · <strong>Doesn’t move with:</strong> current subsidy setting (this <em>is</em> the threshold) · hospital/ED toggle · public share · utility · discount · benefit duration · threshold · equity weight</span></div>
+          <div class="kpi"><b id="beResponse">—</b><span>response probability needed for societal break-even — simulated</span><span class="moves"><strong>Moves with:</strong> price · dosing band · treatment duration · severity/uplift · cost &amp; caregiver cuts · caregiver hrs/value · productivity · hospital/march toggles (if on) · <strong>Doesn’t move with:</strong> subsidy % · current response setting (this <em>is</em> the required response) · public share · utility · discount · benefit duration · threshold · equity weight</span></div>
+          <div class="kpi"><b id="bePrice">—</b><span>break-even price per injection — simulated (societal)</span><span class="moves"><strong>Moves with:</strong> dosing band · treatment duration · response · severity/uplift · cost &amp; caregiver cuts · caregiver hrs/value · productivity · hospital/march toggles (if on) · <strong>Doesn’t move with:</strong> subsidy % · current price setting (this <em>is</em> the threshold price) · public share · utility · discount · benefit duration · threshold · equity weight</span></div>
         </div>
       </div>
     </div>
@@ -706,15 +727,16 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
       <div class="card">
         <h3 style="font-size:1.2rem">Cost-effectiveness at your settings <span class="tag red">Simulated</span></h3>
         <div class="verdict pos" id="qVerdict" role="status"></div>
+        <p class="moves-note">Same labelling as section 2: subsidy moves none of these; the threshold moves only the verdict and net monetary benefit; the equity weight moves only the weighted figures.</p>
         <div class="kpis">
-          <div class="kpi"><b id="qChild">—</b><span>expected discounted child QALYs gained</span></div>
-          <div class="kpi"><b id="qCare">—</b><span>caregiver spillover QALYs (one main caregiver)</span></div>
-          <div class="kpi"><b id="qTotal">—</b><span>total QALYs gained</span></div>
-          <div class="kpi"><b id="qWeighted">—</b><span>equity-weighted QALYs (fair-innings weight on child QALYs)</span></div>
-          <div class="kpi" id="qIncBox"><b id="qIncCost">—</b><span>incremental societal cost (gross cost − monetary benefits; negative = cost-saving)</span></div>
-          <div class="kpi" id="qIcerBox"><b id="qIcer">—</b><span>ICER, unweighted (societal perspective)</span></div>
-          <div class="kpi"><b id="qIcerW">—</b><span>ICER, equity-weighted</span></div>
-          <div class="kpi" id="qNmbBox"><b id="qNmb">—</b><span id="qNmbSub">net monetary benefit at threshold (threshold × QALYs − incremental cost)</span></div>
+          <div class="kpi"><b id="qChild">—</b><span>expected discounted child QALYs gained</span><span class="moves"><strong>Moves with:</strong> child utility · response · benefit duration · discount rate (treatment duration too, while benefit duration is linked to it) · <strong>Doesn’t move with:</strong> price · subsidy % · severity · caregiver utility/spillover · threshold · equity weight</span></div>
+          <div class="kpi"><b id="qCare">—</b><span>caregiver spillover QALYs (one main caregiver)</span><span class="moves"><strong>Moves with:</strong> caregiver utility · spillover toggle · response · benefit duration · discount rate · <strong>Doesn’t move with:</strong> price · subsidy % · severity · child utility · threshold · equity weight</span></div>
+          <div class="kpi"><b id="qTotal">—</b><span>total QALYs gained</span><span class="moves"><strong>Moves with:</strong> child utility · caregiver utility (if spillover on) · response · benefit duration · discount rate · <strong>Doesn’t move with:</strong> price · subsidy % · severity · caregiver time/productivity · threshold · equity weight</span></div>
+          <div class="kpi"><b id="qWeighted">—</b><span>equity-weighted QALYs (fair-innings weight on child QALYs)</span><span class="moves"><strong>Moves with:</strong> equity weight · child utility · caregiver utility (if spillover on) · response · benefit duration · discount rate · <strong>Doesn’t move with:</strong> price · subsidy % · severity · productivity · threshold</span></div>
+          <div class="kpi" id="qIncBox"><b id="qIncCost">—</b><span>incremental societal cost (gross cost − monetary benefits; negative = cost-saving)</span><span class="moves"><strong>Moves with:</strong> price · dosing band · treatment duration · response · severity/uplift · cost &amp; caregiver cuts · caregiver hrs/value · productivity · hospital/march toggles (if on) · <strong>Doesn’t move with:</strong> subsidy % (transfer only) · public share · utility · discount · benefit duration · threshold · equity weight</span></div>
+          <div class="kpi" id="qIcerBox"><b id="qIcer">—</b><span>ICER, unweighted (societal perspective)</span><span class="moves"><strong>Moves with:</strong> price · dosing band · treatment duration · response · severity/uplift · cost &amp; caregiver cuts · caregiver hrs/value · productivity · hospital/march toggles (if on) · child/caregiver utility · benefit duration · discount rate · <strong>Doesn’t move with:</strong> subsidy % · threshold (verdict only) · equity weight</span></div>
+          <div class="kpi"><b id="qIcerW">—</b><span>ICER, equity-weighted</span><span class="moves"><strong>Moves with:</strong> equity weight · price · dosing band · treatment duration · response · severity/uplift · cost &amp; caregiver cuts · caregiver hrs/value · productivity · hospital/march toggles (if on) · child/caregiver utility · benefit duration · discount rate · <strong>Doesn’t move with:</strong> subsidy % · threshold (verdict only)</span></div>
+          <div class="kpi" id="qNmbBox"><b id="qNmb">—</b><span id="qNmbSub">net monetary benefit at threshold (threshold × QALYs − incremental cost)</span><span class="moves"><strong>Moves with:</strong> threshold · child/caregiver utility · benefit duration · discount rate · price · dosing band · treatment duration · response · severity/uplift · cost &amp; caregiver cuts · caregiver hrs/value · productivity · hospital/march toggles (if on) · <strong>Doesn’t move with:</strong> subsidy % · equity weight (this is the unweighted figure)</span></div>
         </div>
         <div style="overflow-x:auto;margin-top:16px">
         <table aria-label="QALY and ICER detail">
