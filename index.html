@@ -124,10 +124,39 @@ tr.hl td{background:var(--teal-soft);font-weight:700}
 .bars{margin:14px 0}
 .bar-row{display:grid;grid-template-columns:170px 1fr 110px;gap:10px;align-items:center;margin:8px 0;font-size:.88rem}
 .bar-row[hidden]{display:none}
-.bar-track{background:var(--panel2);border:1px solid var(--line);border-radius:8px;height:22px;overflow:hidden}
+.bar-track{background:var(--panel2);border:1px solid var(--line);border-radius:8px;height:22px;overflow:hidden;
+ background-image:linear-gradient(to right,transparent calc(25% - 1px),var(--line) calc(25% - 1px),var(--line) 25%,transparent 25%,transparent calc(50% - 1px),var(--line) calc(50% - 1px),var(--line) 50%,transparent 50%,transparent calc(75% - 1px),var(--line) calc(75% - 1px),var(--line) 75%,transparent 75%)}
 .bar-fill{height:100%;width:0;background:var(--teal);border-radius:7px 0 0 7px;min-width:2px;transition:width .45s ease}
 .bar-fill.coral{background:var(--coral)} .bar-fill.amber{background:var(--amber)} .bar-fill.green{background:var(--green)} .bar-fill.prod{background:#7a5fb0}
 .bar-row .val{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.bar-row.soc-hero{margin:12px 0;font-size:.95rem}
+.bar-row.soc-hero .bar-track{height:34px;border-radius:10px}
+.bar-row.soc-hero .val{font-size:1.05rem;font-weight:800}
+.bar-row.soc-hero .bar-label{font-weight:800}
+.stack{display:flex;height:100%;width:0;min-width:2px;transition:width .45s ease}
+.stack .seg-part{height:100%;min-width:0;transition:width .45s ease}
+.seg-part.oop{background:var(--teal)} .seg-part.health{background:#4fa8a3} .seg-part.time{background:var(--green)}
+.seg-part.prod{background:#7a5fb0} .seg-part.hosp{background:var(--amber)} .seg-part.march{background:#d9a441}
+.soc-summary{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:12px 0 4px}
+.soc-summary .bcr{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 16px}
+.soc-summary .bcr b{font-size:1.5rem;line-height:1.1;display:block}
+.soc-summary .bcr span{font-size:.8rem;color:var(--muted)}
+.soc-summary .gap-pill{border-radius:12px;padding:10px 16px;font-weight:800;display:flex;align-items:center;font-size:1rem}
+.gap-pill.short{background:var(--red-soft);color:var(--red)}
+.gap-pill.surplus{background:var(--green-soft);color:var(--green)}
+.gap-row{display:grid;grid-template-columns:170px 1fr 110px;gap:10px;align-items:start;margin:2px 0 0}
+.gap-track{position:relative;height:30px}
+.gap-bracket{position:absolute;top:0;height:10px;border:2px solid var(--red);border-top:none;border-radius:0 0 6px 6px;transition:left .45s ease,width .45s ease,border-color .3s ease;min-width:3px}
+.gap-bracket.surplus{border-color:var(--green)}
+.gap-label{position:absolute;top:13px;transform:translateX(-50%);white-space:nowrap;font-size:.8rem;font-weight:800;color:var(--red)}
+.gap-label.surplus{color:var(--green)}
+.axis-row{display:grid;grid-template-columns:170px 1fr 110px;gap:10px;font-size:.75rem;color:var(--muted);margin-top:2px}
+.axis-ticks{position:relative;height:16px}
+.axis-ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap;font-variant-numeric:tabular-nums}
+.axis-ticks span:first-child{transform:none}
+.axis-ticks span:last-child{transform:translateX(-100%);font-weight:700;color:var(--ink)}
+.components-head{font-size:.85rem;font-weight:700;color:var(--muted);margin:16px 0 2px}
+@media(max-width:560px){.gap-row,.axis-row{grid-template-columns:110px 1fr 88px}.axis-ticks span.mid{display:none}.soc-summary .bcr b{font-size:1.25rem}}
 .chart-note{font-size:.86rem;color:var(--muted);margin:4px 0 10px}
 .chart-note strong{color:var(--ink)}
 .split-track{display:flex;height:38px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel2)}
@@ -190,7 +219,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
   section{margin-top:26px} .hero{padding:24px 0}
   a{color:inherit;text-decoration:none}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar-fill,.split-seg,.net-fill{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar-fill,.split-seg,.net-fill,.stack,.stack .seg-part,.gap-bracket{transition:none}}
 </style>
 </head>
 <body>
@@ -509,17 +538,38 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
         <div class="net-scale" aria-hidden="true"><span></span><span class="ticks"><span>− behind</span><span>0</span><span>ahead +</span></span><span></span></div>
 
         <h3 style="font-size:1.05rem;margin-top:22px">Societal benefits vs gross cost — simulated (whole treatment period)</h3>
-        <p class="chart-note"><strong>Societal benefits don't change with subsidy — subsidy only changes who pays.</strong> These bars stay put when you move the subsidy slider, by design; they move when you change price, severity, response, caregiver time, work productivity or duration.</p>
+        <p class="chart-note"><strong>Societal benefits don't change with subsidy — subsidy only changes who pays.</strong> This chart stays put when you move the subsidy slider, by design. It moves when you change <strong>price</strong> (gross-cost bar), or severity, response, caregiver time, work productivity or duration (benefit bars). Both hero bars share one scale, rescaled on every change to whichever is larger — watch the axis maximum and the gap bracket.</p>
+        <div class="soc-summary">
+          <div class="bcr"><b id="socBcr">—</b><span>benefit–cost ratio (benefits ÷ gross cost)</span></div>
+          <div class="gap-pill short" id="socGapPill" role="status">—</div>
+        </div>
         <div class="bars" id="bars">
-          <div class="bar-row"><span>Gross drug cost</span><div class="bar-track"><div class="bar-fill coral" id="barGross"></div></div><span class="val" id="barGrossVal">—</span></div>
+          <div class="bar-row soc-hero"><span class="bar-label">Gross drug cost</span><div class="bar-track"><div class="bar-fill coral" id="barGross"></div></div><span class="val" id="barGrossVal">—</span></div>
+          <div class="bar-row soc-hero"><span class="bar-label">Total benefits</span><div class="bar-track"><div class="stack" id="barBenefits" role="img" aria-label="Total benefits, stacked by component">
+            <div class="seg-part oop" id="segOOP" title="Avoided out-of-pocket"></div>
+            <div class="seg-part health" id="segHealth" title="Avoided healthcare"></div>
+            <div class="seg-part time" id="segTime" title="Caregiver time value"></div>
+            <div class="seg-part prod" id="segProd" title="Parent work productivity (net of overlap)"></div>
+            <div class="seg-part hosp" id="segHosp" title="Hospital/ED avoided"></div>
+            <div class="seg-part march" id="segMarch" title="Avoided atopic march"></div>
+          </div></div><span class="val" id="barBenefitsVal">—</span></div>
+          <div class="gap-row" aria-hidden="true"><span></span><div class="gap-track"><div class="gap-bracket" id="gapBracket"></div><span class="gap-label" id="gapLabel">—</span></div><span></span></div>
+          <div class="axis-row" aria-hidden="true"><span></span><div class="axis-ticks">
+            <span style="left:0%">S$0</span>
+            <span class="mid" id="axis25" style="left:25%">—</span>
+            <span class="mid" id="axis50" style="left:50%">—</span>
+            <span class="mid" id="axis75" style="left:75%">—</span>
+            <span id="axisMax" style="left:100%">—</span>
+          </div><span></span></div>
+          <p class="components-head">What's inside total benefits — same scale</p>
           <div class="bar-row"><span>Avoided out-of-pocket</span><div class="bar-track"><div class="bar-fill" id="barOOP"></div></div><span class="val" id="barOOPVal">—</span></div>
           <div class="bar-row"><span>Avoided healthcare</span><div class="bar-track"><div class="bar-fill" id="barHealth"></div></div><span class="val" id="barHealthVal">—</span></div>
           <div class="bar-row"><span>Caregiver time value</span><div class="bar-track"><div class="bar-fill green" id="barTime"></div></div><span class="val" id="barTimeVal">—</span></div>
           <div class="bar-row" id="barProdRow"><span>Parent work productivity (net of overlap)</span><div class="bar-track"><div class="bar-fill prod" id="barProd"></div></div><span class="val" id="barProdVal">—</span></div>
           <div class="bar-row" id="barHospRow" hidden><span>Hospital/ED avoided ⚠ may overlap</span><div class="bar-track"><div class="bar-fill amber" id="barHosp"></div></div><span class="val" id="barHospVal">—</span></div>
           <div class="bar-row" id="barMarchRow" hidden><span>Avoided atopic march ⚠ uncertain</span><div class="bar-track"><div class="bar-fill amber" id="barMarch"></div></div><span class="val" id="barMarchVal">—</span></div>
-          <div class="bar-row"><span>Total benefits</span><div class="bar-track"><div class="bar-fill green" id="barBenefits"></div></div><span class="val" id="barBenefitsVal">—</span></div>
         </div>
+        <p class="small" id="socNote">—</p>
         <p class="small">Societal view: subsidy is a transfer between government and parents, so it does not change the societal total — only the price, response rate and burden avoided do. Subsidy decides <em>who</em> bears the cost; price negotiation decides whether it is worth bearing.</p>
 
         <div style="overflow-x:auto">
@@ -828,10 +878,27 @@ function render(){
   setNet("netFamFill","netFamVal",r.netFamily,netScale);
   setNet("netSocFill","netSocVal",r.netSocietal,netScale);
 
-  // societal benefit bars: unchanged by subsidy (a transfer), moved by
-  // price / severity / response / caregiver-time / duration inputs.
+  // Societal chart: unchanged by subsidy (a transfer), moved by price /
+  // severity / response / caregiver-time / productivity / duration inputs.
+  // One common scale for every bar, rescaled on each render to
+  // max(gross cost, total benefits); the axis labels show that maximum, so
+  // a cheaper price visibly shrinks the gross bar against total benefits
+  // instead of silently renormalising to full width.
   var max=Math.max(r.gross,r.benefits,1);
+  function pctOf(v){return Math.max(0,Math.min(100,v/max*100))}
   setBar("barGross","barGrossVal",r.gross,max);
+  // total-benefits hero bar: stacked segments, each sized by its share of
+  // total benefits, inside a fill sized by benefits/max.
+  $("barBenefits").style.width=pctOf(r.benefits)+"%";
+  $("barBenefitsVal").textContent=fmt(r.benefits);
+  var segs=[["segOOP",r.avoidedOOP],["segHealth",r.avoidedHealth],["segTime",r.timeValTotal],
+            ["segProd",r.prodNetTotal],["segHosp",r.hospTotal],["segMarch",r.marchTotal]];
+  segs.forEach(function(s){
+    $(s[0]).style.width=(r.benefits>0?Math.max(0,s[1]/r.benefits*100):0)+"%";
+    $(s[0]).style.display=s[1]>0?"":"none";
+  });
+  $("barBenefits").setAttribute("aria-label","Total benefits "+fmt(r.benefits)+": avoided out-of-pocket "+fmt(r.avoidedOOP)+", avoided healthcare "+fmt(r.avoidedHealth)+", caregiver time "+fmt(r.timeValTotal)+", parent work productivity "+fmt(r.prodNetTotal)+(r.hospTotal>0?", hospital/ED avoided "+fmt(r.hospTotal):"")+(r.marchTotal>0?", avoided atopic march "+fmt(r.marchTotal):""));
+  // component bars on the same scale
   setBar("barOOP","barOOPVal",r.avoidedOOP,max);
   setBar("barHealth","barHealthVal",r.avoidedHealth,max);
   setBar("barTime","barTimeVal",r.timeValTotal,max);
@@ -841,7 +908,28 @@ function render(){
   setBar("barHosp","barHospVal",r.hospTotal,max);
   $("barMarchRow").hidden=!(r.marchTotal>0);
   setBar("barMarch","barMarchVal",r.marchTotal,max);
-  setBar("barBenefits","barBenefitsVal",r.benefits,max);
+  // axis labels for the current scale
+  function axisFmt(v){return v>=1000?"S$"+(v/1000).toFixed(v>=10000?0:1).replace(/\.0$/,"")+"k":fmt(v)}
+  $("axis25").textContent=axisFmt(max*0.25);
+  $("axis50").textContent=axisFmt(max*0.5);
+  $("axis75").textContent=axisFmt(max*0.75);
+  $("axisMax").textContent=fmt(max);
+  // net gap / surplus bracket between the two hero-bar endpoints
+  var lo=Math.min(r.gross,r.benefits), hi=Math.max(r.gross,r.benefits);
+  var surplus=r.netSocietal>=0;
+  var bracket=$("gapBracket"), gapLabel=$("gapLabel");
+  bracket.style.left=pctOf(lo)+"%";
+  bracket.style.width=Math.max(0.6,pctOf(hi)-pctOf(lo))+"%";
+  bracket.className="gap-bracket"+(surplus?" surplus":"");
+  // keep the label inside the track even when the bracket hugs an edge
+  gapLabel.style.left=Math.max(14,Math.min(86,(pctOf(lo)+pctOf(hi))/2))+"%";
+  gapLabel.className="gap-label"+(surplus?" surplus":"");
+  gapLabel.textContent=surplus?("surplus "+fmtSigned(r.netSocietal)):("shortfall −"+fmt(-r.netSocietal));
+  $("socBcr").textContent=bcr.toFixed(2)+"×";
+  var pill=$("socGapPill");
+  pill.className="gap-pill "+(surplus?"surplus":"short");
+  pill.textContent=surplus?("Net societal surplus "+fmtSigned(r.netSocietal)):("Net societal shortfall −"+fmt(-r.netSocietal));
+  $("socNote").innerHTML="At <strong>"+fmt(r.price)+"/injection</strong>, gross cost is <strong>"+fmt(r.gross)+"</strong> ("+(r.benefits>0?Math.round(r.gross/r.benefits*100):0)+"% of total benefits "+fmt(r.benefits)+") — benefit–cost ratio <strong>"+bcr.toFixed(2)+"×</strong>, net societal "+(surplus?"surplus ":"shortfall ")+"<strong>"+fmtSigned(r.netSocietal)+"</strong> over "+r.years+(r.years==1?" year":" years")+". Societal break-even is ≈ "+fmt(r.benefits/Math.max(1,r.injections))+"/injection at these settings: drag price below that and the coral bar falls short of the benefits bar, flipping the bracket to a surplus.";
 
   // detail table
   function row(label,yr,total,hl){return '<tr'+(hl?' class="hl"':'')+'><td>'+label+'</td><td class="num">'+yr+'</td><td class="num">'+total+'</td></tr>'}
