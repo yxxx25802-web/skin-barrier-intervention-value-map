@@ -179,7 +179,7 @@ tr.hl td{background:var(--teal-soft);font-weight:700}
 .net-scale .ticks{display:flex;justify-content:space-between}
 @media(max-width:560px){.net-row,.net-scale{grid-template-columns:110px 1fr 88px;font-size:.8rem}.split-legend{grid-template-columns:1fr 1fr;gap:8px}.split-legend .amt{font-size:1rem}}
 @media(max-width:560px){.bar-row{grid-template-columns:110px 1fr 88px;font-size:.8rem}
-table{font-size:.8rem}th,td{padding:8px 4px}td.num,th.num{white-space:normal}
+table{font-size:.76rem}th,td{padding:8px 3px}td.num,th.num{white-space:normal}
 .card{padding:16px}.wrap{padding-left:12px;padding-right:12px}}
 .proxy{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:12px}
 .proxy .kpi b{font-size:1.2rem}
@@ -302,7 +302,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
     <div class="kpi"><b>7 / 23 · 30%</b><span><strong>Assumption</strong> — model inputs chosen by us, adjustable by slider</span></div>
     <div class="kpi bad"><b>6 / 23 · 26%</b><span><strong>Modelled / simulated</strong> — calculated outputs and speculative claims</span></div>
   </div>
-  <p class="small">Count of the 23 claim groups in the ledger below, unweighted — a transparency tally, not a confidence score. By importance the split is starker: 100% of the headline ROI outputs (net family/societal position, benefit–cost ratio, break-evens, hours saved) are simulated, because they depend on assumptions no study has measured in Singapore.</p>
+  <p class="small">Count of the 23 claim groups in the ledger below, unweighted (percentages rounded, so they sum to 99%) — a transparency tally, not a confidence score. By importance the split is starker: 100% of the headline ROI outputs (net family/societal position, benefit–cost ratio, break-evens, hours saved) are simulated, because they depend on assumptions no study has measured in Singapore.</p>
 
   <div class="ledger" role="table" aria-label="Evidence and simulation audit">
     <div class="ledger-row head" role="row"><p>Claim</p><p>Status</p><p>Basis &amp; limits</p></div>
@@ -315,17 +315,17 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
     <div class="ledger-row"><p>Trial efficacy: ~44–51% of adults reach EASI-75 at 16 weeks on dupilumab alone</p><p><span class="tag green">Validated</span></p><p class="basis">Randomised trials in adults. Long-term response in Singapore children is extrapolated, not measured.</p></div>
     <div class="ledger-row"><p>Market prices: dupilumab &gt;S$900–1,000/injection; abrocitinib ~S$300–900/month after subsidy; JAK inhibitors ~S$500–2,000/month</p><p><span class="tag">Reported</span></p><p class="basis">CNA reporting and clinic listings — indicative only, not an official list price. Negotiated/confidential prices are unknown and vary by provider.</p></div>
     <div class="ledger-row"><p>Family stories (sleep/school improvement; 20-week temporary assistance expiring)</p><p><span class="tag">Reported</span></p><p class="basis">CNA case reporting. Real experiences, but anecdotes — not generalisable effect sizes.</p></div>
-    <div class="ledger-row"><p>33–52% lower risk of new allergic conditions vs steroids</p><p><span class="tag">Reported</span></p><p class="basis">Observational association. Confounding is likely; prevention of the atopic march is not proven.</p></div>
+    <div class="ledger-row"><p>33–52% lower risk of new allergic conditions vs systemic corticosteroids</p><p><span class="tag">Reported</span></p><p class="basis">US claims study (industry-funded), dupilumab vs systemic corticosteroids. Observational association — confounding is likely; prevention of the atopic march is not proven.</p></div>
     <div class="ledger-row"><p>Currency conversion S$1.35/US$ and +20% uplift from 2017 to today's prices</p><p><span class="tag amber">Assumption</span></p><p class="basis">Chosen approximations, stated so you can judge them. Uplift is a slider; conversion is fixed in the severity options.</p></div>
     <div class="ledger-row"><p>70% probability of meaningful response (default)</p><p><span class="tag amber">Assumption</span></p><p class="basis">Above adult RCT rates, based on paediatric real-world series. Slider-adjustable; benefits are weighted by it.</p></div>
     <div class="ledger-row"><p>50% cut in out-of-pocket/healthcare costs and 50% cut in caregiver time if responding</p><p><span class="tag amber">Assumption</span></p><p class="basis">No Singapore study measures these. They are the model's most consequential guesses — try 25% and 75%.</p></div>
-    <div class="ledger-row"><p>Caregiver time valued at S$15/hour; 4 disrupted nights/week; 12 school/work days disrupted/year</p><p><span class="tag amber">Assumption</span></p><p class="basis">Defaults for stress proxies. Set time value to S$0 to count cash only.</p></div>
+    <div class="ledger-row"><p>Caregiver time valued at S$15/hour; 4 disrupted nights/week; 12 child school days disrupted/year</p><p><span class="tag amber">Assumption</span></p><p class="basis">Defaults for stress proxies. Set time value to S$0 to count cash only.</p></div>
     <div class="ledger-row"><p>Parent work productivity inputs: 6 workdays lost/year, 4 presenteeism-equivalent days/year, 50% cut if responding, S$200 per workday, 30% of lost days unpaid</p><p><span class="tag amber">Assumption</span></p><p class="basis">Defaults chosen by us, all slider-adjustable. S$200/day is a rough Singapore median-wage proxy (≈S$4,400/month at 22 workdays), not an official statistic and not any family's actual wage. No Singapore eczema study measures these work losses.</p></div>
     <div class="ledger-row"><p>Hospital/ED visits avoided (1/year at S$800/visit, toggle off by default)</p><p><span class="tag amber">Assumption</span></p><p class="basis">Sensitivity toggle only. The baseline burden already includes a 17% healthcare share, so turning this on may double-count avoided healthcare — that is why it is off by default.</p></div>
-    <div class="ledger-row"><p>Scenario settings: S$950/injection, 75% subsidy, 2 years' treatment, full adherence, 50% public share of healthcare costs</p><p><span class="tag amber">Assumption</span></p><p class="basis">Dupilumab has no subsidy today — the subsidy scenarios are hypothetical policy options, not current entitlements.</p></div>
+    <div class="ledger-row"><p>Scenario settings: S$950/injection, 75% subsidy, 2 years' treatment, full adherence, 50% public share of healthcare costs</p><p><span class="tag amber">Assumption</span></p><p class="basis">Dupilumab has no subsidy today — the subsidy scenarios are hypothetical policy options, not current entitlements. The model applies the percentage to the full drug cost with no MAF monthly cap, and assumes the same price per injection at every dose strength.</p></div>
     <div class="ledger-row"><p>ROI outputs: net family position, net societal return, benefit–cost ratio, break-even subsidy/price/response</p><p><span class="tag red">Simulated</span></p><p class="basis">Pure arithmetic on the assumptions above. Not observed savings, not a validated forecast.</p></div>
     <div class="ledger-row"><p>Avoided out-of-pocket, avoided healthcare and caregiver-time dollar values</p><p><span class="tag red">Simulated</span></p><p class="basis">Expected values (probability-weighted), not amounts any family has been shown to save.</p></div>
-    <div class="ledger-row"><p>Caregiver hours, disrupted nights and school/work days saved</p><p><span class="tag red">Simulated</span></p><p class="basis">Directional stress proxies from your slider settings — not a validated stress or quality-of-life score.</p></div>
+    <div class="ledger-row"><p>Caregiver hours, disrupted nights, child school days and parent workdays saved</p><p><span class="tag red">Simulated</span></p><p class="basis">Directional stress proxies from your slider settings — not a validated stress or quality-of-life score.</p></div>
     <div class="ledger-row"><p>Parent work-productivity benefit, workdays regained, and the break-even price with productivity included (S$588/injection at defaults, up from S$554 without it)</p><p><span class="tag red">Simulated</span></p><p class="basis">Expected-value arithmetic on the assumptions above, net of an overlap deduction (8 hrs per regained workday × caregiver-time value) so the same hours are not counted as both caregiving time and paid work. Wage recovery is split: the unpaid share to the family, paid-leave and presenteeism gains to the employer/society. Tax/CPF recovery is not modelled.</p></div>
     <div class="ledger-row"><p>Avoided atopic-march conditions and their cost saving (toggle)</p><p><span class="tag red">Simulated</span></p><p class="basis">Speculative. Off by default; turning it on assumes a causal prevention effect that trials have not established.</p></div>
     <div class="ledger-row"><p>Barrier-restoration / gene approaches as the cheaper long-term alternative</p><p><span class="tag red">Simulated</span></p><p class="basis">Pipeline hypothesis. No proven product, price or efficacy exists yet to validate the claim.</p></div>
@@ -352,6 +352,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
           <option value="3">6–11 years · 30 to &lt;60 kg · 200 mg every 2 weeks (+ loading)</option>
           <option value="4">12–17 years · 15 to &lt;30 kg · 300 mg every 4 weeks (+ loading)</option>
           <option value="5">12–17 years · ≥30 kg · every 2 weeks (+ loading)</option>
+          <option value="6">6–11 years · ≥60 kg · 300 mg every 2 weeks (+ loading)</option>
         </select>
         <p class="hint" id="bandHint"></p>
       </div>
@@ -471,7 +472,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
         <input type="checkbox" id="march">
         <div>
           <label for="march">Include avoided atopic-march conditions (uncertain)</label>
-          <p class="hint" style="margin:2px 0 0">Speculative: early control <em>might</em> prevent later food allergy/asthma. Observational data suggest 33–52% lower risk of new allergic conditions vs steroids, but this is not proven. Off by default.</p>
+          <p class="hint" style="margin:2px 0 0">Speculative: early control <em>might</em> prevent later food allergy/asthma. A US claims study found 33–52% lower risk of new allergic conditions vs systemic corticosteroids, but this association is not proof of prevention. Off by default.</p>
         </div>
       </div>
       <div id="marchFields" hidden>
@@ -590,7 +591,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
         </table>
         </div>
         <div class="grid3" style="margin-top:16px">
-          <div class="kpi"><b id="beSubsidy">—</b><span>break-even subsidy for the family — simulated (cash + time)</span></div>
+          <div class="kpi"><b id="beSubsidy">—</b><span>break-even subsidy for the family — simulated (cash + time + family wage recovery)</span></div>
           <div class="kpi"><b id="beResponse">—</b><span>response probability needed for societal break-even — simulated</span></div>
           <div class="kpi"><b id="bePrice">—</b><span>break-even price per injection — simulated (societal)</span></div>
         </div>
@@ -598,7 +599,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
     </div>
   </div>
 
-  <div class="disclaimer"><strong>Simulated outputs are scenario arithmetic, not observed savings or a validated forecast.</strong> Illustrative model, not medical or funding advice. It simplifies: no discounting, no clinic/administration or monitoring costs, no adverse-event costs, benefits stop when treatment stops, response is a single probability, work-productivity defaults (6 days lost, 4 presenteeism-equivalent days, S$200/day) are assumptions, and tax/CPF recovery from regained work is not counted. Real HTA (like ACE's) uses quality-adjusted life years and negotiated confidential prices. Use this to see <em>which assumptions drive the answer</em> — mainly severity, price, and whether caregiver time counts.</div>
+  <div class="disclaimer"><strong>Simulated outputs are scenario arithmetic, not observed savings or a validated forecast.</strong> Illustrative model, not medical or funding advice. It simplifies: no discounting, no clinic/administration or monitoring costs, no adverse-event costs, benefits stop when treatment stops, response is a single probability, work-productivity defaults (6 days lost, 4 presenteeism-equivalent days, S$200/day) are assumptions, and tax/CPF recovery from regained work is not counted, no MAF monthly subsidy cap is applied, the same price per injection is assumed at every dose strength, and the government's net fiscal line excludes any hospital/march savings. If the atopic-march toggle is on, its full (undiscounted, future-years) saving is credited to both family and society, which flatters the family line. Real HTA (like ACE's) uses quality-adjusted life years and negotiated confidential prices. Use this to see <em>which assumptions drive the answer</em> — mainly severity, price, and whether caregiver time counts.</div>
 </section>
 
 <!-- ============ STRESS ============ -->
@@ -632,7 +633,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
 <section id="alternatives">
   <div class="sec-head">
     <h2>4 · Would something else be better?</h2>
-    <p>Dupilumab is not the only lever. The honest comparison is by age window, subsidy status today, and where each option sits on the cascade.</p>
+    <p>Dupilumab is not the only lever. The honest comparison is by age window, subsidy status today, and where each option sits on the cascade. (Upadacitinib, another oral JAK inhibitor for ≥12 years, is also unsubsidised and is not carded separately; nemolizumab was likewise not recommended for subsidy.)</p>
   </div>
   <div class="grid3">
     <div class="card alt">
@@ -647,7 +648,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
       <h3>Dupilumab (Dupixent)</h3>
       <p class="small">Anti–IL-4Rα; blocks IL-4 + IL-13. 13 injections/yr under 6 or &lt;30 kg; 26/yr above. Only biologic in the early window.</p>
       <dl><dt>Cost</dt><dd>&gt;S$900–1,000/injection → ~S$12k/yr (q4w) to ~S$25k/yr (q2w)</dd>
-      <dt>Verdict</dt><dd>Best early-window option clinically, and a 60–75% subsidy puts severe-case families ahead once caregiver time counts — but at list price society still loses (simulated default model, incl. parent work productivity: −S$9,402 over 2 years, BCR 0.62×). Blanket subsidy at list price is hard to justify — targeted subsidy tied to a negotiated price is the case to make.</dd></dl>
+      <dt>Verdict</dt><dd>Best early-window option clinically, and a 60–75% subsidy puts severe-case families ahead once caregiver time counts — but at the reported ~S$950/injection society still loses (simulated default model, incl. parent work productivity: −S$9,402 over 2 years, BCR 0.62×); below ≈S$588/injection the same model flips to a societal surplus. Blanket subsidy at list price is hard to justify — targeted subsidy tied to a negotiated price is the case to make.</dd></dl>
     </div>
     <div class="card alt">
       <span class="tag">≥12 years · MAF-subsidised</span>
@@ -686,9 +687,22 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
     <span class="tag">Recommendation</span> <span class="tag red">Based on simulated defaults</span>
     <h3 style="margin-top:10px">Targeted subsidy with teeth — not a blanket listing, not nothing</h3>
     <p>Run the calculator at its defaults — severe baseline, S$950/injection, 70% response, caregiver time valued at S$15/hr, and parent work productivity now counted (6 workdays lost + 4 presenteeism-equivalent days a year at S$200/day, net of overlap with caregiver time) — and dupilumab still does <strong>not</strong> break even for society: S$15,298 of simulated expected benefits against S$24,700 gross cost over two years (net −S$9,402, BCR 0.62×), and no achievable response rate fixes that at list price. Counting productivity lifts the break-even price from S$554 to <strong>S$588 per injection</strong> under these assumptions — helpful, not decisive; the rest would need benefits this model doesn't count (quality of life, schooling, mental health, avoided atopic march, tax recovery) or a lower price. Yet at 75% subsidy the <em>family</em> is a simulated S$5,564 ahead — the gap between family gain and societal loss is exactly the policy tension. That argues against blanket subsidy at list price — and against the current position, where the only early-window biologic is fully on parents while a subsidised alternative exists only from age 12.</p>
+    <div class="card" style="margin:16px 0">
+      <h3 style="font-size:1.1rem">So does the societal conclusion change? Only with price — not with subsidy <span class="tag red">Simulated, defaults</span></h3>
+      <p class="small">Counting parent work productivity moved break-even from S$554 to S$588/injection, but at today's reported ~S$950 the societal answer is unchanged: negative. Lower the price (the slider now runs to S$100) and it flips. Raising subsidy alone never flips it — subsidy is a transfer: at 0% the family is −S$12,961 and at 90% it is +S$9,269, while net societal return stays −S$9,402 either way. Price, response and severity create societal gain; subsidy only decides who captures it.</p>
+      <div style="overflow-x:auto"><table aria-label="Societal conclusion by injection price at defaults">
+        <thead><tr><th>Price/inj.</th><th class="num">Gross (26 inj.)</th><th class="num">Net societal</th><th class="num">BCR</th><th class="num">Net family @75%</th></tr></thead>
+        <tbody>
+          <tr><td>S$950 (reported today)</td><td class="num">S$24,700</td><td class="num">−S$9,402</td><td class="num">0.62×</td><td class="num">+S$5,564</td></tr>
+          <tr><td>≈S$588 (break-even)</td><td class="num">S$15,288</td><td class="num">≈S$0</td><td class="num">1.00×</td><td class="num">+S$7,917</td></tr>
+          <tr><td>S$500</td><td class="num">S$13,000</td><td class="num">+S$2,298</td><td class="num">1.18×</td><td class="num">+S$8,489</td></tr>
+          <tr><td>S$100 (slider floor)</td><td class="num">S$2,600</td><td class="num">+S$12,698</td><td class="num">5.88×</td><td class="num">+S$11,089</td></tr>
+        </tbody></table></div>
+      <p class="small">All rows hold every other default fixed (severe baseline, 70% response, 2 years, productivity counted net of overlap; total benefits S$15,298). Change severity, response or caregiver-time value and break-even moves — the calculator recomputes it live.</p>
+    </div>
     <ul>
       <li><strong>Restrict to severe early-childhood disease</strong> (e.g. PGA 3–4 / EASI ≥16, failed optimised topicals ± systemic) — where baseline burden is ~S$23,222/yr in today's Singapore dollars (S$19,352 in 2017 prices, converted, plus the +20% uplift assumption) and q4w dosing keeps injection count at 13/yr.</li>
-      <li><strong>Negotiate price first:</strong> outcomes-based / price-volume agreement. Every S$100 off the injection price is worth more than 10 points of subsidy percentage, because it improves societal ROI, not just its distribution. Check the break-even price in the calculator.</li>
+      <li><strong>Negotiate price first:</strong> outcomes-based / price-volume agreement. At the defaults, every S$100 off the injection price saves society S$2,600 over 2 years (26 injections) — more than the S$2,470 that 10 extra subsidy points merely transfer from parents to government — because a price cut improves societal ROI, not just its distribution. Check the break-even price in the calculator.</li>
       <li><strong>MAF-style means-tested subsidy (40–75%)</strong> with <strong>16–24 week response review and stop/switch rules</strong> — non-responders exit, responders continue; attempt weaning after sustained control.</li>
       <li><strong>Guarantee continuity</strong> for responders: time-limited assistance that expires mid-response (as in CNA's 20-week case) destroys the stress benefit and wastes the sunk cost.</li>
       <li><strong>Bundle the cheap stuff:</strong> nurse-led topical optimisation, sleep/itch action plans, early allergen introduction — and a registry capturing caregiver hours, sleep and school days, so the next ACE review can count the 83% of burden that sits outside hospitals.</li>
@@ -707,9 +721,12 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
       <li>Olsson M. et al., <a href="https://pubmed.ncbi.nlm.nih.gov/31420964/">The cost of childhood atopic dermatitis in a multi-ethnic Asian population</a>, Br J Dermatol 2020;182:1245–1252: S$10,723 average, S$19,352 severe per child/year (2017 prices; originally reported as US$7,943 and US$14,335 — converted here at S$1.35 per US$1); caregiving 46%, out-of-pocket 37%, healthcare 17%; 10.3 caregiving hours/week.</li>
       <li>Dupilumab dosing: <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761055s082lbl.pdf">Dupixent US prescribing information</a> — 6 months–5 years q4w, no loading dose; ≥6 years weight-banded q4w/q2w with loading dose (model counts loading as one extra injection in year 1).</li>
       <li>Lebrikizumab Singapore registration (HSA, 2 May 2025): <a href="https://isomer-user-content.by.gov.sg/409/75edb153-6aa1-4c34-8986-0dd093386d9c/ebglyss_summary-report_02may2025.pdf">Ebglyss summary report</a> — ≥12 years, ≥40 kg; monthly maintenance after response.</li>
+      <li>Loo E.X. et al., <a href="https://link.springer.com/article/10.1186/s13223-016-0161-x">Predictors of allergen sensitization in Singapore children from birth to 3 years</a>, Allergy Asthma Clin Immunol 2016 (GUSTO): eczema before 18 months, adjusted OR 4.5 for sensitisation at 18 months.</li>
+      <li>National Drug Formulary, <a href="https://www.ndf.gov.sg/about-drugs/active-ingredient/m01692/">abrocitinib</a>: MAF listing from 1 Mar 2024; MAF does not apply to baricitinib, upadacitinib or dupilumab for atopic dermatitis.</li>
+      <li>Simpson E.L. et al., <a href="https://doj.dermsquared.com/index.php/doj/article/view/1653">Modification of atopic march progression in dupilumab-treated paediatric atopic dermatitis patients</a> (US claims, industry-funded): 33–52% lower risk of new allergic conditions vs systemic corticosteroids — association, not proof of prevention.</li>
       <li>JECS GWAS, <a href="https://www.nature.com/articles/s41586-026-11450-2">Nature 2026</a>: eczema–egg allergy genetic correlation r<sub>g</sub> = 0.83 via skin-barrier genes (<em>FLG</em>, <em>SERPINB7</em>).</li>
     </ul>
-    <p class="small"><strong>Currency:</strong> all amounts are Singapore dollars (S$). Study costs originally in US dollars are converted at S$1.35/US$ (approx. 2017); the +20% uplift to today's prices is a separate, adjustable assumption. <strong>Method (simulated):</strong> avoided out-of-pocket = 37% of converted baseline × cost-cut × response probability; avoided healthcare = 17% × cost-cut × response; caregiver time valued separately at your S$/hour (the study's 46% imputed caregiving share is not double-counted). Parent work productivity (simulated) = (workdays lost + presenteeism-equivalent days) × cut if responding × response probability × S$/workday, minus an overlap deduction (regained workdays × 8 hrs × caregiver-time S$/hr, capped at the absenteeism value and at caregiver time counted) so hours are not counted as both caregiving and paid work. The unpaid share of net absenteeism gain is credited to the family as wage recovery; paid-leave and presenteeism gains are credited to employer/society; tax/CPF recovery is not modelled. Hospital/ED visits avoided are an off-by-default sensitivity toggle that may double-count the 17% healthcare share. Net family = avoided out-of-pocket + time value + family wage recovery (+ speculative march saving if enabled) − parent drug payment. Net societal = all avoided costs incl. net productivity − gross drug cost. No discounting; benefits only during treatment.</p>
+    <p class="small"><strong>Currency:</strong> all amounts are Singapore dollars (S$). Study costs originally in US dollars are converted at S$1.35/US$ (approx. 2017); the +20% uplift to today's prices is a separate, adjustable assumption. <strong>Method (simulated):</strong> avoided out-of-pocket = 37% of converted baseline × cost-cut × response probability; avoided healthcare = 17% × cost-cut × response; caregiver time valued separately at your S$/hour (the study's 46% imputed caregiving share is not double-counted). Parent work productivity (simulated) = (workdays lost + presenteeism-equivalent days) × cut if responding × response probability × S$/workday, minus an overlap deduction (regained workdays × 8 hrs × caregiver-time S$/hr, capped at the absenteeism value and at caregiver time counted) so hours are not counted as both caregiving and paid work. The unpaid share of net absenteeism gain is credited to the family as wage recovery; paid-leave and presenteeism gains are credited to employer/society; tax/CPF recovery is not modelled. Avoided atopic-march saving (toggle, speculative) = chance avoided × annual condition cost × years avoided × response probability, undiscounted and credited in full to family and society. Hospital/ED visits avoided are an off-by-default sensitivity toggle that may double-count the 17% healthcare share. Net family = avoided out-of-pocket + time value + family wage recovery (+ speculative march saving if enabled) − parent drug payment. Net societal = all avoided costs incl. net productivity − gross drug cost. No discounting; benefits only during treatment.</p>
   </div>
 </section>
 
@@ -729,7 +746,8 @@ var BANDS=[
  {perYear:13,loading:1,desc:"300 mg every 4 weeks · 13/year · loading dose = 2 injections on day 1 (modelled as +1 extra)."},
  {perYear:26,loading:1,desc:"200 mg every 2 weeks · 26/year · loading dose = 2 injections on day 1 (modelled as +1 extra)."},
  {perYear:13,loading:1,desc:"300 mg every 4 weeks · 13/year · loading dose = 2 injections on day 1 (modelled as +1 extra)."},
- {perYear:26,loading:1,desc:"Every 2 weeks (200 mg if 30–<60 kg, 300 mg if ≥60 kg) · 26/year · loading +1 extra."}
+ {perYear:26,loading:1,desc:"Every 2 weeks (200 mg if 30–<60 kg, 300 mg if ≥60 kg) · 26/year · loading +1 extra."},
+ {perYear:26,loading:1,desc:"300 mg every 2 weeks · 26/year · loading dose = 2 injections on day 1 (modelled as +1 extra)."}
 ];
 function fmt(n){var s=n<0?"−":"";return s+"S$"+Math.abs(Math.round(n)).toLocaleString("en-SG")}
 function fmtSigned(n){return (n>=0?"+":"−")+"S$"+Math.abs(Math.round(n)).toLocaleString("en-SG")}
@@ -943,7 +961,7 @@ function render(){
   d+=row("Parent work productivity — "+r.daysRegainedYr.toFixed(1)+" workdays + "+r.presentRegainedYr.toFixed(1)+" presenteeism-equiv. days regained/yr at "+fmt(val("dayVal"))+"/day (gross, expected)",fmtSigned(r.absentYr+r.presentYr),fmtSigned((r.absentYr+r.presentYr)*r.years));
   if(r.overlapYr>0)d+=row("&nbsp;&nbsp;Less overlap with caregiver time already valued (8 hrs/workday)","−"+fmt(r.overlapYr),"−"+fmt(r.overlapYr*r.years));
   d+=row("&nbsp;&nbsp;Net additional productivity counted (societal)",fmtSigned(r.prodNetYr),fmtSigned(r.prodNetTotal));
-  d+=row("&nbsp;&nbsp;&nbsp;&nbsp;of which family wage recovery ("+val("unpaidShare")+"% unpaid share)",fmtSigned(r.famProdYr),fmtSigned(r.famProdTotal));
+  d+=row("&nbsp;&nbsp;&nbsp;&nbsp;of which family wage recovery, net of overlap ("+val("unpaidShare")+"% unpaid share; cash-only line below uses the gross wage recovered)",fmtSigned(r.famProdYr),fmtSigned(r.famProdTotal));
   d+=row("&nbsp;&nbsp;&nbsp;&nbsp;of which employer / society (paid leave + presenteeism)",fmtSigned(r.employerProdYr),fmtSigned(r.employerProdYr*r.years));
   if(r.hospTotal>0)d+=row("Hospital/ED visits avoided ⚠ may overlap avoided healthcare above",fmtSigned(r.hospYr),fmtSigned(r.hospTotal));
   if(r.marchTotal>0)d+=row("Avoided atopic-march cost ⚠ speculative","—",fmtSigned(r.marchTotal));
@@ -977,7 +995,7 @@ function render(){
   $("pHours").textContent=Math.round(hoursTotal).toLocaleString("en-SG")+" hrs";
   $("pHoursWk").textContent=(r.hoursSavedYr/52).toFixed(1)+" hrs";
   $("pNights").textContent=(val("nights")*(val("careCut")/100)*r.resp).toFixed(1);
-  $("pDays").textContent=Math.round(val("missed")*(val("cashCut")/100)*r.resp*r.years);
+  $("pDays").textContent=Math.round(val("missed")*(val("careCut")/100)*r.resp*r.years);
   $("pWork").textContent=((r.daysRegainedYr+r.presentRegainedYr)*r.years).toFixed(1)+" days";
 }
 
