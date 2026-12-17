@@ -107,6 +107,10 @@ select{max-width:100%;text-overflow:ellipsis}
 .toggle{display:flex;gap:12px;align-items:flex-start;background:var(--amber-soft);border-radius:12px;padding:14px;margin:14px 0}
 .toggle input{width:24px;height:24px;flex:0 0 auto;accent-color:var(--amber);margin-top:2px}
 .toggle label{font-weight:700;font-size:.93rem;cursor:pointer}
+.effect-readout{border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin:10px 0 16px;font-size:.86rem;background:var(--panel2)}
+.effect-readout.on{border-color:var(--amber);background:var(--amber-soft)}
+.effect-readout b{font-variant-numeric:tabular-nums}
+.effect-readout .state{font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:.72rem}
 details{border-top:1px solid var(--line);margin-top:16px;padding-top:10px}
 summary{cursor:pointer;font-weight:700;padding:8px 0;min-height:40px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
@@ -452,8 +456,8 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
       <div class="toggle">
         <input type="checkbox" id="hospital">
         <div>
-          <label for="hospital">Add hospital / ED visits avoided (may overlap — off by default)</label>
-          <p class="hint" style="margin:2px 0 0">⚠ The baseline burden already includes a 17% healthcare share, and avoided healthcare is already counted above. Turning this on adds visits on top and <strong>may double-count</strong> — use only as a sensitivity check if you believe hospital/ED savings exceed that 17% share.</p>
+          <label for="hospital">Add hospital / ED visits avoided to societal ROI (may overlap — tick to include; off by default)</label>
+          <p class="hint" style="margin:2px 0 0">⚠ The baseline burden already includes a 17% healthcare share, and avoided healthcare is already counted above. Turning this on adds visits on top and <strong>may double-count</strong> — use only as a sensitivity check if you believe hospital/ED savings exceed that 17% share. <strong>While unticked, these sliders are excluded from societal ROI entirely</strong> and cannot move it.</p>
         </div>
       </div>
       <div id="hospitalFields" hidden>
@@ -467,12 +471,13 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
           <p class="hint">Assumption, in S$. Counted in societal benefits only, not as family cash (visits are usually partly subsidised/insured).</p>
         </div>
       </div>
+      <div class="effect-readout" id="hospEffect" role="status"></div>
 
       <div class="toggle">
         <input type="checkbox" id="march">
         <div>
-          <label for="march">Include avoided atopic-march conditions (uncertain)</label>
-          <p class="hint" style="margin:2px 0 0">Speculative: early control <em>might</em> prevent later food allergy/asthma. A US claims study found 33–52% lower risk of new allergic conditions vs systemic corticosteroids, but this association is not proof of prevention. Off by default.</p>
+          <label for="march">Include avoided atopic-march conditions in societal ROI (uncertain — tick to include)</label>
+          <p class="hint" style="margin:2px 0 0">Speculative: early control <em>might</em> prevent later food allergy/asthma. A US claims study found 33–52% lower risk of new allergic conditions vs systemic corticosteroids, but this association is not proof of prevention. Off by default. <strong>While unticked, the chance/cost/years sliders below are excluded from societal ROI entirely</strong> — tick the box first, then drag them and watch the readout directly underneath.</p>
         </div>
       </div>
       <div id="marchFields" hidden>
@@ -487,25 +492,30 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
         <div class="field">
           <label for="marchYears">Years of avoided cost <output id="marchYearsOut"></output></label>
           <input type="range" id="marchYears" min="1" max="15" step="1" value="5">
+          <p class="hint">Expected saving = chance avoided × annual cost × years × probability of response, undiscounted. It is added in full to total societal benefits (and to the family line), so it moves net societal return, BCR, societal ROI % and break-even price.</p>
         </div>
       </div>
+      <div class="effect-readout" id="marchEffect" role="status"></div>
 
       <details>
-        <summary>Advanced assumptions</summary>
+        <summary>Advanced assumptions — government split &amp; stress proxies (not in societal ROI)</summary>
+        <p class="hint" style="font-size:.82rem">None of these three sliders changes societal ROI, by design — that is not a wiring fault. Public share only splits who bears the healthcare saving (government vs others); disrupted nights and school days are unmonetised stress proxies shown in section 3, with no dollar value assigned. The readout under them shows exactly what each one does move.</p>
         <div class="field">
           <label for="pubShare">Public share of healthcare costs <output id="pubShareOut"></output></label>
           <input type="range" id="pubShare" min="0" max="100" step="5" value="50">
-          <p class="hint">Used only for the government's net fiscal line: subsidy minus avoided publicly-borne healthcare.</p>
+          <p class="hint">Used only for the government's net fiscal line: subsidy minus avoided publicly-borne healthcare. It does <strong>not</strong> change total societal benefits or societal ROI — it only changes how much of the healthcare saving is credited to government.</p>
         </div>
         <div class="field">
           <label for="nights">Nights of disrupted sleep / week at baseline <output id="nightsOut"></output></label>
           <input type="range" id="nights" min="0" max="7" step="0.5" value="4">
+          <p class="hint">Stress proxy only (section 3): no dollar value is assigned, so this does not change societal ROI.</p>
         </div>
         <div class="field">
           <label for="missed">Child school days disrupted per year <output id="missedOut"></output></label>
           <input type="range" id="missed" min="0" max="60" step="1" value="12">
-          <p class="hint">Child's schooling only — parent workdays are modelled separately above, so they are not counted twice.</p>
+          <p class="hint">Child's schooling only — parent workdays are modelled separately above, so they are not counted twice. Stress/education proxy only (section 3): no dollar value is assigned, so this does not change societal ROI.</p>
         </div>
+        <div class="effect-readout" id="advEffect" role="status"></div>
       </details>
     </div>
 
@@ -539,7 +549,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
         <div class="net-scale" aria-hidden="true"><span></span><span class="ticks"><span>− behind</span><span>0</span><span>ahead +</span></span><span></span></div>
 
         <h3 style="font-size:1.05rem;margin-top:22px">Societal benefits vs gross cost — simulated (whole treatment period)</h3>
-        <p class="chart-note"><strong>Societal benefits don't change with subsidy — subsidy only changes who pays.</strong> This chart stays put when you move the subsidy slider, by design. It moves when you change <strong>price</strong> (gross-cost bar), or severity, response, caregiver time, work productivity or duration (benefit bars). Both hero bars share one scale, rescaled on every change to whichever is larger — watch the axis maximum and the gap bracket.</p>
+        <p class="chart-note"><strong>Societal benefits don't change with subsidy — subsidy only changes who pays.</strong> This chart stays put when you move the subsidy slider, by design. It moves when you change <strong>price</strong> (gross-cost bar), or severity, response, caregiver time, work productivity or duration (benefit bars) — and, only while their tick-boxes are on, the hospital/ED and atopic-march assumptions (their component bars then appear below, even at S$0). Both hero bars share one scale, rescaled on every change to whichever is larger — watch the axis maximum and the gap bracket.</p>
         <div class="soc-summary">
           <div class="bcr"><b id="socBcr">—</b><span>benefit–cost ratio (benefits ÷ gross cost)</span></div>
           <div class="gap-pill short" id="socGapPill" role="status">—</div>
@@ -922,9 +932,9 @@ function render(){
   setBar("barTime","barTimeVal",r.timeValTotal,max);
   $("barProdRow").hidden=!(r.prodNetTotal>0);
   setBar("barProd","barProdVal",r.prodNetTotal,max);
-  $("barHospRow").hidden=!(r.hospTotal>0);
+  $("barHospRow").hidden=!$("hospital").checked;
   setBar("barHosp","barHospVal",r.hospTotal,max);
-  $("barMarchRow").hidden=!(r.marchTotal>0);
+  $("barMarchRow").hidden=!$("march").checked;
   setBar("barMarch","barMarchVal",r.marchTotal,max);
   // axis labels for the current scale
   function axisFmt(v){return v>=1000?"S$"+(v/1000).toFixed(v>=10000?0:1).replace(/\.0$/,"")+"k":fmt(v)}
@@ -949,6 +959,31 @@ function render(){
   pill.textContent=surplus?("Net societal surplus "+fmtSigned(r.netSocietal)):("Net societal shortfall −"+fmt(-r.netSocietal));
   $("socNote").innerHTML="At <strong>"+fmt(r.price)+"/injection</strong>, gross cost is <strong>"+fmt(r.gross)+"</strong> ("+(r.benefits>0?Math.round(r.gross/r.benefits*100):0)+"% of total benefits "+fmt(r.benefits)+") — benefit–cost ratio <strong>"+bcr.toFixed(2)+"×</strong>, net societal "+(surplus?"surplus ":"shortfall ")+"<strong>"+fmtSigned(r.netSocietal)+"</strong> over "+r.years+(r.years==1?" year":" years")+". Societal break-even is ≈ "+fmt(r.benefits/Math.max(1,r.injections))+"/injection at these settings: drag price below that and the coral bar falls short of the benefits bar, flipping the bracket to a surplus.";
 
+  // Live effect readouts at the advanced controls themselves. On a phone
+  // the results column sits far below these sliders, so without this the
+  // societal figures move off-screen and the sliders look dead.
+  function roiTxt(net){return (r.gross>0?((net/r.gross*100).toFixed(0)+"%"):"—")}
+  function bcrTxt(ben){return (r.gross>0?(ben/r.gross).toFixed(2):"—")+"×"}
+  var marchPotential=(val("marchProb")/100)*val("marchCost")*val("marchYears")*r.resp;
+  var marchEl=$("marchEffect");
+  if($("march").checked){
+    marchEl.className="effect-readout on";
+    marchEl.innerHTML="<span class='state'>Included in societal ROI</span><br>Atopic-march saving added: <b>"+fmtSigned(r.marchTotal)+"</b> ("+val("marchProb")+"% × "+fmt(val("marchCost"))+"/yr × "+val("marchYears")+" yrs × "+Math.round(r.resp*100)+"% response).<br>Net societal return <b>"+fmtSigned(r.netSocietal)+"</b> (was "+fmtSigned(r.netSocietal-r.marchTotal)+" without it) · BCR <b>"+bcrTxt(r.benefits)+"</b> (was "+bcrTxt(r.benefits-r.marchTotal)+") · societal ROI <b>"+roiTxt(r.netSocietal)+"</b> · break-even <b>"+fmt(r.benefits/Math.max(1,r.injections))+"/injection</b>. Drag chance/cost/years and these figures move here, in the chart and in the table.";
+  }else{
+    marchEl.className="effect-readout";
+    marchEl.innerHTML="<span class='state'>Excluded from societal ROI</span><br>Tick the box above to include it. At the current slider settings ("+val("marchProb")+"% × "+fmt(val("marchCost"))+"/yr × "+val("marchYears")+" yrs × "+Math.round(r.resp*100)+"% response) it would add <b>"+fmtSigned(marchPotential)+"</b>, taking net societal return from <b>"+fmtSigned(r.netSocietal)+"</b> to <b>"+fmtSigned(r.netSocietal+marchPotential)+"</b> (BCR "+bcrTxt(r.benefits)+" → "+bcrTxt(r.benefits+marchPotential)+").";
+  }
+  var hospPotential=val("hospVisits")*val("hospCost")*r.resp*r.years;
+  var hospEl=$("hospEffect");
+  if($("hospital").checked){
+    hospEl.className="effect-readout on";
+    hospEl.innerHTML="<span class='state'>Included in societal ROI</span><br>Hospital/ED saving added: <b>"+fmtSigned(r.hospTotal)+"</b> ("+val("hospVisits")+" visits/yr × "+fmt(val("hospCost"))+" × "+Math.round(r.resp*100)+"% response × "+r.years+(r.years==1?" year":" years")+").<br>Net societal return <b>"+fmtSigned(r.netSocietal)+"</b> (was "+fmtSigned(r.netSocietal-r.hospTotal)+" without it) · BCR <b>"+bcrTxt(r.benefits)+"</b> (was "+bcrTxt(r.benefits-r.hospTotal)+") · societal ROI <b>"+roiTxt(r.netSocietal)+"</b> · break-even <b>"+fmt(r.benefits/Math.max(1,r.injections))+"/injection</b>. Societal only — not credited as family cash.";
+  }else{
+    hospEl.className="effect-readout";
+    hospEl.innerHTML="<span class='state'>Excluded from societal ROI</span><br>Tick the box above to include it. At the current slider settings ("+val("hospVisits")+" visits/yr × "+fmt(val("hospCost"))+" × "+Math.round(r.resp*100)+"% response × "+r.years+(r.years==1?" year":" years")+") it would add <b>"+fmtSigned(hospPotential)+"</b>, taking net societal return from <b>"+fmtSigned(r.netSocietal)+"</b> to <b>"+fmtSigned(r.netSocietal+hospPotential)+"</b> (BCR "+bcrTxt(r.benefits)+" → "+bcrTxt(r.benefits+hospPotential)+").";
+  }
+  $("advEffect").innerHTML="<span class='state'>What these three move — societal ROI unchanged by design</span><br>Public share "+val("pubShare")+"% → government net fiscal cost <b>"+fmt(r.govNet)+"</b> over the period (subsidy "+fmt(r.gov)+" − "+fmt(r.avoidedHealth*(val("pubShare")/100))+" publicly-borne healthcare saving); net societal return stays <b>"+fmtSigned(r.netSocietal)+"</b> at any public share.<br>Disrupted nights "+val("nights")+"/wk → <b>"+(val("nights")*(val("careCut")/100)*r.resp).toFixed(1)+" fewer disrupted nights/week</b> (section 3 proxy, unmonetised).<br>School days "+val("missed")+"/yr → <b>"+Math.round(val("missed")*(val("careCut")/100)*r.resp*r.years)+" school days recovered</b> over treatment (section 3 proxy, unmonetised).";
+
   // detail table
   function row(label,yr,total,hl){return '<tr'+(hl?' class="hl"':'')+'><td>'+label+'</td><td class="num">'+yr+'</td><td class="num">'+total+'</td></tr>'}
   var d="";
@@ -963,8 +998,8 @@ function render(){
   d+=row("&nbsp;&nbsp;Net additional productivity counted (societal)",fmtSigned(r.prodNetYr),fmtSigned(r.prodNetTotal));
   d+=row("&nbsp;&nbsp;&nbsp;&nbsp;of which family wage recovery, net of overlap ("+val("unpaidShare")+"% unpaid share; cash-only line below uses the gross wage recovered)",fmtSigned(r.famProdYr),fmtSigned(r.famProdTotal));
   d+=row("&nbsp;&nbsp;&nbsp;&nbsp;of which employer / society (paid leave + presenteeism)",fmtSigned(r.employerProdYr),fmtSigned(r.employerProdYr*r.years));
-  if(r.hospTotal>0)d+=row("Hospital/ED visits avoided ⚠ may overlap avoided healthcare above",fmtSigned(r.hospYr),fmtSigned(r.hospTotal));
-  if(r.marchTotal>0)d+=row("Avoided atopic-march cost ⚠ speculative","—",fmtSigned(r.marchTotal));
+  if($("hospital").checked)d+=row("Hospital/ED visits avoided ⚠ may overlap avoided healthcare above",fmtSigned(r.hospYr),fmtSigned(r.hospTotal));
+  if($("march").checked)d+=row("Avoided atopic-march cost ⚠ speculative","—",fmtSigned(r.marchTotal));
   d+=row("Net family position (cash only, incl. wage recovery)",fmtSigned(r.netFamilyCash/r.years),fmtSigned(r.netFamilyCash));
   d+=row("Net family position (cash + time + family productivity)",fmtSigned(r.netFamily/r.years),fmtSigned(r.netFamily),true);
   d+=row("Net societal return (benefits − gross cost)",fmtSigned(r.netSocietal/r.years),fmtSigned(r.netSocietal),true);
