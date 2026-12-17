@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Skin-Barrier Intervention Value Map — Dupilumab Subsidy ROI (Singapore)</title>
+<meta name="description" content="Interactive value map and illustrative ROI calculator for subsidising dupilumab for early-childhood eczema in Singapore: injections, parent costs, caregiver time and stress proxies, and alternatives.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2f4; --panel:#ffffff; --panel2:#f4f8f8; --ink:#14242b; --muted:#52666f;
+  --line:#d5e0e4; --teal:#0b6e6b; --teal-d:#084f4d; --teal-soft:#dff0ee;
+  --coral:#d95d39; --coral-soft:#fbe7de; --amber:#b97d10; --amber-soft:#f7ecd2;
+  --green:#1d7a4f; --green-soft:#e0f1e6; --red:#b3372f; --red-soft:#f9e3e1;
+  --navy:#16323f; --shadow:0 10px 30px rgba(20,50,60,.08);
+  --radius:16px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0d171b;--panel:#152329;--panel2:#1a2c33;--ink:#e8f1f3;--muted:#a7bcc3;--line:#2a3f47;
+  --teal:#3fbdb6;--teal-d:#7fd8d2;--teal-soft:#173a3c;--coral:#f08a63;--coral-soft:#3d271e;
+  --amber:#e3b959;--amber-soft:#38301c;--green:#5cc98d;--green-soft:#1c3528;--red:#f08a80;--red-soft:#3a2321;
+  --navy:#dceef2;--shadow:none}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55;
+ padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.15;margin:0}
+p{margin:.5em 0}
+a{color:var(--teal);text-underline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px 64px}
+button,select,input{font:inherit;color:inherit}
+button,select,input[type=number]{min-height:40px}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px;border-radius:6px}
+
+/* hero */
+.hero{background:linear-gradient(150deg,var(--navy) 0%,#0b4a4c 70%,#0b6e6b 100%);color:#eef7f6;padding:44px 0 36px}
+@media (prefers-color-scheme:dark){.hero{background:linear-gradient(150deg,#0a2029,#0d383a 70%,#0f4a48)}}
+.hero .wrap{padding-bottom:0}
+.eyebrow{font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9fd8d2;margin:0 0 10px}
+.hero h1{font-size:clamp(1.9rem,5.2vw,3.1rem);max-width:17em}
+.hero .lede{font-size:clamp(1rem,2.4vw,1.18rem);max-width:44em;color:#d7e9e7;margin-top:14px}
+.hero-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:26px}
+.hstat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px 16px}
+.hstat b{display:block;font-size:1.45rem;line-height:1.1}
+.hstat span{font-size:.85rem;color:#c8dedb}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;flex-wrap:wrap;gap:6px;padding-top:8px;padding-bottom:8px}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--ink);font-weight:600;font-size:.9rem;padding:9px 13px;border-radius:999px;border:1px solid var(--line);min-height:40px;display:inline-flex;align-items:center}
+nav.toc a:hover{background:var(--teal-soft)}
+section{margin-top:44px}
+.sec-head{max-width:46em}
+.sec-head h2{font-size:clamp(1.5rem,3.6vw,2.1rem)}
+.sec-head p{color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:820px){.grid2,.grid3{grid-template-columns:1fr}}
+.small{font-size:.88rem;color:var(--muted)}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--teal-soft);color:var(--teal-d)}
+.tag.coral{background:var(--coral-soft);color:var(--coral)}
+.tag.amber{background:var(--amber-soft);color:var(--amber)}
+
+/* cascade */
+.cascade{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:20px}
+.step{position:relative;background:var(--panel);border:1px solid var(--line);padding:18px 16px}
+.step:first-child{border-radius:var(--radius) 0 0 var(--radius)}
+.step:last-child{border-radius:0 var(--radius) var(--radius) 0}
+.step+.step{border-left:none}
+.step .n{font-family:"Source Serif 4",serif;font-size:1.6rem;color:var(--coral);font-weight:700}
+.step h3{font-size:1.02rem;margin:4px 0 6px}
+.step p{font-size:.87rem;color:var(--muted);margin:0}
+.step .arrow{position:absolute;right:-11px;top:50%;transform:translateY(-50%);z-index:2;width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:800}
+@media(max-width:820px){
+  .cascade{grid-template-columns:1fr}
+  .step{border-radius:0}
+  .step:first-child{border-radius:var(--radius) var(--radius) 0 0}
+  .step:last-child{border-radius:0 0 var(--radius) var(--radius)}
+  .step+.step{border-left:1px solid var(--line);border-top:none}
+  .step .arrow{right:18px;top:auto;bottom:-11px;transform:rotate(90deg)}
+}
+.callout{border-radius:var(--radius);padding:20px 22px;margin-top:18px;border:1px solid var(--line)}
+.callout.invert{background:var(--coral-soft)}
+.callout h3{font-size:1.2rem;margin-bottom:6px}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:18px;align-items:start;margin-top:20px}
+.calc>*{min-width:0}
+.card{min-width:0;overflow-wrap:break-word}
+select{max-width:100%;text-overflow:ellipsis}
+@media(max-width:900px){.calc{grid-template-columns:1fr}}
+.controls h3{font-size:1.15rem;margin:18px 0 4px}
+.controls h3:first-child{margin-top:0}
+.field{margin:14px 0}
+.field label{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:.93rem}
+.field label output{font-weight:800;color:var(--teal-d);white-space:nowrap}
+.field .hint{font-size:.8rem;color:var(--muted);margin-top:2px}
+.field input[type=range]{width:100%;height:36px;accent-color:var(--teal);margin:0}
+.field select,.field input[type=number]{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.seg button{flex:1 1 auto;padding:9px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);font-weight:700;cursor:pointer;min-height:42px}
+.seg button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.toggle{display:flex;gap:12px;align-items:flex-start;background:var(--amber-soft);border-radius:12px;padding:14px;margin:14px 0}
+.toggle input{width:24px;height:24px;flex:0 0 auto;accent-color:var(--amber);margin-top:2px}
+.toggle label{font-weight:700;font-size:.93rem;cursor:pointer}
+details{border-top:1px solid var(--line);margin-top:16px;padding-top:10px}
+summary{cursor:pointer;font-weight:700;padding:8px 0;min-height:40px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi b{display:block;font-size:1.35rem;line-height:1.15}
+.kpi span{font-size:.82rem;color:var(--muted)}
+.kpi.good b{color:var(--green)} .kpi.bad b{color:var(--red)}
+.verdict{border-radius:14px;padding:16px 18px;margin:16px 0;font-size:.98rem}
+.verdict.pos{background:var(--green-soft)} .verdict.neg{background:var(--amber-soft)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.hl td{background:var(--teal-soft);font-weight:700}
+.bars{margin:14px 0}
+.bar-row{display:grid;grid-template-columns:170px 1fr 110px;gap:10px;align-items:center;margin:8px 0;font-size:.88rem}
+.bar-track{background:var(--panel2);border:1px solid var(--line);border-radius:8px;height:22px;overflow:hidden}
+.bar-fill{height:100%;background:var(--teal);border-radius:7px 0 0 7px;min-width:2px;transition:width .35s ease}
+.bar-fill.coral{background:var(--coral)} .bar-fill.amber{background:var(--amber)} .bar-fill.green{background:var(--green)}
+.bar-row .val{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.bar-row{grid-template-columns:110px 1fr 88px;font-size:.8rem}
+table{font-size:.8rem}th,td{padding:8px 4px}td.num,th.num{white-space:normal}
+.card{padding:16px}.wrap{padding-left:12px;padding-right:12px}}
+.proxy{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:12px}
+.proxy .kpi b{font-size:1.2rem}
+
+/* alternatives */
+.alt h3{font-size:1.12rem;margin:8px 0 4px}
+.alt dl{margin:12px 0 0;font-size:.9rem}
+.alt dt{font-weight:700;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;margin-top:10px}
+.alt dd{margin:2px 0 0}
+.rec{background:var(--teal-soft);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.rec h3{font-size:1.35rem;margin-bottom:8px}
+.rec ul{margin:8px 0;padding-left:20px}
+.rec li{margin:6px 0}
+ol.steps{padding-left:22px} ol.steps li{margin:8px 0}
+code{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.88em;word-break:break-word}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:#fff;border:none;border-radius:999px;padding:12px 20px;font-weight:700;cursor:pointer;min-height:46px;text-decoration:none}
+.btn.secondary{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:var(--muted);font-size:.9rem}
+.src{font-size:.9rem} .src li{margin:7px 0}
+.disclaimer{background:var(--amber-soft);border-radius:12px;padding:14px 16px;font-size:.9rem;margin-top:16px}
+.tag.green{background:var(--green-soft);color:var(--green)}
+.tag.red{background:var(--red-soft);color:var(--red)}
+.hstat .src-tag{display:block;margin-top:8px;font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#9fd8d2}
+.audit-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.audit-summary .kpi b{font-size:1.5rem}
+.ledger{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--panel);box-shadow:var(--shadow)}
+.ledger-row{display:grid;grid-template-columns:minmax(0,1.15fr) 150px minmax(0,1.6fr);gap:14px;padding:13px 18px;border-bottom:1px solid var(--line);align-items:start}
+.ledger-row:last-child{border-bottom:none}
+.ledger-row.head{background:var(--panel2);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.ledger-row p{margin:0;font-size:.9rem}
+.ledger-row .basis{color:var(--muted);font-size:.88rem}
+@media(max-width:700px){.ledger-row{grid-template-columns:1fr;gap:6px}.ledger-row.head{display:none}}
+@media print{
+  nav.toc,.btnrow{display:none}
+  body{background:#fff} .card,.step{box-shadow:none}
+  section{margin-top:26px} .hero{padding:24px 0}
+  a{color:inherit;text-decoration:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar-fill{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Skin-barrier intervention · Singapore</p>
+    <h1>The eczema cascade is expensive. Who pays to interrupt it?</h1>
+    <p class="lede">A value map of early skin-barrier intervention — and an interactive, fully editable model of what happens if Singapore subsidises dupilumab (Dupixent) for young children: how many injections, what parents might save in money and caregiving time (simulated — see the evidence audit), what the government pays, and what might be a better alternative.</p>
+    <div class="hero-stats">
+      <div class="hstat"><b>S$19,352</b><span>annual cost per child with severe eczema in Singapore (2017 prices, converted — see evidence audit)</span><span class="src-tag">Validated study · converted</span></div>
+      <div class="hstat"><b>46%</b><span>of that cost is informal caregiving — parents' unpaid time</span><span class="src-tag">Validated study</span></div>
+      <div class="hstat"><b>10.3 hrs/week</b><span>average caregiving time reported by Singapore caregivers</span><span class="src-tag">Validated study</span></div>
+      <div class="hstat"><b>&gt;S$900</b><span>per dupilumab injection, unsubsidised in Singapore</span><span class="src-tag">Reported price</span></div>
+      <div class="hstat"><b>13 / year</b><span>injections for a child under 6 (every 4 weeks) — 26/year at higher weight bands</span><span class="src-tag">Validated label</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sections">
+  <div class="wrap">
+    <a href="#cascade">Value map</a>
+    <a href="#evidence">Evidence audit</a>
+    <a href="#calculator">Subsidy ROI calculator</a>
+    <a href="#stress">Parents: stress &amp; time</a>
+    <a href="#alternatives">Alternatives</a>
+    <a href="#recommendation">Recommendation</a>
+    <a href="#sources">Sources</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ============ CASCADE ============ -->
+<section id="cascade">
+  <div class="sec-head">
+    <h2>1 · The value map: one leak, many downstream bills</h2>
+    <p>Genetics from ~80,000 Japanese newborns (JECS) shows eczema and egg allergy share much of their genetic risk (r<sub>g</sub> = 0.83), concentrated in skin-barrier genes such as <em>FLG</em> and <em>SERPINB7</em>. Singapore's GUSTO cohort saw the clinical version: eczema before 18 months predicted allergen sensitisation (adjusted OR 4.5). Intervene early and one treatment may avert several chronic conditions — that is where the money and stress are saved.</p>
+  </div>
+
+  <div class="cascade" role="list" aria-label="Atopic cascade">
+    <div class="step" role="listitem"><div class="n">1</div><h3>Barrier defect</h3><p>Filaggrin / serpin variants, dry skin, high water loss. Often present from birth.</p><span class="arrow" aria-hidden="true">→</span></div>
+    <div class="step" role="listitem"><div class="n">2</div><h3>Eczema</h3><p>Itch, broken sleep, infections, creams several times a day. Caregiving peaks here.</p><span class="arrow" aria-hidden="true">→</span></div>
+    <div class="step" role="listitem"><div class="n">3</div><h3>Sensitisation</h3><p>Food proteins enter through leaky skin; immune system learns to attack them.</p><span class="arrow" aria-hidden="true">→</span></div>
+    <div class="step" role="listitem"><div class="n">4</div><h3>Food allergy</h3><p>Label-reading, special meals, EpiPen anxiety, restricted social life.</p><span class="arrow" aria-hidden="true">→</span></div>
+    <div class="step" role="listitem"><div class="n">5</div><h3>Airway disease</h3><p>Asthma and allergic rhinitis — more clinics, more missed school and work.</p></div>
+  </div>
+
+  <div class="grid3" style="margin-top:18px">
+    <div class="card">
+      <span class="tag">Where cost sits</span>
+      <h3 style="font-size:1.15rem;margin:8px 0 4px">Mostly on parents, not hospitals</h3>
+      <p class="small">Singapore cost-of-illness study (559 caregivers, 2016–17): average S$10,723/child/year; severe S$19,352 (2017 prices; the paper reported in US dollars — converted at S$1.35 per US$1, roughly the 2017 rate). Informal caregiving 46%, out-of-pocket 37%, healthcare use only 17%. Any ROI case that counts only hospital savings misses 83% of the burden.</p>
+    </div>
+    <div class="card">
+      <span class="tag coral">The Singapore inversion</span>
+      <h3 style="font-size:1.15rem;margin:8px 0 4px">Subsidised drug misses the early window</h3>
+      <p class="small">From 1 Dec 2026 lebrikizumab (Ebglyss) is on the Medication Assistance Fund (40–75% subsidy) — but only from age 12 / 40 kg. Dupilumab, the only biologic covering 6 months–11 years, was again not recommended for subsidy (ACE, Oct 2026) at &gt;S$900 per injection. The early-window cost stays with parents.</p>
+    </div>
+    <div class="card">
+      <span class="tag amber">Honest caveat</span>
+      <h3 style="font-size:1.15rem;margin:8px 0 4px">Biologics suppress, they don't repair</h3>
+      <p class="small">Dupilumab blocks IL-4/IL-13 inflammation, letting the barrier recover indirectly. It does not fix an <em>FLG</em> defect, is not approved to prevent allergy in healthy infants, and remission after stopping is not guaranteed. Prevention of the atopic march is promising but unproven — the calculator treats it as an uncertain toggle, off by default.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ EVIDENCE AUDIT ============ -->
+<section id="evidence">
+  <div class="sec-head">
+    <h2>Evidence audit: what is validated, what is simulated</h2>
+    <p>All money on this page is in <strong>Singapore dollars (S$)</strong>. The one source that originally reported in US dollars — the Singapore cost-of-illness study — is shown converted at <strong>S$1.35 per US$1</strong> (approximately the 2017 rate), with any uplift to today's prices stated separately as a model assumption. Original US-dollar figures are kept only in the source footnote at the bottom.</p>
+    <p>The short answer: the <em>burden, dosing and subsidy-status</em> claims are sourced; <strong>every ROI, saving and break-even figure is simulated</strong> — scenario arithmetic from assumptions you can change, not observed savings and not a validated forecast. No Singapore study has yet measured what subsidising dupilumab actually saves families.</p>
+  </div>
+
+  <div class="audit-summary" aria-label="Claim breakdown by category">
+    <div class="kpi good"><b>7 / 20 · 35%</b><span><strong>Validated</strong> — direct source (study, label, HSA/ACE decision, trial)</span></div>
+    <div class="kpi"><b>3 / 20 · 15%</b><span><strong>Reported / indicative</strong> — press or clinic-listing figures, anecdotes, associations</span></div>
+    <div class="kpi"><b>5 / 20 · 25%</b><span><strong>Assumption</strong> — model inputs chosen by us, adjustable by slider</span></div>
+    <div class="kpi bad"><b>5 / 20 · 25%</b><span><strong>Modelled / simulated</strong> — calculated outputs and speculative claims</span></div>
+  </div>
+  <p class="small">Count of the 20 claim groups in the ledger below, unweighted — a transparency tally, not a confidence score. By importance the split is starker: 100% of the headline ROI outputs (net family/societal position, benefit–cost ratio, break-evens, hours saved) are simulated, because they depend on assumptions no study has measured in Singapore.</p>
+
+  <div class="ledger" role="table" aria-label="Evidence and simulation audit">
+    <div class="ledger-row head" role="row"><p>Claim</p><p>Status</p><p>Basis &amp; limits</p></div>
+    <div class="ledger-row"><p>Eczema–egg allergy genetic correlation r<sub>g</sub> = 0.83 via <em>FLG</em>/<em>SERPINB7</em></p><p><span class="tag green">Validated</span></p><p class="basis">JECS GWAS, ~80,000 Japanese newborns (Nature 2026). Shared genetic risk — not proof that intervening prevents allergy.</p></div>
+    <div class="ledger-row"><p>Early eczema predicts allergen sensitisation (adjusted OR 4.5)</p><p><span class="tag green">Validated</span></p><p class="basis">Singapore GUSTO cohort. Observational prediction, not a treatment effect.</p></div>
+    <div class="ledger-row"><p>Cost burden S$10,723 average / S$19,352 severe per child/year; 46% caregiving, 37% out-of-pocket, 17% healthcare; 10.3 caregiving hrs/week</p><p><span class="tag green">Validated</span></p><p class="basis">Olsson et al. cost-of-illness study, 559 Singapore caregivers, 2016–17, self-reported. Single study, dated. S$ figures converted at S$1.35/US$ (see assumption row).</p></div>
+    <div class="ledger-row"><p>Dosing bands and injection counts (13/year q4w, 26/year q2w, loading doses)</p><p><span class="tag green">Validated</span></p><p class="basis">Dupixent prescribing information / product label.</p></div>
+    <div class="ledger-row"><p>Age windows: dupilumab from 6 months; lebrikizumab ≥12 years / ≥40 kg; baricitinib from 2 years</p><p><span class="tag green">Validated</span></p><p class="basis">HSA registrations and approved labels.</p></div>
+    <div class="ledger-row"><p>Subsidy status: lebrikizumab &amp; abrocitinib on MAF (40–75%); dupilumab not recommended for subsidy</p><p><span class="tag green">Validated</span></p><p class="basis">ACE / MOH Drug Advisory Committee guidance (Oct 2026), effective 1 Dec 2026 for lebrikizumab.</p></div>
+    <div class="ledger-row"><p>Trial efficacy: ~44–51% of adults reach EASI-75 at 16 weeks on dupilumab alone</p><p><span class="tag green">Validated</span></p><p class="basis">Randomised trials in adults. Long-term response in Singapore children is extrapolated, not measured.</p></div>
+    <div class="ledger-row"><p>Market prices: dupilumab &gt;S$900–1,000/injection; abrocitinib ~S$300–900/month after subsidy; JAK inhibitors ~S$500–2,000/month</p><p><span class="tag">Reported</span></p><p class="basis">CNA reporting and clinic listings — indicative only, not an official list price. Negotiated/confidential prices are unknown and vary by provider.</p></div>
+    <div class="ledger-row"><p>Family stories (sleep/school improvement; 20-week temporary assistance expiring)</p><p><span class="tag">Reported</span></p><p class="basis">CNA case reporting. Real experiences, but anecdotes — not generalisable effect sizes.</p></div>
+    <div class="ledger-row"><p>33–52% lower risk of new allergic conditions vs steroids</p><p><span class="tag">Reported</span></p><p class="basis">Observational association. Confounding is likely; prevention of the atopic march is not proven.</p></div>
+    <div class="ledger-row"><p>Currency conversion S$1.35/US$ and +20% uplift from 2017 to today's prices</p><p><span class="tag amber">Assumption</span></p><p class="basis">Chosen approximations, stated so you can judge them. Uplift is a slider; conversion is fixed in the severity options.</p></div>
+    <div class="ledger-row"><p>70% probability of meaningful response (default)</p><p><span class="tag amber">Assumption</span></p><p class="basis">Above adult RCT rates, based on paediatric real-world series. Slider-adjustable; benefits are weighted by it.</p></div>
+    <div class="ledger-row"><p>50% cut in out-of-pocket/healthcare costs and 50% cut in caregiver time if responding</p><p><span class="tag amber">Assumption</span></p><p class="basis">No Singapore study measures these. They are the model's most consequential guesses — try 25% and 75%.</p></div>
+    <div class="ledger-row"><p>Caregiver time valued at S$15/hour; 4 disrupted nights/week; 12 school/work days disrupted/year</p><p><span class="tag amber">Assumption</span></p><p class="basis">Defaults for stress proxies. Set time value to S$0 to count cash only.</p></div>
+    <div class="ledger-row"><p>Scenario settings: S$950/injection, 75% subsidy, 2 years' treatment, full adherence, 50% public share of healthcare costs</p><p><span class="tag amber">Assumption</span></p><p class="basis">Dupilumab has no subsidy today — the subsidy scenarios are hypothetical policy options, not current entitlements.</p></div>
+    <div class="ledger-row"><p>ROI outputs: net family position, net societal return, benefit–cost ratio, break-even subsidy/price/response</p><p><span class="tag red">Simulated</span></p><p class="basis">Pure arithmetic on the assumptions above. Not observed savings, not a validated forecast.</p></div>
+    <div class="ledger-row"><p>Avoided out-of-pocket, avoided healthcare and caregiver-time dollar values</p><p><span class="tag red">Simulated</span></p><p class="basis">Expected values (probability-weighted), not amounts any family has been shown to save.</p></div>
+    <div class="ledger-row"><p>Caregiver hours, disrupted nights and school/work days saved</p><p><span class="tag red">Simulated</span></p><p class="basis">Directional stress proxies from your slider settings — not a validated stress or quality-of-life score.</p></div>
+    <div class="ledger-row"><p>Avoided atopic-march conditions and their cost saving (toggle)</p><p><span class="tag red">Simulated</span></p><p class="basis">Speculative. Off by default; turning it on assumes a causal prevention effect that trials have not established.</p></div>
+    <div class="ledger-row"><p>Barrier-restoration / gene approaches as the cheaper long-term alternative</p><p><span class="tag red">Simulated</span></p><p class="basis">Pipeline hypothesis. No proven product, price or efficacy exists yet to validate the claim.</p></div>
+  </div>
+</section>
+
+<!-- ============ CALCULATOR ============ -->
+<section id="calculator">
+  <div class="sec-head">
+    <h2>2 · ROI calculator: what if dupilumab were subsidised?</h2>
+    <p>Every assumption is a slider, and <strong>every output is simulated</strong> — scenario arithmetic, not observed savings. Defaults: a child under 6 with severe eczema, S$950 per injection, 75% subsidy (the top MAF tier), 2 years of treatment. Change anything and watch who gains, who pays, and where break-even sits.</p>
+  </div>
+
+  <div class="calc">
+    <!-- controls -->
+    <div class="card controls" aria-label="Model inputs">
+      <h3>Child &amp; dosing</h3>
+      <div class="field">
+        <label for="band">Age / weight dosing band</label>
+        <select id="band">
+          <option value="0" selected>6 months–5 years · 5 to &lt;15 kg · 200 mg every 4 weeks</option>
+          <option value="1">6 months–5 years · 15 to &lt;30 kg · 300 mg every 4 weeks</option>
+          <option value="2">6–11 years · 15 to &lt;30 kg · 300 mg every 4 weeks (+ loading)</option>
+          <option value="3">6–11 years · 30 to &lt;60 kg · 200 mg every 2 weeks (+ loading)</option>
+          <option value="4">12–17 years · 15 to &lt;30 kg · 300 mg every 4 weeks (+ loading)</option>
+          <option value="5">12–17 years · ≥30 kg · every 2 weeks (+ loading)</option>
+        </select>
+        <p class="hint" id="bandHint"></p>
+      </div>
+      <div class="field">
+        <label for="price">Price per injection <output id="priceOut"></output></label>
+        <input type="range" id="price" min="500" max="1500" step="10" value="950">
+        <p class="hint">Reported Singapore price &gt;S$900–1,000 unsubsidised. Negotiated prices elsewhere are lower — try S$600.</p>
+      </div>
+      <div class="field">
+        <label for="years">Treatment duration <output id="yearsOut"></output></label>
+        <input type="range" id="years" min="0.5" max="5" step="0.5" value="2">
+        <p class="hint">Clinicians often trial ~1 year, then attempt to wean. Benefits below accrue only during treatment.</p>
+      </div>
+
+      <h3>Subsidy scenario</h3>
+      <div class="seg" id="subsidySeg" role="group" aria-label="Subsidy percentage presets">
+        <button type="button" data-v="0">0%<br><span class="small">today</span></button>
+        <button type="button" data-v="40">40%</button>
+        <button type="button" data-v="60">60%</button>
+        <button type="button" data-v="75">75%<br><span class="small">top MAF</span></button>
+        <button type="button" data-v="90">90%</button>
+      </div>
+      <div class="field">
+        <label for="subsidy">Subsidy share of drug cost <output id="subsidyOut"></output></label>
+        <input type="range" id="subsidy" min="0" max="95" step="1" value="75">
+        <p class="hint">MAF pays 40–75% by household income for listed drugs. Dupilumab is not listed — this models listing it.</p>
+      </div>
+
+      <h3>Baseline burden (Singapore study)</h3>
+      <div class="field">
+        <label for="severity">Severity — annual cost per child</label>
+        <select id="severity">
+          <option value="8979">Mild — S$8,979/yr</option>
+          <option value="10712">Moderate — S$10,712/yr</option>
+          <option value="10723">Average — S$10,723/yr</option>
+          <option value="19352" selected>Severe — S$19,352/yr</option>
+        </select>
+        <p class="hint">Olsson et al., Br J Dermatol 2020; 2017 prices, converted from the paper's US dollars at S$1.35/US$; split 46% caregiving / 37% out-of-pocket / 17% healthcare.</p>
+      </div>
+      <div class="field">
+        <label for="infl">Uplift since 2017 prices <output id="inflOut"></output></label>
+        <input type="range" id="infl" min="0" max="60" step="1" value="20">
+        <p class="hint">Assumption, stated separately from the study figure. Baseline in today's Singapore dollars: <strong id="baselineSGD">—</strong> per year.</p>
+      </div>
+
+      <h3>How well does it work?</h3>
+      <div class="field">
+        <label for="response">Probability of meaningful response <output id="responseOut"></output></label>
+        <input type="range" id="response" min="10" max="95" step="1" value="70">
+        <p class="hint">Trials: ~44–51% of adults reach EASI-75 at 16 weeks on dupilumab alone; real-world paediatric series report higher. Benefits are weighted by this probability; drug cost is not (you pay either way — hence stop rules matter).</p>
+      </div>
+      <div class="field">
+        <label for="cashCut">Cut in out-of-pocket + healthcare costs if responding <output id="cashCutOut"></output></label>
+        <input type="range" id="cashCut" min="0" max="90" step="1" value="50">
+      </div>
+      <div class="field">
+        <label for="careHrs">Caregiver time at baseline <output id="careHrsOut"></output></label>
+        <input type="range" id="careHrs" min="0" max="30" step="0.1" value="10.3">
+      </div>
+      <div class="field">
+        <label for="careCut">Cut in caregiver time if responding <output id="careCutOut"></output></label>
+        <input type="range" id="careCut" min="0" max="90" step="1" value="50">
+      </div>
+      <div class="field">
+        <label for="timeVal">Value of caregiver time <output id="timeValOut"></output></label>
+        <input type="range" id="timeVal" min="0" max="50" step="1" value="15">
+        <p class="hint">Set to S$0 to count cash only. The study's 46% caregiving share is <em>not</em> also added — time is valued here instead, to avoid double-counting.</p>
+      </div>
+
+      <div class="toggle">
+        <input type="checkbox" id="march">
+        <div>
+          <label for="march">Include avoided atopic-march conditions (uncertain)</label>
+          <p class="hint" style="margin:2px 0 0">Speculative: early control <em>might</em> prevent later food allergy/asthma. Observational data suggest 33–52% lower risk of new allergic conditions vs steroids, but this is not proven. Off by default.</p>
+        </div>
+      </div>
+      <div id="marchFields" hidden>
+        <div class="field">
+          <label for="marchProb">Chance a downstream condition is avoided <output id="marchProbOut"></output></label>
+          <input type="range" id="marchProb" min="0" max="50" step="1" value="10">
+        </div>
+        <div class="field">
+          <label for="marchCost">Annual cost of that condition <output id="marchCostOut"></output></label>
+          <input type="range" id="marchCost" min="0" max="8000" step="100" value="2000">
+        </div>
+        <div class="field">
+          <label for="marchYears">Years of avoided cost <output id="marchYearsOut"></output></label>
+          <input type="range" id="marchYears" min="1" max="15" step="1" value="5">
+        </div>
+      </div>
+
+      <details>
+        <summary>Advanced assumptions</summary>
+        <div class="field">
+          <label for="pubShare">Public share of healthcare costs <output id="pubShareOut"></output></label>
+          <input type="range" id="pubShare" min="0" max="100" step="5" value="50">
+          <p class="hint">Used only for the government's net fiscal line: subsidy minus avoided publicly-borne healthcare.</p>
+        </div>
+        <div class="field">
+          <label for="nights">Nights of disrupted sleep / week at baseline <output id="nightsOut"></output></label>
+          <input type="range" id="nights" min="0" max="7" step="0.5" value="4">
+        </div>
+        <div class="field">
+          <label for="missed">School / work days disrupted per year <output id="missedOut"></output></label>
+          <input type="range" id="missed" min="0" max="60" step="1" value="12">
+        </div>
+      </details>
+    </div>
+
+    <!-- results -->
+    <div>
+      <div class="card">
+        <h3 style="font-size:1.2rem">What the model says <span class="tag red">Simulated</span></h3>
+        <div class="verdict pos" id="verdict" role="status"></div>
+        <div class="kpis">
+          <div class="kpi"><b id="kInj">—</b><span id="kInjSub">injections total</span></div>
+          <div class="kpi"><b id="kGross">—</b><span>gross drug cost</span></div>
+          <div class="kpi"><b id="kGov">—</b><span>government subsidy cost</span></div>
+          <div class="kpi"><b id="kParent">—</b><span>parents pay for drug</span></div>
+          <div class="kpi" id="kFamBox"><b id="kFam">—</b><span>net family position, simulated (cash + time value)</span></div>
+          <div class="kpi" id="kSocBox"><b id="kSoc">—</b><span>net societal return, simulated (benefits − gross cost)</span></div>
+        </div>
+
+        <h3 style="font-size:1.05rem;margin-top:22px">Benefits vs drug cost — simulated (whole treatment period)</h3>
+        <div class="bars" id="bars"></div>
+        <p class="small">Societal view: subsidy is a transfer between government and parents, so it does not change the societal total — only the price, response rate and burden avoided do. Subsidy decides <em>who</em> bears the cost; price negotiation decides whether it is worth bearing.</p>
+
+        <div style="overflow-x:auto">
+        <table aria-label="Detailed results">
+          <thead><tr><th>Line item</th><th class="num">Per year</th><th class="num">Whole period</th></tr></thead>
+          <tbody id="detailBody"></tbody>
+        </table>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <h3 style="font-size:1.2rem">Same child, every subsidy level <span class="tag red">Simulated</span></h3>
+        <p class="small">Holding everything else at your settings. Watch the family column flip sign — and note the societal column does not move.</p>
+        <div style="overflow-x:auto">
+        <table aria-label="Subsidy scenarios">
+          <thead><tr><th>Subsidy</th><th class="num">Govt pays</th><th class="num">Parents pay</th><th class="num">Net family</th><th class="num">Net societal</th></tr></thead>
+          <tbody id="scenarioBody"></tbody>
+        </table>
+        </div>
+        <div class="grid3" style="margin-top:16px">
+          <div class="kpi"><b id="beSubsidy">—</b><span>break-even subsidy for the family — simulated (cash + time)</span></div>
+          <div class="kpi"><b id="beResponse">—</b><span>response probability needed for societal break-even — simulated</span></div>
+          <div class="kpi"><b id="bePrice">—</b><span>break-even price per injection — simulated (societal)</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="disclaimer"><strong>Simulated outputs are scenario arithmetic, not observed savings or a validated forecast.</strong> Illustrative model, not medical or funding advice. It simplifies: no discounting, no clinic/administration or monitoring costs, no adverse-event costs, benefits stop when treatment stops, and response is a single probability. Real HTA (like ACE's) uses quality-adjusted life years and negotiated confidential prices. Use this to see <em>which assumptions drive the answer</em> — mainly severity, price, and whether caregiver time counts.</div>
+</section>
+
+<!-- ============ STRESS ============ -->
+<section id="stress">
+  <div class="sec-head">
+    <h2>3 · What it does to parents: time and stress</h2>
+    <p>Money understates it. The Singapore study's largest cost was parents' time — creams, baths, special meals, emotional care, broken nights. These are <strong>simulated</strong> directional proxies from your calculator settings, not measured outcomes and not a validated stress score.</p>
+  </div>
+  <div class="card">
+    <div class="proxy">
+      <div class="kpi good"><b id="pHours">—</b><span>caregiver hours saved over treatment — simulated (expected value)</span></div>
+      <div class="kpi good"><b id="pHoursWk">—</b><span>hours back per week — simulated</span></div>
+      <div class="kpi good"><b id="pNights">—</b><span>fewer disrupted nights per week — simulated</span></div>
+      <div class="kpi good"><b id="pDays">—</b><span>school / work days recovered over treatment — simulated</span></div>
+    </div>
+    <div class="grid2" style="margin-top:18px">
+      <div>
+        <h3 style="font-size:1.05rem">What relief actually looks like</h3>
+        <p class="small">CNA's reporting captures it: a primary-school boy whose sleep, school attention, growth and confidence improved on dupilumab — until the family's temporary 75% assistance ended after 20 weeks and the S$900 jab loomed again. A 19-year-old on fortnightly injections: “the itch stopped almost immediately and my sleep improved… I can't take the price.” Subsidy continuity is itself a stress intervention; stop-start funding re-imposes the anxiety it relieved.</p>
+      </div>
+      <div>
+        <h3 style="font-size:1.05rem">The counterweight</h3>
+        <p class="small">Injections are not free of burden: a needle every 2–4 weeks for a small child, clinic trips, eye inflammation and injection-site reactions, and the worry of relapse when weaning. That is why the model weights benefits by response probability and why any subsidy should come with review/stop rules — continuing a non-responder burns money <em>and</em> hope.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ALTERNATIVES ============ -->
+<section id="alternatives">
+  <div class="sec-head">
+    <h2>4 · Would something else be better?</h2>
+    <p>Dupilumab is not the only lever. The honest comparison is by age window, subsidy status today, and where each option sits on the cascade.</p>
+  </div>
+  <div class="grid3">
+    <div class="card alt">
+      <span class="tag">Foundation · all ages</span>
+      <h3>Optimised topical &amp; early-control pathway</h3>
+      <p class="small">Emollients, correct topical steroid/calcineurin use, trigger and infection control, early allergen introduction, nurse-led eczema education.</p>
+      <dl><dt>Cost</dt><dd>Low; largely subsidised already</dd>
+      <dt>Verdict</dt><dd>Highest ROI per Singapore dollar and the prerequisite for everything else — but insufficient alone for severe, refractory disease. Under-use (steroid phobia, no action plan) is common and fixable.</dd></dl>
+    </div>
+    <div class="card alt">
+      <span class="tag coral">6 months–11 years · unsubsidised</span>
+      <h3>Dupilumab (Dupixent)</h3>
+      <p class="small">Anti–IL-4Rα; blocks IL-4 + IL-13. 13 injections/yr under 6 or &lt;30 kg; 26/yr above. Only biologic in the early window.</p>
+      <dl><dt>Cost</dt><dd>&gt;S$900–1,000/injection → ~S$12k/yr (q4w) to ~S$25k/yr (q2w)</dd>
+      <dt>Verdict</dt><dd>Best early-window option clinically, and a 60–75% subsidy puts severe-case families ahead once caregiver time counts — but at list price society still loses (simulated default model: −S$10,298 over 2 years, BCR 0.58×). Blanket subsidy at list price is hard to justify — targeted subsidy tied to a negotiated price is the case to make.</dd></dl>
+    </div>
+    <div class="card alt">
+      <span class="tag">≥12 years · MAF-subsidised</span>
+      <h3>Lebrikizumab (Ebglyss)</h3>
+      <p class="small">Anti–IL-13 only. Loading doses, then every 2 weeks to week 16, monthly maintenance in responders.</p>
+      <dl><dt>Cost</dt><dd>40–75% MAF subsidy from 1 Dec 2026, after ≥1 systemic, PGA 3–4 / EASI ≥16</dd>
+      <dt>Verdict</dt><dd>Good value for adolescents/adults — ACE judged benefit justifies cost. But it cannot help the under-12s where early intervention matters most.</dd></dl>
+    </div>
+    <div class="card alt">
+      <span class="tag">≥12 years · MAF-subsidised</span>
+      <h3>Abrocitinib (Cibinqo)</h3>
+      <p class="small">Oral JAK1 inhibitor, daily tablet. Subsidised since Mar 2024; ACE/MOH assessed it at least as effective as dupilumab at lower price.</p>
+      <dl><dt>Cost</dt><dd>~S$300–900/month after up to 75% subsidy (higher dose)</dd>
+      <dt>Verdict</dt><dd>The value benchmark that sank dupilumab's subsidy case in older patients. Not an option under 12; JAK safety monitoring applies.</dd></dl>
+    </div>
+    <div class="card alt">
+      <span class="tag amber">≥2 years · unsubsidised</span>
+      <h3>Baricitinib (Olumiant)</h3>
+      <p class="small">Oral JAK inhibitor; with dupilumab, one of only two targeted options approved under 12 in Singapore.</p>
+      <dl><dt>Cost</dt><dd>JAK inhibitors ~S$500–2,000/month unsubsidised</dd>
+      <dt>Verdict</dt><dd>A needle-free alternative for some children, but unsubsidised, daily dosing, blood monitoring and class safety warnings. Worth including in any paediatric tender.</dd></dl>
+    </div>
+    <div class="card alt">
+      <span class="tag amber">Pipeline · the real prize</span>
+      <h3>Direct barrier restoration + risk-stratified prevention</h3>
+      <p class="small">Topicals that raise filaggrin/barrier proteins, read-through therapy for <em>SERPINB7</em> stop-gain, transient mRNA/protein replacement; newborn risk stratification (family history, water loss, genotype) with intensive barrier care.</p>
+      <dl><dt>Cost</dt><dd>Hypothetically a few Singapore dollars a day at most if a cheap topical works — no such product or price exists yet</dd>
+      <dt>Verdict</dt><dd>The better long-term alternative: upstream, preventive, scalable. Gene editing is not — most eczema isn't single-gene, whole-skin delivery is unsolved, and cost would dwarf biologics. Fund trials/registries now; subsidise dupilumab narrowly meanwhile.</dd></dl>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RECOMMENDATION ============ -->
+<section id="recommendation">
+  <div class="rec">
+    <span class="tag">Recommendation</span> <span class="tag red">Based on simulated defaults</span>
+    <h3 style="margin-top:10px">Targeted subsidy with teeth — not a blanket listing, not nothing</h3>
+    <p>Run the calculator at its defaults — severe baseline, S$950/injection, 70% response, caregiver time valued at S$15/hr — and dupilumab does <strong>not</strong> break even for society: S$14,402 of simulated expected benefits against S$24,700 gross cost over two years (net −S$10,298, BCR 0.58×), and no achievable response rate fixes that at list price. Break-even needs a price near <strong>S$554 per injection</strong> under these assumptions, or benefits this model doesn't count (quality of life, schooling, avoided atopic march). Yet at 75% subsidy the <em>family</em> is a simulated S$5,463 ahead — the gap between family gain and societal loss is exactly the policy tension. That argues against blanket subsidy at list price — and against the current position, where the only early-window biologic is fully on parents while a subsidised alternative exists only from age 12.</p>
+    <ul>
+      <li><strong>Restrict to severe early-childhood disease</strong> (e.g. PGA 3–4 / EASI ≥16, failed optimised topicals ± systemic) — where baseline burden is ~S$23,222/yr in today's Singapore dollars (S$19,352 in 2017 prices, converted, plus the +20% uplift assumption) and q4w dosing keeps injection count at 13/yr.</li>
+      <li><strong>Negotiate price first:</strong> outcomes-based / price-volume agreement. Every S$100 off the injection price is worth more than 10 points of subsidy percentage, because it improves societal ROI, not just its distribution. Check the break-even price in the calculator.</li>
+      <li><strong>MAF-style means-tested subsidy (40–75%)</strong> with <strong>16–24 week response review and stop/switch rules</strong> — non-responders exit, responders continue; attempt weaning after sustained control.</li>
+      <li><strong>Guarantee continuity</strong> for responders: time-limited assistance that expires mid-response (as in CNA's 20-week case) destroys the stress benefit and wastes the sunk cost.</li>
+      <li><strong>Bundle the cheap stuff:</strong> nurse-led topical optimisation, sleep/itch action plans, early allergen introduction — and a registry capturing caregiver hours, sleep and school days, so the next ACE review can count the 83% of burden that sits outside hospitals.</li>
+      <li><strong>Invest in the exit ramp:</strong> barrier-restoration trials and risk-stratified prevention in Singapore cohorts (GUSTO/S-PRESTO follow-on), so the biologic bill shrinks over a generation.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ SOURCES ============ -->
+<section id="sources">
+  <div class="sec-head"><h2>Sources &amp; method notes</h2></div>
+  <div class="card">
+    <ul class="src">
+      <li>ACE / MOH Drug Advisory Committee, <a href="https://www.ace-hta.gov.sg/healthcare-professionals/ace-technology-guidance/drug-guidance/biologics-for-treating-atopic-dermatitis/">Biologics for treating atopic dermatitis</a> (published 5 Oct 2026): lebrikizumab to MAF 40–75% from 1 Dec 2026 after ≥1 systemic; dupilumab and nemolizumab not recommended for subsidy.</li>
+      <li>CNA, <a href="https://www.channelnewsasia.com/singapore/eczema-treatment-biologics-dupixent-jak-inhibitors-cost-6078486">New eczema treatments available in Singapore, but high costs keep them out of reach</a>: &gt;S$900 per Dupixent jab; abrocitinib S$300–900/month after subsidy; only dupilumab and baricitinib approved under 12; family experience of temporary assistance.</li>
+      <li>Olsson M. et al., <a href="https://pubmed.ncbi.nlm.nih.gov/31420964/">The cost of childhood atopic dermatitis in a multi-ethnic Asian population</a>, Br J Dermatol 2020;182:1245–1252: S$10,723 average, S$19,352 severe per child/year (2017 prices; originally reported as US$7,943 and US$14,335 — converted here at S$1.35 per US$1); caregiving 46%, out-of-pocket 37%, healthcare 17%; 10.3 caregiving hours/week.</li>
+      <li>Dupilumab dosing: <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761055s082lbl.pdf">Dupixent US prescribing information</a> — 6 months–5 years q4w, no loading dose; ≥6 years weight-banded q4w/q2w with loading dose (model counts loading as one extra injection in year 1).</li>
+      <li>Lebrikizumab Singapore registration (HSA, 2 May 2025): <a href="https://isomer-user-content.by.gov.sg/409/75edb153-6aa1-4c34-8986-0dd093386d9c/ebglyss_summary-report_02may2025.pdf">Ebglyss summary report</a> — ≥12 years, ≥40 kg; monthly maintenance after response.</li>
+      <li>JECS GWAS, <a href="https://www.nature.com/articles/s41586-026-11450-2">Nature 2026</a>: eczema–egg allergy genetic correlation r<sub>g</sub> = 0.83 via skin-barrier genes (<em>FLG</em>, <em>SERPINB7</em>).</li>
+    </ul>
+    <p class="small"><strong>Currency:</strong> all amounts are Singapore dollars (S$). Study costs originally in US dollars are converted at S$1.35/US$ (approx. 2017); the +20% uplift to today's prices is a separate, adjustable assumption. <strong>Method (simulated):</strong> avoided out-of-pocket = 37% of converted baseline × cost-cut × response probability; avoided healthcare = 17% × cost-cut × response; caregiver time valued separately at your S$/hour (the study's 46% imputed caregiving share is not double-counted). Net family = avoided out-of-pocket + time value (+ speculative march saving if enabled) − parent drug payment. Net societal = all avoided costs − gross drug cost. No discounting; benefits only during treatment.</p>
+  </div>
+</section>
+
+<footer>
+  <p>Skin-Barrier Intervention Value Map · Singapore · Built Dec 2026. Illustrative model for discussion — not medical, prescribing or funding advice. Prices and subsidy status change; verify with ACE/MOH and your clinician.</p>
+</footer>
+
+</main>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var BANDS=[
+ {perYear:13,loading:0,desc:"200 mg every 4 weeks · 13 injections/year · no loading dose under age 6."},
+ {perYear:13,loading:0,desc:"300 mg every 4 weeks · 13 injections/year · no loading dose under age 6."},
+ {perYear:13,loading:1,desc:"300 mg every 4 weeks · 13/year · loading dose = 2 injections on day 1 (modelled as +1 extra)."},
+ {perYear:26,loading:1,desc:"200 mg every 2 weeks · 26/year · loading dose = 2 injections on day 1 (modelled as +1 extra)."},
+ {perYear:13,loading:1,desc:"300 mg every 4 weeks · 13/year · loading dose = 2 injections on day 1 (modelled as +1 extra)."},
+ {perYear:26,loading:1,desc:"Every 2 weeks (200 mg if 30–<60 kg, 300 mg if ≥60 kg) · 26/year · loading +1 extra."}
+];
+function fmt(n){var s=n<0?"−":"";return s+"S$"+Math.abs(Math.round(n)).toLocaleString("en-SG")}
+function fmtSigned(n){return (n>=0?"+":"−")+"S$"+Math.abs(Math.round(n)).toLocaleString("en-SG")}
+function val(id){return parseFloat($(id).value)}
+
+function compute(subsidyOverride){
+  var band=BANDS[parseInt($("band").value,10)];
+  var years=val("years"), price=val("price");
+  var subsidy=(subsidyOverride!==undefined?subsidyOverride:val("subsidy"))/100;
+  var injections=Math.round(band.perYear*years)+band.loading;
+  var gross=injections*price;
+  var gov=gross*subsidy, parent=gross-gov;
+  var baselineSGD2017=parseFloat($("severity").value); // S$/yr, 2017 prices (converted at S$1.35/US$)
+  var baseline=baselineSGD2017*(1+val("infl")/100); // S$/yr in today's prices
+  var resp=val("response")/100, cashCut=val("cashCut")/100, careCut=val("careCut")/100;
+  var oopYr=0.37*baseline*cashCut*resp;
+  var healthYr=0.17*baseline*cashCut*resp;
+  var hoursSavedYr=val("careHrs")*52*careCut*resp;
+  var timeYr=hoursSavedYr*val("timeVal");
+  var marchTotal=0;
+  if($("march").checked){
+    marchTotal=(val("marchProb")/100)*val("marchCost")*val("marchYears")*resp;
+  }
+  var avoidedOOP=oopYr*years, avoidedHealth=healthYr*years, timeValTotal=timeYr*years;
+  var benefits=avoidedOOP+avoidedHealth+timeValTotal+marchTotal;
+  var netFamily=avoidedOOP+timeValTotal+marchTotal-parent;
+  var netFamilyCash=avoidedOOP+marchTotal-parent;
+  var netSocietal=benefits-gross;
+  var govNet=gov-avoidedHealth*(val("pubShare")/100);
+  return {band:band,years:years,price:price,subsidy:subsidy,injections:injections,gross:gross,gov:gov,parent:parent,
+    baseline:baseline,resp:resp,oopYr:oopYr,healthYr:healthYr,hoursSavedYr:hoursSavedYr,timeYr:timeYr,
+    avoidedOOP:avoidedOOP,avoidedHealth:avoidedHealth,timeValTotal:timeValTotal,marchTotal:marchTotal,
+    benefits:benefits,netFamily:netFamily,netFamilyCash:netFamilyCash,netSocietal:netSocietal,govNet:govNet};
+}
+
+function bar(label,value,max,cls){
+  var pct=max>0?Math.max(0,Math.min(100,value/max*100)):0;
+  return '<div class="bar-row"><span>'+label+'</span><div class="bar-track"><div class="bar-fill '+cls+'" style="width:'+pct+'%"></div></div><span class="val">'+fmt(value)+'</span></div>';
+}
+
+function render(){
+  var r=compute();
+  // outputs beside sliders
+  $("priceOut").textContent=fmt(val("price"));
+  $("yearsOut").textContent=val("years")+(val("years")==1?" year":" years");
+  $("subsidyOut").textContent=val("subsidy")+"%";
+  $("inflOut").textContent="+"+val("infl")+"%";
+  $("responseOut").textContent=val("response")+"%";
+  $("cashCutOut").textContent=val("cashCut")+"%";
+  $("careHrsOut").textContent=val("careHrs").toFixed(1)+" hrs/wk";
+  $("careCutOut").textContent=val("careCut")+"%";
+  $("timeValOut").textContent=fmt(val("timeVal"))+"/hr";
+  $("marchProbOut").textContent=val("marchProb")+"%";
+  $("marchCostOut").textContent=fmt(val("marchCost"))+"/yr";
+  $("marchYearsOut").textContent=val("marchYears")+" yrs";
+  $("pubShareOut").textContent=val("pubShare")+"%";
+  $("nightsOut").textContent=val("nights")+" /wk";
+  $("missedOut").textContent=val("missed")+" /yr";
+  $("bandHint").textContent=r.band.desc;
+  $("baselineSGD").textContent=fmt(r.baseline);
+  $("marchFields").hidden=!$("march").checked;
+  var segBtns=$("subsidySeg").querySelectorAll("button");
+  for(var i=0;i<segBtns.length;i++){segBtns[i].setAttribute("aria-pressed",parseFloat(segBtns[i].dataset.v)===val("subsidy")?"true":"false")}
+
+  // KPIs
+  $("kInj").textContent=r.injections;
+  $("kInjSub").textContent="injections over "+r.years+(r.years==1?" year":" years")+" ("+r.band.perYear+"/yr"+(r.band.loading?", +loading":"")+")";
+  $("kGross").textContent=fmt(r.gross);
+  $("kGov").textContent=fmt(r.gov);
+  $("kParent").textContent=fmt(r.parent);
+  $("kFam").textContent=fmtSigned(r.netFamily);
+  $("kFamBox").className="kpi "+(r.netFamily>=0?"good":"bad");
+  $("kSoc").textContent=fmtSigned(r.netSocietal);
+  $("kSocBox").className="kpi "+(r.netSocietal>=0?"good":"bad");
+
+  var bcr=r.gross>0?(r.benefits/r.gross):0;
+  var verdict=$("verdict");
+  if(r.netSocietal>=0&&r.netFamily>=0){
+    verdict.className="verdict pos";
+    verdict.innerHTML="<strong>Win–win at these settings.</strong> Expected benefits ("+fmt(r.benefits)+") exceed the gross drug cost ("+fmt(r.gross)+") — benefit–cost ratio "+bcr.toFixed(2)+"× — and the family comes out ahead too. The question becomes targeting and price, not whether.";
+  }else if(r.netFamily>=0){
+    verdict.className="verdict neg";
+    verdict.innerHTML="<strong>Family gains, society pays.</strong> At "+Math.round(r.subsidy*100)+"% subsidy the family is ahead by "+fmt(r.netFamily)+", but total benefits ("+fmt(r.benefits)+") don't cover the gross cost ("+fmt(r.gross)+", BCR "+bcr.toFixed(2)+"×). Justifiable only if you value the uncounted gains — sleep, schooling, equity — or negotiate the price down toward "+fmt(r.benefits/Math.max(1,r.injections))+"/injection.";
+  }else{
+    verdict.className="verdict neg";
+    verdict.innerHTML="<strong>Doesn't pay at these settings.</strong> The family is behind by "+fmt(-r.netFamily)+" and society by "+fmt(-r.netSocietal)+" (BCR "+bcr.toFixed(2)+"×). Levers that flip it: more severe baseline, higher response, valuing caregiver time, or a lower negotiated price (break-even ≈ "+fmt(r.benefits/Math.max(1,r.injections))+"/injection).";
+  }
+
+  // bars
+  var max=Math.max(r.gross,r.benefits,1);
+  var html=bar("Gross drug cost",r.gross,max,"coral")
+    +bar("Avoided out-of-pocket",r.avoidedOOP,max,"")
+    +bar("Avoided healthcare",r.avoidedHealth,max,"")
+    +bar("Caregiver time value",r.timeValTotal,max,"green");
+  if(r.marchTotal>0)html+=bar("Avoided atopic march ⚠ uncertain",r.marchTotal,max,"amber");
+  html+=bar("Total benefits",r.benefits,max,"green");
+  $("bars").innerHTML=html;
+
+  // detail table
+  function row(label,yr,total,hl){return '<tr'+(hl?' class="hl"':'')+'><td>'+label+'</td><td class="num">'+yr+'</td><td class="num">'+total+'</td></tr>'}
+  var d="";
+  d+=row("Gross drug cost ("+r.injections+" injections × "+fmt(r.price)+")",fmt(r.gross/r.years),fmt(r.gross));
+  d+=row("&nbsp;&nbsp;Government subsidy ("+Math.round(r.subsidy*100)+"%)",fmt(r.gov/r.years),fmt(r.gov));
+  d+=row("&nbsp;&nbsp;Parents pay",fmt(r.parent/r.years),fmt(r.parent));
+  d+=row("Avoided family out-of-pocket (expected)",fmtSigned(r.oopYr),fmtSigned(r.avoidedOOP));
+  d+=row("Avoided healthcare use (expected)",fmtSigned(r.healthYr),fmtSigned(r.avoidedHealth));
+  d+=row("Caregiver time saved — "+Math.round(r.hoursSavedYr)+" hrs/yr valued at "+fmt(val("timeVal"))+"/hr",fmtSigned(r.timeYr),fmtSigned(r.timeValTotal));
+  if(r.marchTotal>0)d+=row("Avoided atopic-march cost ⚠ speculative","—",fmtSigned(r.marchTotal));
+  d+=row("Net family position (cash only)",fmtSigned(r.netFamilyCash/r.years),fmtSigned(r.netFamilyCash));
+  d+=row("Net family position (cash + time value)",fmtSigned(r.netFamily/r.years),fmtSigned(r.netFamily),true);
+  d+=row("Net societal return (benefits − gross cost)",fmtSigned(r.netSocietal/r.years),fmtSigned(r.netSocietal),true);
+  d+=row("Government net fiscal cost (subsidy − avoided public healthcare)",fmt(r.govNet/r.years),fmt(r.govNet));
+  d+=row("Societal ROI","—",(r.gross>0?((r.netSocietal/r.gross*100).toFixed(0)+"%"):"—")+" · BCR "+bcr.toFixed(2)+"×");
+  $("detailBody").innerHTML=d;
+
+  // scenarios
+  var levels=[0,40,60,75,90],s="";
+  levels.forEach(function(lv){
+    var x=compute(lv);
+    var hl=(lv===val("subsidy"))?' class="hl"':'';
+    s+="<tr"+hl+"><td>"+lv+"%"+(lv===0?" (today)":"")+"</td><td class='num'>"+fmt(x.gov)+"</td><td class='num'>"+fmt(x.parent)+"</td><td class='num'>"+fmtSigned(x.netFamily)+"</td><td class='num'>"+fmtSigned(x.netSocietal)+"</td></tr>";
+  });
+  $("scenarioBody").innerHTML=s;
+
+  // break-evens
+  var famBenefits=r.avoidedOOP+r.timeValTotal+r.marchTotal;
+  var beSub=r.gross>0?(1-famBenefits/r.gross)*100:0;
+  $("beSubsidy").textContent=beSub<=0?"0% (already ahead)":(beSub>100?">100% (never)":beSub.toFixed(0)+"%");
+  var benefitsAtFullResp=r.resp>0?r.benefits/r.resp:0;
+  var beResp=benefitsAtFullResp>0?(r.gross/benefitsAtFullResp)*100:999;
+  $("beResponse").textContent=beResp>100?">100% (unreachable)":beResp.toFixed(0)+"%";
+  $("bePrice").textContent=fmt(r.benefits/Math.max(1,r.injections));
+
+  // stress proxies
+  var hoursTotal=r.hoursSavedYr*r.years;
+  $("pHours").textContent=Math.round(hoursTotal).toLocaleString("en-SG")+" hrs";
+  $("pHoursWk").textContent=(r.hoursSavedYr/52).toFixed(1)+" hrs";
+  $("pNights").textContent=(val("nights")*(val("careCut")/100)*r.resp).toFixed(1);
+  $("pDays").textContent=Math.round(val("missed")*(val("cashCut")/100)*r.resp*r.years);
+}
+
+var ids=["band","price","years","subsidy","severity","infl","response","cashCut","careHrs","careCut","timeVal","march","marchProb","marchCost","marchYears","pubShare","nights","missed"];
+ids.forEach(function(id){$(id).addEventListener("input",render);$(id).addEventListener("change",render)});
+$("subsidySeg").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  $("subsidy").value=b.dataset.v;render();
+});
+
+render();
+})();
+</script>
+</body>
+</html>
